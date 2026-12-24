@@ -1,50 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0F766E;
-  --color-on-primary: #FFFFFF;
-  --color-primary-container: #E8F3F0;
-  --color-on-primary-container: #003733;
-  --color-night-navy: #0B172B;
-  --color-on-night-navy: #FFFFFF;
-  --color-luminous-teal: #2DD4BF;
-  --color-on-luminous-teal: #00201C;
-  --color-surface: #F7FAFC;
-  --color-on-surface: #0B172B;
-  --color-surface-card: #FFFFFF;
-  --color-on-surface-card: #0B172B;
-  --color-surface-muted: #EAF1FF;
-  --color-on-surface-muted: #475569;
-  --color-text-secondary: #475569;
-  --color-outline: #CBD5E1;
-  --color-outline-subtle: #E2E8F0;
-  --color-link: #2563EB;
-  --color-on-link: #FFFFFF;
-  --color-link-container: #EEF0FF;
-  --color-on-link-container: #002A78;
-  --color-future: #6D28D9;
-  --color-on-future: #FFFFFF;
-  --color-future-container: #F7EDFF;
-  --color-on-future-container: #250059;
-  --color-shield: #047857;
-  --color-on-shield: #FFFFFF;
-  --color-shield-container: #F4FFF7;
-  --color-on-shield-container: #002115;
-  --color-warning: #92400E;
-  --color-on-warning: #FFFFFF;
-  --color-warning-container: #FFEDE6;
-  --color-on-warning-container: #341000;
-  --color-error: #B91C1C;
-  --color-on-error: #FFFFFF;
-  --color-error-container: #FFEDEA;
-  --color-on-error-container: #410002;
+  /* Editorial Design Tokens */
+  --color-paper-white: #FFFFFF;
+  --color-fog-white: #FAFAFB;
+  --color-mist-gray: #F2F2F3;
+  --color-ink-black: #17191C;
+  --color-slate-gray: #777B86;
+  --color-ash-gray: #979799;
+  --color-blush-peach: #FBE1D1;
+  --color-sienna-brown: #5D2A1A;
 
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-headline: "Manrope", system-ui, sans-serif;
-  --font-title: "Manrope", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, sans-serif;
-  --font-label: "Instrument Sans", system-ui, sans-serif;
+  /* Semantic Mapping (95%+ Achromatic Editorial) */
+  --color-primary: #17191C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #F2F2F3;
+  --color-on-primary-container: #17191C;
+  --color-night-navy: #17191C;
+  --color-on-night-navy: #FFFFFF;
+  --color-luminous-teal: #5D2A1A;
+  --color-on-luminous-teal: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #17191C;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #17191C;
+  --color-surface-muted: #F2F2F3;
+  --color-on-surface-muted: #777B86;
+  --color-text-secondary: #777B86;
+  --color-outline: rgba(23, 25, 28, 0.12);
+  --color-outline-subtle: rgba(23, 25, 28, 0.06);
+  --color-link: #17191C;
+  --color-on-link: #FFFFFF;
+  --color-link-container: #F2F2F3;
+  --color-on-link-container: #17191C;
+  --color-future: #5D2A1A;
+  --color-on-future: #FFFFFF;
+  --color-future-container: #FBE1D1;
+  --color-on-future-container: #5D2A1A;
+  --color-shield: #17191C;
+  --color-on-shield: #FFFFFF;
+  --color-shield-container: #FAFAFB;
+  --color-on-shield-container: #17191C;
+  --color-warning: #5D2A1A;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FBE1D1;
+  --color-on-warning-container: #5D2A1A;
+  --color-error: #7F1D1D;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FEF2F2;
+  --color-on-error-container: #7F1D1D;
+
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-headline: "Source Serif 4", Georgia, serif;
+  --font-title: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-label: "Inter", system-ui, sans-serif;
   --font-code: "Source Code Pro", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -52,12 +66,122 @@
     scroll-behavior: smooth;
   }
   body {
-    background-color: var(--color-surface);
-    color: var(--color-on-surface);
-    font-family: var(--font-body);
+    background-color: var(--color-paper-white);
+    color: var(--color-ink-black);
+    font-family: var(--font-sans);
+    font-weight: 400;
   }
-  h1, h2, h3, h4 {
-    font-family: var(--font-headline);
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink-black);
+    outline-offset: 2px;
+  }
+}
+
+.editorial-artifact {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(4, 23, 43, 0.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+}
+
+.editorial-card {
+  background-color: #F2F2F3;
+  border-radius: 24px;
+}
+
+@keyframes editorialReveal {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.editorial-reveal {
+  animation: editorialReveal 600ms var(--ease-out-expo) both;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track:hover .marquee-animate {
+  animation-play-state: paused;
+}
+
+@keyframes textMaskFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 250% 50%;
+  }
+}
+
+.text-mask-editorial {
+  background: linear-gradient(90deg, #17191C 0%, #0F766E 35%, #2563EB 68%, #17191C 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textMaskFlow 10s linear infinite;
+}
+
+.chip-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.chip-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.7) 50%, transparent 75%);
+  transition: transform 600ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.chip-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-reveal,
+  .marquee-animate,
+  .text-mask-editorial {
+    animation: none !important;
+  }
+  .chip-sheen::after {
+    display: none;
   }
 }
 

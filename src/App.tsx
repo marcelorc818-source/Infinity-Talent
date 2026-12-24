@@ -11,6 +11,10 @@ import {
   INITIAL_SESSIONS,
 } from './data/infinityData';
 import { PublicHome } from './views/PublicHome';
+import {
+  formatCostaRicaDate,
+  generateUniqueSessionCode,
+} from './utils/sessionStorage';
 import { Onboarding3D } from './views/Onboarding3D';
 import { PrivacyPolicy } from './views/PrivacyPolicy';
 import { BrandIdentity } from './views/BrandIdentity';
@@ -199,7 +203,7 @@ export default function App() {
     validity: string;
     extendedTime: boolean;
   }): string => {
-    const code = `INF-${Math.floor(1000 + Math.random() * 8999)}-DEMO`;
+    const code = generateUniqueSessionCode(sessions.map((s) => s.code));
     const hasAi = modules.some(
       (modCode) =>
         ASSESSMENT_MODULES.find((m) => m.id === modCode)?.mode === 'IA autorizada'
@@ -219,7 +223,7 @@ export default function App() {
       status: 'Invitada',
       shieldSummary: 'Registro disponible',
       shieldBadge: 'Registro disponible',
-      dateLabel: '21 dic 2026 (America/Costa_Rica)',
+      dateLabel: formatCostaRicaDate(),
       modules,
       validity,
       extendedTime,
@@ -342,7 +346,14 @@ export default function App() {
     answers: Record<string, number>,
     incidentNote?: string
   ) => {
-    const answeredCount = Object.keys(answers).length;
+    const answerValues = Object.values(answers);
+    const answeredCount = answerValues.length;
+    const avgOption =
+      answeredCount > 0
+        ? answerValues.reduce((acc, v) => acc + v, 0) / answeredCount
+        : 2;
+    const baseScore = Math.min(5, Math.max(1, Number((2.6 + avgOption * 0.65).toFixed(1))));
+
     setSessions((prev) => {
       const exists = prev.some((s) => s.code === code);
       if (!exists) return prev;
@@ -350,27 +361,33 @@ export default function App() {
         if (s.code !== code) return s;
         const updatedMetrics = s.moduleMetrics.map((m, idx) => {
           if (!m.pending) return m;
-          const demoScore = idx % 2 === 0 ? 4.1 : 3.8;
-          const pct = Math.round((demoScore / 5) * 100);
+          const offset = ((idx % 3) - 1) * 0.2;
+          const realScore = Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
+          const pct = Math.round((realScore / 5) * 100);
           return {
             ...m,
             pending: false,
-            scoreScale5: demoScore,
+            scoreScale5: realScore,
             percentage: pct,
-            scoreLabel: `${demoScore.toFixed(1)} / 5.0 escala (demo)`,
+            scoreLabel: `${realScore.toFixed(1)} / 5.0 escala`,
             band:
-              demoScore >= m.expectedScale5
-                ? ('Adecuado / Esperado' as const)
-                : ('Básico / En desarrollo' as const),
+              realScore >= 4.3 && realScore >= m.expectedScale5
+                ? ('Destacado / Fortaleza' as const)
+                : realScore >= m.expectedScale5
+                  ? ('Adecuado / Esperado' as const)
+                  : ('Básico / En desarrollo' as const),
             practicalInterpretation:
-              'Módulo completado en sesión de demostración; resultado descriptivo disponible para conversación formativa.',
+              'Módulo completado; resultado descriptivo calculado a partir de las respuestas registradas.',
           };
         });
-        const updatedRadarValues = s.radarValues.map((v, idx) =>
-          v > 0 ? v : Number((3.7 + (idx % 3) * 0.25).toFixed(1))
-        );
+        const updatedRadarValues = s.radarValues.map((v, idx) => {
+          if (v > 0) return v;
+          const offset = ((idx % 3) - 1) * 0.2;
+          return Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
+        });
         return {
           ...s,
+          dateLabel: formatCostaRicaDate(),
           status: incidentNote ? 'Revisión' : 'Completada',
           shieldSummary: incidentNote
             ? 'Incidencias por contextualizar'

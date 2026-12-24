@@ -5,10 +5,12 @@ import {
   AssessmentFamily,
   AssessmentModule,
 } from '../types/infinity';
-import { ASSESSMENT_MODULES, FUTURE_SKILLS_2035 } from '../data/infinityData';
+import { ASSESSMENT_MODULES, FUTURE_SKILLS_2035, INITIAL_PROFILES } from '../data/infinityData';
 import { ModuleIcon3D } from '../components/BrandMark';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 import { PublicFooter, PublicHeader } from '../components/PublicChrome';
+import { SpotlightCard } from '../components/MotionPrimitives';
+import { RoleMorphShowcase } from '../components/RoleMorphShowcase';
 import { OrgShell } from '../components/OrgShell';
 
 interface AssessmentCatalogProps {
@@ -41,6 +43,11 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
   const [level, setLevel] = useState('todos');
   const [mode, setMode] = useState('todas');
   const [selectedModule, setSelectedModule] = useState<AssessmentModule | null>(null);
+  const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+
+  const toggleFlip = (id: string) => {
+    setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     if (initialFocus === 'future') {
@@ -230,16 +237,56 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
           </button>
         </section>
       ) : (
-        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        <>
+        <RoleMorphShowcase
+          onCreateBatteryForRole={(_profileName, mods) => {
+            if (mods[0]) {
+              onIncludeInBattery(mods[0]);
+            } else {
+              onNavigate('wizard');
+            }
+          }}
+        />
+
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filtered.map((m) => {
             const isAiAllowed = m.mode === 'IA autorizada';
+            const isFlipped = Boolean(flippedIds[m.id]);
+            const isFuture = m.family === 'Future Skills';
+            const matchingProfiles = INITIAL_PROFILES.filter((p) =>
+              Array.isArray(p.modules) && p.modules.includes(m.id)
+            )
+              .slice(0, 3)
+              .map((p) => p.name);
+
             return (
-            <article
+            <div
               key={m.id}
-              className={`card-discover ${
-                m.restricted ? 'bg-surface' : 'bg-surface-card'
-              } border border-outline-subtle hover:border-primary rounded-xl p-5 flex flex-col justify-between gap-4 h-full transition-colors`}
+              className="h-full"
+              style={{ perspective: '1000px' }}
             >
+              <div
+                className="relative h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                style={{
+                  transformStyle: 'preserve-3d',
+                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                }}
+              >
+                <SpotlightCard
+                  as="article"
+                  className={`chip-sheen rounded-[24px] border p-6 flex flex-col justify-between gap-4 h-full transition-all duration-300 ease-out hover:-translate-y-1.5 ${
+                    m.id.startsWith('P')
+                      ? 'bg-gradient-to-br from-white via-white to-[#CCFBF1]/45 border-[#0F766E]/15 hover:border-[#0F766E]/45'
+                      : m.id.startsWith('C')
+                        ? 'bg-gradient-to-br from-white via-white to-[#DBEAFE]/45 border-[#2563EB]/15 hover:border-[#2563EB]/45'
+                        : m.id.startsWith('W')
+                          ? 'bg-gradient-to-br from-white via-white to-[#FEF3C7]/55 border-[#B45309]/15 hover:border-[#B45309]/45'
+                          : 'bg-gradient-to-br from-white via-white to-[#EDE9FE]/55 border-[#6D28D9]/15 hover:border-[#6D28D9]/45'
+                  } ${
+                    isFlipped ? 'pointer-events-none opacity-0 motion-reduce:hidden' : ''
+                  }`}
+                  style={{ backfaceVisibility: 'hidden' }}
+                >
               <div className="flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-3">
                   <ModuleIcon3D id={m.id} family={m.family} restricted={m.restricted} />
@@ -305,22 +352,95 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
                 <span className="font-body text-[13px] sm:text-sm font-medium text-on-surface/75 min-w-0 truncate">
                   {m.level}
                 </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleFlip(m.id)}
+                    className="font-sans text-xs text-slate-gray hover:text-ink-black underline-offset-4 hover:underline cursor-pointer px-2 py-1"
+                  >
+                    Girar ficha ↻
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedModule(m)}
+                    className={`shrink-0 whitespace-nowrap min-h-[40px] px-4 rounded-full font-label text-sm font-medium transition-colors cursor-pointer ${
+                      m.restricted
+                        ? 'bg-paper-white border border-black/10 text-text-secondary hover:border-ink-black'
+                        : 'bg-ink-black text-paper-white hover:opacity-90'
+                    }`}
+                  >
+                    Conocer evaluación
+                  </button>
+                </div>
+              </footer>
+            </SpotlightCard>
+
+            {/* Reverso 3D */}
+            <div
+              className={`absolute inset-0 rounded-[24px] p-6 flex flex-col justify-between gap-4 ${
+                isFuture
+                  ? 'bg-blush-peach text-sienna-brown'
+                  : 'bg-ink-black text-paper-white'
+              } ${!isFlipped ? 'pointer-events-none opacity-0 motion-reduce:hidden' : ''}`}
+              style={{
+                backfaceVisibility: 'hidden',
+                transform: 'rotateY(180deg)',
+              }}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-code text-xs opacity-75">{m.id} · {m.family}</span>
+                  <span className="font-sans text-xs opacity-80">
+                    ~{m.durationMin} min · {m.mode}
+                  </span>
+                </div>
+                <div>
+                  <p className="font-sans text-[11px] uppercase tracking-[0.12em] opacity-70 mb-1">
+                    Qué observa en el día a día
+                  </p>
+                  <p className="font-sans text-sm leading-relaxed line-clamp-3">
+                    {m.whatIs}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-sans text-[11px] uppercase tracking-[0.12em] opacity-70 mb-1">
+                    Puestos donde más aplica
+                  </p>
+                  <p className="font-sans text-xs opacity-90">
+                    {matchingProfiles.length > 0
+                      ? matchingProfiles.join(' · ')
+                      : 'Aplicable a múltiples perfiles de Costa Rica'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-current/15">
                 <button
                   type="button"
-                  onClick={() => setSelectedModule(m)}
-                  className={`shrink-0 whitespace-nowrap min-h-[40px] px-4 rounded-md font-label text-sm font-semibold transition-colors cursor-pointer ${
-                    m.restricted
-                      ? 'bg-surface border border-outline text-text-secondary hover:border-on-surface'
-                      : 'bg-primary text-on-primary hover:bg-on-primary-container'
+                  onClick={() => toggleFlip(m.id)}
+                  className="px-4 py-2 rounded-full border border-current/30 font-sans text-xs font-medium hover:bg-current/10 transition-colors cursor-pointer"
+                >
+                  Volver
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onIncludeInBattery(m.id)}
+                  className={`px-4 py-2 rounded-full font-sans text-xs font-medium transition-opacity hover:opacity-90 cursor-pointer ${
+                    isFuture
+                      ? 'bg-sienna-brown text-paper-white'
+                      : 'bg-paper-white text-ink-black'
                   }`}
                 >
-                  Conocer evaluación
+                  Agregar a batería →
                 </button>
-              </footer>
-            </article>
+              </div>
+            </div>
+          </div>
+        </div>
             );
           })}
         </section>
+        </>
       )}
 
       {/* Future Skills 2035-2040 */}
@@ -356,7 +476,7 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
           {FUTURE_SKILLS_2035.map((skill) => (
             <article
               key={skill.num}
-              className="bg-surface-card border border-outline-subtle rounded-xl p-5 flex flex-col gap-2"
+              className="bg-mist-gray rounded-[24px] p-5 flex flex-col gap-2 transition-all duration-300 hover:-translate-y-0.5"
             >
               <h3 className="font-title text-base font-semibold text-future">
                 {skill.num}. {skill.title}

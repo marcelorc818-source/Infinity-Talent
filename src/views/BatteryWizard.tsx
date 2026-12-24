@@ -133,11 +133,12 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
     onToast(`Invitación ${code} registrada en el panel de demostración.`);
   };
 
+  const participantUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(generatedCode)}#participant`;
+
   const handleCopy = () => {
-    const demoUrl = `${window.location.origin}${window.location.pathname}#participant/${generatedCode}`;
-    navigator.clipboard?.writeText(demoUrl).catch(() => undefined);
+    navigator.clipboard?.writeText(participantUrl).catch(() => undefined);
     setCopied(true);
-    onToast('Enlace de demostración copiado al portapapeles.');
+    onToast('Enlace de participación copiado al portapapeles.');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -184,42 +185,63 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
       </header>
 
       <main className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8 anim-enter">
-        {/* Stepper */}
-        <nav
-          aria-label="Pasos de configuración"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
-        >
-          {(
-            [
-              [1, '1. Perfil', 'Puesto o libre'],
-              [2, '2. Evaluaciones', 'Módulos y tiempos'],
-              [3, '3. Condiciones', 'IA y accesibilidad'],
-              [4, '4. Compartir', 'Código de ejemplo'],
-            ] as [1 | 2 | 3 | 4, string, string][]
-          ).map(([n, title, sub]) => {
-            const active = step === n;
-            return (
-              <button
-                key={n}
-                type="button"
-                onClick={() => setStep(n)}
-                className={`p-3.5 rounded-xl text-left flex flex-col gap-0.5 transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-primary text-on-primary'
-                    : 'bg-surface-card border border-outline-subtle text-on-surface hover:border-primary'
-                }`}
-              >
-                <span className="font-label text-sm font-semibold">{title}</span>
-                <span
-                  className={`font-body text-xs ${
-                    active ? 'text-on-primary/85' : 'text-text-secondary'
-                  }`}
+        {/* Stepper con línea conectora animada */}
+        <nav aria-label="Pasos de configuración" className="relative">
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute top-5 left-[12.5%] right-[12.5%] h-[2px] bg-black/[0.08] rounded-full overflow-hidden"
+          >
+            <div
+              className="h-full bg-gradient-to-r from-[#0F766E] via-[#2563EB] to-[#6D28D9] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ width: `${((step - 1) / 3) * 100}%` }}
+            />
+          </div>
+
+          <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {(
+              [
+                [1, 'Perfil', 'Puesto o libre'],
+                [2, 'Evaluaciones', 'Módulos y tiempos'],
+                [3, 'Condiciones', 'IA y accesibilidad'],
+                [4, 'Compartir', 'Código y QR'],
+              ] as [1 | 2 | 3 | 4, string, string][]
+            ).map(([n, title, sub]) => {
+              const active = step === n;
+              const completed = step > n;
+              return (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => setStep(n)}
+                  className="group flex flex-col items-center text-center gap-2 cursor-pointer focus:outline-none"
                 >
-                  {sub}
-                </span>
-              </button>
-            );
-          })}
+                  <span
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-code text-xs font-semibold transition-all duration-300 ${
+                      completed
+                        ? 'bg-[#0F766E] text-white shadow-[0_6px_16px_-4px_rgba(15,118,110,0.45)]'
+                        : active
+                          ? 'bg-ink-black text-paper-white ring-4 ring-[#0F766E]/15 shadow-[0_8px_20px_-4px_rgba(23,25,28,0.3)]'
+                          : 'bg-paper-white border border-black/15 text-slate-gray group-hover:border-ink-black'
+                    }`}
+                  >
+                    {completed ? <Check className="w-4 h-4" /> : n}
+                  </span>
+                  <div>
+                    <span
+                      className={`block font-sans text-sm font-medium ${
+                        active || completed ? 'text-ink-black' : 'text-slate-gray'
+                      }`}
+                    >
+                      {title}
+                    </span>
+                    <span className="block font-sans text-xs text-ash-gray">
+                      {sub}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </nav>
 
         {/* Paso 1 */}
@@ -668,7 +690,7 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                   En producción se genera un token aleatorio de 128 bits en servidor. Vigencia: {validity}.
                 </span>
               </div>
-              <QrCodeSvg value={generatedCode} />
+              <QrCodeSvg value={participantUrl} />
             </div>
 
             <div className="flex flex-wrap gap-2.5">

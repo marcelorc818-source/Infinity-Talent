@@ -12,6 +12,11 @@ import { AppRoute, EvaluationSession } from '../types/infinity';
 import { DEMO_QUESTIONS, calcModulesMinutes } from '../data/infinityData';
 import { BrandMark } from '../components/BrandMark';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
+import {
+  clearParticipantProgress,
+  loadParticipantProgress,
+  saveParticipantProgress,
+} from '../utils/sessionStorage';
 
 interface ParticipantPortalProps {
   sessions: EvaluationSession[];
@@ -37,7 +42,13 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   onToast,
 }) => {
   const [step, setStep] = useState<PStep>('code');
-  const [codeInput, setCodeInput] = useState(initialCode);
+  const [codeInput, setCodeInput] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const urlCode = new URLSearchParams(window.location.search).get('code');
+      if (urlCode && urlCode.trim()) return urlCode.trim().toUpperCase();
+    }
+    return initialCode;
+  });
   const [codeError, setCodeError] = useState('');
   const [consentChecked, setConsentChecked] = useState(true);
 
@@ -79,11 +90,23 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
       return;
     }
     setCodeError('');
+    const saved = loadParticipantProgress(cleaned);
+    if (saved) {
+      setAnswers(saved.answers);
+      if (typeof saved.qIdx === 'number' && saved.qIdx >= 0 && saved.qIdx < DEMO_QUESTIONS.length) {
+        setQIdx(saved.qIdx);
+      }
+      setLastSavedLabel('Progreso recuperado automáticamente');
+    }
     setStep('preview');
   };
 
   const handleSelectOption = (questionId: string, optionIdx: number) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: optionIdx }));
+    setAnswers((prev) => {
+      const next = { ...prev, [questionId]: optionIdx };
+      saveParticipantProgress(codeInput, next, qIdx);
+      return next;
+    });
     const now = new Date();
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
@@ -92,13 +115,16 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   };
 
   const handlePauseAndSave = () => {
+    saveParticipantProgress(codeInput, answers, qIdx);
     setLastSavedLabel('Progreso pausado y guardado');
-    onToast('Progreso guardado en modo demo. Puedes retomar tu código cuando desees.');
+    onToast('Progreso guardado localmente. Puedes retomar tu código cuando desees.');
   };
 
   const handleFinish = () => {
+    const cleaned = codeInput.trim().toUpperCase();
+    clearParticipantProgress(cleaned);
     onCompleteSession(
-      codeInput.trim().toUpperCase(),
+      cleaned,
       answers,
       incidentLogged || undefined
     );

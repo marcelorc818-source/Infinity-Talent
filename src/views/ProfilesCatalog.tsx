@@ -18,6 +18,7 @@ import {
 } from '../data/infinityData';
 import { generateProfileInterviewGuide } from '../utils/interviewGuideGenerator';
 import { OrgShell } from '../components/OrgShell';
+import { SpotlightCard } from '../components/MotionPrimitives';
 import { ComparisonBars, RadarChart } from '../components/Charts';
 import {
   AnimatedBrandIcon,
@@ -384,12 +385,13 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
               const generatedCode = generatedCodesByProfile[p.id];
 
               return (
-                <article
+                <SpotlightCard
+                  as="article"
                   key={p.id}
-                  className={`bg-surface-card border rounded-xl transition-colors ${
+                  className={`bg-mist-gray rounded-[24px] border border-black/[0.04] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isOpen
-                      ? 'lg:col-span-2 border-primary shadow-sm'
-                      : 'border-outline-subtle hover:border-primary/70'
+                      ? 'lg:col-span-2 ring-1 ring-ink-black/15'
+                      : 'hover:-translate-y-1'
                   }`}
                 >
                   {/* Fila compacta del acordeón */}
@@ -945,7 +947,7 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                     </div>
                     );
                   })()}
-                </article>
+                </SpotlightCard>
               );
             })}
           </section>
