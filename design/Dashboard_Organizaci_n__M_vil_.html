@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Organización Móvil — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col pb-24">
+
+  <!-- Header móvil -->
+  <header class="bg-surface-card border-b border-outline-subtle sticky top-0 z-30 px-md h-16 flex items-center justify-between gap-sm">
+    <div class="flex items-center gap-sm">
+      <svg width="30" height="18" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+        <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#0B172B" stroke-width="6.5" stroke-linecap="round"></path>
+        <path d="M48 28C42 24 36 14 26 14" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"></path>
+        <circle cx="26" cy="28" r="5" fill="#0F766E"></circle>
+        <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+      </svg>
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Organización Demo</span>
+    </div>
+    <span data-design-text-token="label-md" class="font-label text-label-md px-sm py-xs rounded-full bg-warning-container text-on-warning-container">DEMO</span>
+  </header>
+
+  <main class="flex-1 px-md py-lg flex flex-col gap-lg">
+    <section class="flex flex-col gap-xs">
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Hola, equipo de Organización Demo</h1>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+        Datos ficticios de demostración. Sin rankings ni decisiones automáticas.
+      </p>
+    </section>
+
+    <!-- 4 KPIs en cuadrícula 2x2 -->
+    <section aria-label="Indicadores" class="grid grid-cols-2 gap-sm">
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Invitaciones</span>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">24</p>
+      </article>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">En progreso</span>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-link tabular-nums">6</p>
+      </article>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Completadas</span>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-shield tabular-nums">14</p>
+      </article>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Por revisar</span>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-warning tabular-nums">4</p>
+      </article>
+    </section>
+
+    <!-- Actividad reciente -->
+    <section class="flex flex-col gap-sm">
+      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Actividad reciente</h2>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="code-md" class="font-code text-code-md text-on-surface tabular-nums">INF-8421-DEMO</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Supervisor de personal</span>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-shield-container text-on-shield-container font-label text-label-md">Completada</span>
+      </article>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="code-md" class="font-code text-code-md text-on-surface tabular-nums">INF-5504-DEMO</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Servicio al cliente</span>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Revisión</span>
+      </article>
+    </section>
+  </main>
+
+  <!-- FAB accesible móvil -->
+  <a href="#nueva-bateria" aria-label="Nueva batería" class="fixed right-md bottom-20 z-40 inline-flex items-center gap-xs min-h-[48px] px-lg rounded-full bg-primary text-on-primary shadow-md hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+    <span data-design-text-token="label-lg" class="font-label text-label-lg">Nueva batería</span>
+  </a>
+
+  <!-- Tab Bar / Bottom Navigation (5 destinos) -->
+  <nav aria-label="Navegación principal" class="fixed bottom-0 inset-x-0 z-40 bg-surface-card border-t border-outline-subtle h-16 px-xs grid grid-cols-5 items-center">
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[44px] text-primary">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      <span data-design-text-token="label-md" class="font-label text-body-sm">Inicio</span>
+    </a>
+    <a href="#catalogo" class="flex flex-col items-center justify-center min-h-[44px] text-text-secondary hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">library_books</span>
+      <span data-design-text-token="label-md" class="font-label text-body-sm">Catálogo</span>
+    </a>
+    <a href="#baterias" class="flex flex-col items-center justify-center min-h-[44px] text-text-secondary hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">layers</span>
+      <span data-design-text-token="label-md" class="font-label text-body-sm">Baterías</span>
+    </a>
+    <a href="#resultados" class="flex flex-col items-center justify-center min-h-[44px] text-text-secondary hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">analytics</span>
+      <span data-design-text-token="label-md" class="font-label text-body-sm">Resultados</span>
+    </a>
+    <a href="#perfil" class="flex flex-col items-center justify-center min-h-[44px] text-text-secondary hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      <span data-design-text-token="label-md" class="font-label text-body-sm">Perfil</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wizard Nueva Batería — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Header contextual -->
+  <header class="bg-surface-card border-b border-outline-subtle min-h-[72px] py-sm px-md lg:px-xl flex flex-wrap items-center justify-between gap-md">
+    <div class="flex flex-wrap items-center gap-md">
+      <a href="#dashboard" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-md border border-outline-subtle text-on-surface hover:bg-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Volver al panel</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Configurar nueva batería</h1>
+    </div>
+    <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs rounded-full bg-warning-container text-on-warning-container">DEMOSTRACIÓN · Sin envío real</span>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+    <!-- Stepper 4 pasos -->
+    <nav aria-label="Pasos de configuración" class="grid grid-cols-4 gap-sm">
+      <button type="button" onclick="goStep(1)" id="tab-1" class="p-md rounded-md bg-primary text-on-primary text-left flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md">1. Perfil</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm opacity-90">Puesto o libre</span>
+      </button>
+      <button type="button" onclick="goStep(2)" id="tab-2" class="p-md rounded-md bg-surface-card border border-outline-subtle text-on-surface text-left flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md">2. Evaluaciones</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Módulos y tiempos</span>
+      </button>
+      <button type="button" onclick="goStep(3)" id="tab-3" class="p-md rounded-md bg-surface-card border border-outline-subtle text-on-surface text-left flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md">3. Condiciones</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Modalidad IA y accesibilidad</span>
+      </button>
+      <button type="button" onclick="goStep(4)" id="tab-4" class="p-md rounded-md bg-surface-card border border-outline-subtle text-on-surface text-left flex flex-col gap-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md">4. Compartir</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Código de ejemplo</span>
+      </button>
+    </nav>
+
+    <!-- Paso 1: Perfil -->
+    <section id="step-1" class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-lg">
+      <div class="flex flex-wrap items-center justify-between gap-sm">
+        <div class="flex flex-col gap-xs">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Selecciona un perfil de puesto (20 editables o personalizado)</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+            Mapa formativo preliminar para sugerir módulos personalizables; nunca funciona como criterio laboral validado ni filtro automático.
+          </p>
+        </div>
+        <a href="../profiles-desktop/CatalogoPerfilesDesktop.html" class="min-h-[44px] px-md rounded-md border border-outline text-on-surface hover:border-primary font-label text-label-md inline-flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+          <span>Ver los 20 perfiles</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Puesto del catálogo (20 posiciones en 4 categorías)</span>
+          <select id="wizard-profile-select" onchange="onWizardProfileChange()" class="min-h-[44px] px-md rounded-md border border-outline bg-surface font-body text-body-md">
+            <optgroup label="Operativos y servicios (5)">
+              <option value="Operario de producción">Operario de producción (C02, C05, P01 · ~32 min)</option>
+              <option value="Logística y distribución">Logística y distribución (C02, C03, P01 · ~34 min)</option>
+              <option value="Servicio al cliente">Servicio al cliente (W02, P04, P03, C04 · ~44 min)</option>
+              <option value="Vendedor de tienda y cajero">Vendedor de tienda y cajero (W02, C03, C02 · ~34 min)</option>
+              <option value="Técnico de mantenimiento">Técnico de mantenimiento (C01, C02, W03 · ~39 min)</option>
+            </optgroup>
+            <optgroup label="Administrativos y profesionales (5)">
+              <option value="Auxiliar administrativo">Auxiliar administrativo (C02, C04, C03, F02 · ~47 min)</option>
+              <option value="Ejecutivo comercial">Ejecutivo comercial (W04, W02, P04 · ~38 min)</option>
+              <option value="Ejecutivo de cuentas corporativas">Ejecutivo de cuentas corporativas (W04, W03, P04, F01 · ~52 min)</option>
+              <option value="Analista financiero y contable">Analista financiero y contable (C03, C01, C02, F02 · ~52 min)</option>
+              <option value="Analista de datos">Analista de datos (C01, C03, F02, C04 · ~52 min)</option>
+            </optgroup>
+            <optgroup label="Supervisión y coordinación (5)">
+              <option value="Supervisor de personal" selected>Supervisor de personal (W01, W03, P04, F01 · ~53 min)</option>
+              <option value="Coordinador de Recursos Humanos">Coordinador de Recursos Humanos (P02, P04, W03, F02 · ~51 min)</option>
+              <option value="Coordinador de operaciones">Coordinador de operaciones (W01, W03, C03, F01 · ~53 min)</option>
+              <option value="Calidad y cumplimiento">Calidad y cumplimiento (C02, C01, W03, P01 · ~51 min)</option>
+              <option value="Coordinador de proyectos">Coordinador de proyectos (W03, P04, F01, F02 · ~53 min)</option>
+            </optgroup>
+            <optgroup label="Gerencia y especialistas estratégicos (5)">
+              <option value="Gerente de operaciones">Gerente de operaciones (W01, W03, C03, F01 · ~53 min)</option>
+              <option value="Gerente general">Gerente general (W01, W03, W04, F01 · ~55 min)</option>
+              <option value="Especialista en tecnología e innovación">Especialista en tecnología e innovación (F02, C01, F01, W03 · ~56 min)</option>
+              <option value="Gerente de Recursos Humanos">Gerente de Recursos Humanos (W01, W03, P04, F01 · ~53 min)</option>
+              <option value="Gerente comercial">Gerente comercial (W04, W01, W03, F02 · ~58 min)</option>
+            </optgroup>
+            <option value="Perfil personalizado">Crear perfil personalizado (libre)</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Nombre personalizado (opcional)</span>
+          <input id="wizard-custom-name" type="text" placeholder="Ej. Líder de experiencia digital" class="min-h-[44px] px-md rounded-md border border-outline bg-surface font-body text-body-md">
+        </label>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="goStep(2)" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">Personalizar evaluaciones recomendadas</button>
+      </div>
+    </section>
+
+    <!-- Paso 2: Evaluaciones -->
+    <section id="step-2" hidden class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Módulos y modalidad de IA</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Duración total estimada: <strong class="text-on-surface tabular-nums">40 min</strong></p>
+        </div>
+      </div>
+      <div class="flex flex-col gap-sm">
+        <label class="p-md rounded-md border border-outline-subtle flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <div>
+              <p class="font-title text-title-md text-on-surface">W01 · Liderazgo y supervisión (15 min)</p>
+              <p class="font-body text-body-sm text-text-secondary">Estado: Experimental · Modalidad: Autónoma</p>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Experimental</span>
+        </label>
+        <label class="p-md rounded-md border border-outline-subtle flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <div>
+              <p class="font-title text-title-md text-on-surface">W03 · Toma de decisiones (14 min)</p>
+              <p class="font-body text-body-sm text-text-secondary">Estado: Experimental · Modalidad: Autónoma</p>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Experimental</span>
+        </label>
+        <label class="p-md rounded-md border border-outline-subtle flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <div>
+              <p class="font-title text-title-md text-on-surface">F02 · Competencia digital e IA (15 min)</p>
+              <p class="font-body text-body-sm text-text-secondary">Estado: Experimental · Modalidad: IA autorizada</p>
+            </div>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-future-container text-on-future-container font-label text-label-md">IA autorizada</span>
+        </label>
+      </div>
+      <div class="flex justify-between">
+        <button type="button" onclick="goStep(1)" class="min-h-[44px] px-lg rounded-md border border-outline text-on-surface font-label text-label-lg">Anterior</button>
+        <button type="button" onclick="goStep(3)" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">Continuar a condiciones</button>
+      </div>
+    </section>
+
+    <!-- Paso 3: Condiciones -->
+    <section id="step-3" hidden class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-lg">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Condiciones, plazo y accesibilidad</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Identificador seudónimo (sin cédula)</span>
+          <input type="text" value="PART-DEMO-042" class="min-h-[44px] px-md rounded-md border border-outline bg-surface-card font-code text-code-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Vigencia del enlace</span>
+          <select class="min-h-[44px] px-md rounded-md border border-outline bg-surface-card font-body text-body-md">
+            <option>7 días calendario</option>
+            <option>72 horas</option>
+          </select>
+        </label>
+      </div>
+      <label class="flex items-center gap-sm p-md rounded-md bg-surface border border-outline-subtle">
+        <input type="checkbox" checked class="w-5 h-5 rounded text-primary">
+        <span class="font-body text-body-md text-on-surface">Habilitar tiempo ampliado (+25%) y pausa/reanudación por accesibilidad</span>
+      </label>
+      <div class="flex justify-between">
+        <button type="button" onclick="goStep(2)" class="min-h-[44px] px-lg rounded-md border border-outline text-on-surface font-label text-label-lg">Anterior</button>
+        <button type="button" onclick="goStep(4)" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">Generar código de ejemplo</button>
+      </div>
+    </section>
+
+    <!-- Paso 4: Confirmación y compartir -->
+    <section id="step-4" hidden class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Invitación de ejemplo lista</h2>
+        <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Simulado en demo</span>
+      </div>
+      <div class="bg-surface border border-outline-subtle rounded-lg p-lg flex flex-col md:flex-row items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-text-secondary">Código único de participante (ejemplo)</span>
+          <span class="font-code text-headline-md text-primary tabular-nums">INF-9042-DEMO</span>
+          <span class="font-body text-body-sm text-text-secondary">En producción se genera un token aleatorio de 128 bits en servidor.</span>
+        </div>
+        <div class="w-24 h-24 rounded-md bg-surface-card border border-outline flex items-center justify-center text-on-surface" aria-label="Código QR de ejemplo">
+          <span class="material-symbols-outlined text-[48px]" aria-hidden="true">qr_code_2</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-sm">
+        <button type="button" onclick="alert(&#39;Acción simulada en modo demostración.&#39;)" class="min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">Copiar enlace (demo)</button>
+        <button type="button" onclick="alert(&#39;Acción simulada en modo demostración.&#39;)" class="min-h-[44px] px-md rounded-md border border-outline text-on-surface font-label text-label-md">Compartir por WhatsApp (simulado)</button>
+        <button type="button" onclick="alert(&#39;Acción simulada en modo demostración.&#39;)" class="min-h-[44px] px-md rounded-md border border-outline text-on-surface font-label text-label-md">Enviar por correo (simulado)</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function goStep(n) {
+      [1,2,3,4].forEach(i => {
+        document.getElementById('step-' + i).hidden = (i !== n);
+        const tab = document.getElementById('tab-' + i);
+        if (i === n) {
+          tab.className = 'p-md rounded-md bg-primary text-on-primary text-left flex flex-col gap-xs';
+        } else {
+          tab.className = 'p-md rounded-md bg-surface-card border border-outline-subtle text-on-surface text-left flex flex-col gap-xs';
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

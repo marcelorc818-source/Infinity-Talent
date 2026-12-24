@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados, Informe y Shield — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-surface-card border-b border-outline-subtle min-h-[72px] py-sm px-md lg:px-xl flex flex-wrap items-center justify-between gap-md">
+    <div class="flex flex-wrap items-center gap-md">
+      <a href="#dashboard" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-md border border-outline-subtle text-on-surface hover:bg-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Dashboard</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Informe Descriptivo · INF-8421-DEMO</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-sm">
+      <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">DEMOSTRACIÓN · Datos ficticios</span>
+      <button type="button" onclick="alert(&#39;Exportación PDF de 2–3 páginas simulada en prototipo.&#39;)" class="min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">Exportar PDF (demo)</button>
+    </div>
+  </header>
+
+  <main class="max-w-[1200px] w-full mx-auto px-xl py-xl flex flex-col gap-xl">
+    <!-- Visualización de generación de resultados (Three.js ready + respaldo estático) -->
+    <section data-threejs-scene="infinity-sphere-v1" data-effects="spherical-orbital-motion,subtle-glow,glassmorphism" data-reduced-motion-fallback="static-image" class="bg-night-navy text-on-night-navy border border-luminous-teal/30 rounded-lg p-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj_vMY1jMySTzvU1zHoEcFa37SpRiJ6mDMlxjzguC_6Vt8BEokRPd_Fb-NyPt3KxU4jeVt511otoe3ERQWERiXTxxB_ViYt7g-y2hhcd7365QjhH15IZ-OoF1lWIxmHnqtiOmIBvSxms-8Lhl-_2ars2r63megh-Cwz3JK2da7FyWNAOWFUcpvbEP-DQf76SQtCQ4YubAcVMezYRriFnvsC5_zlFAZ0GrNisLd2vWICQAIqs59AlcJiYZU" alt="Isotipo 3D Esfera Digital Infinita en generación de informe" class="w-14 h-14 rounded-md object-cover border border-luminous-teal/40 shrink-0" data-stitch-original-src="ed2060d39a363ccc===../../images/isotipo_3d_esfera.jpg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-luminous-teal">Infinity Analytics · Síntesis descriptiva completada</span>
+          <p class="font-body text-body-sm text-on-night-navy/85">
+            Infinity Talent by Novanty CR — Por Andrey Rodríguez · Logo simplificado reservado para exportación PDF.
+          </p>
+        </div>
+      </div>
+      <span class="px-md py-xs rounded-full bg-surface-card/10 border border-luminous-teal/30 font-code text-body-sm text-luminous-teal">
+        prefers-reduced-motion: compatible
+      </span>
+    </section>
+
+    <!-- Encabezado del informe (sin ranking ni foto) -->
+    <section class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col md:flex-row justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-primary">Infinity Analytics · Informe Formativo</span>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Participante Demo #042 · Supervisor de personal</h2>
+        <p class="font-body text-body-sm text-text-secondary">
+          Fecha: 21 dic 2026 (America/Costa_Rica) · Instrumentos: W01 (v1.0), W03 (v1.0), P04 (v1.0), F01 (v1.0) · Estado: Experimental
+        </p>
+      </div>
+      <div class="bg-surface border border-outline-subtle rounded-md p-md max-w-sm">
+        <p class="font-body text-body-sm text-text-secondary">
+          Este informe describe tendencias y aciertos por instrumento. No produce ranking, etiqueta apto/no apto ni predicción de desempeño.
+        </p>
+      </div>
+    </section>
+
+    <!-- Gráficos: Radar comparable + Barras con denominador explícito -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+      <article class="lg:col-span-5 bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-md">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Perfil descriptivo (escala 1–5)</h3>
+        <div class="flex items-center justify-center py-md">
+          <svg width="240" height="220" viewBox="0 0 240 220" aria-label="Gráfico radar de dimensiones comparables">
+            <polygon points="120,25 200,82 170,180 70,180 40,82" fill="none" stroke="#CBD5E1" stroke-width="1"></polygon>
+            <polygon points="120,55 170,92 152,155 88,155 70,92" fill="none" stroke="#E2E8F0" stroke-width="1"></polygon>
+            <polygon points="120,40 185,88 158,162 84,150 58,88" fill="#0F766E" fill-opacity="0.2" stroke="#0F766E" stroke-width="2.5"></polygon>
+            <text x="120" y="16" text-anchor="middle" font-size="11" fill="#0B172B">Comunicación</text>
+            <text x="206" y="84" text-anchor="start" font-size="11" fill="#0B172B">Criterio</text>
+            <text x="174" y="198" text-anchor="middle" font-size="11" fill="#0B172B">Colaboración</text>
+            <text x="66" y="198" text-anchor="middle" font-size="11" fill="#0B172B">Adaptabilidad</text>
+            <text x="34" y="84" text-anchor="end" font-size="11" fill="#0B172B">Seguimiento</text>
+          </svg>
+        </div>
+      </article>
+
+      <article class="lg:col-span-7 bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-md">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Resultados por módulo (unidades explícitas)</h3>
+        <div class="flex flex-col gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="font-title text-on-surface">W01 · Liderazgo y supervisión</span>
+              <span class="font-code tabular-nums text-on-surface">18 / 24 puntos rúbrica</span>
+            </div>
+            <div class="w-full h-3 bg-surface rounded-full overflow-hidden border border-outline-subtle">
+              <div class="w-3/4 h-full bg-primary"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="font-title text-on-surface">W03 · Toma de decisiones</span>
+              <span class="font-code tabular-nums text-on-surface">15 / 20 puntos rúbrica</span>
+            </div>
+            <div class="w-full h-3 bg-surface rounded-full overflow-hidden border border-outline-subtle">
+              <div class="w-3/4 h-full bg-link"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <div class="flex justify-between font-body text-body-sm">
+              <span class="font-title text-on-surface">F01 · Adaptabilidad (Future)</span>
+              <span class="font-code tabular-nums text-on-surface">4.2 / 5.0 escala</span>
+            </div>
+            <div class="w-full h-3 bg-surface rounded-full overflow-hidden border border-outline-subtle">
+              <div class="w-4/5 h-full bg-future"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Fortalezas y Desarrollo -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-sm">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Fortalezas observadas</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Prioriza la claridad en instrucciones operativas y busca validar información antes de escalar incidencias.
+        </p>
+      </article>
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-sm">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Acciones formativas sugeridas</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Practicar sesiones breves de retroalimentación estructurada (situación-comportamiento-impacto) y verificación de datos asistidos por IA.
+        </p>
+      </article>
+    </section>
+
+    <!-- Sección SEPARADA: Infinity Talent Shield -->
+    <section class="bg-shield-container/50 border border-shield/30 rounded-lg p-lg flex flex-col gap-md">
+      <div class="flex flex-wrap items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-shield text-[24px]" aria-hidden="true">verified_user</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Infinity Talent Shield · Condiciones de sesión (separado de puntuaciones)</h3>
+        </div>
+        <span class="px-md py-xs rounded-full bg-shield-container text-on-shield-container font-label text-label-md">Contexto documentado</span>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">
+        Estado descriptivo: <strong>Registro disponible</strong>. No se utiliza cámara, micrófono, geolocalización ni probabilidades de fraude. Los eventos de cliente no alteran puntuaciones.
+      </p>
+      <div class="bg-surface-card border border-outline-subtle rounded-md p-md text-body-sm text-on-surface flex flex-col gap-xs">
+        <p><strong>Secuencia factual (demo):</strong> Sesión de 28 min · 2 transiciones a segundo plano · Reconexión de 35 s.</p>
+        <p><strong>Nota del participante:</strong> «Recibí una llamada breve y perdí señal móvil durante unos segundos.»</p>
+        <p><strong>Revisión humana:</strong> Contexto documentado por Evaluador Demo · Sin incidencia metodológica.</p>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

@@ -1,0 +1,727 @@
+import React, { useMemo, useState } from 'react';
+import {
+  Check,
+  ChevronRight,
+  Copy,
+  Mail,
+  MessageCircle,
+  RotateCcw,
+  X,
+} from 'lucide-react';
+import { AppRoute, JobProfile } from '../types/infinity';
+import {
+  ASSESSMENT_MODULES,
+  JOB_CATEGORIES,
+  calcModulesMinutes,
+} from '../data/infinityData';
+import { BrandMark } from '../components/BrandMark';
+import { QrCodeSvg } from '../components/Charts';
+import { AnimatedBrandIcon, BrandIconName } from '../components/AnimatedBrandIcon';
+
+interface BatteryWizardProps {
+  profiles: JobProfile[];
+  initialProfileName?: string;
+  initialModules?: string[];
+  onCreateSession: (payload: {
+    profileName: string;
+    alias: string;
+    modules: string[];
+    validity: string;
+    extendedTime: boolean;
+  }) => string;
+  onLaunchParticipant: (code: string) => void;
+  onNavigate: (route: AppRoute) => void;
+  onToast: (msg: string) => void;
+}
+
+export const BatteryWizard: React.FC<BatteryWizardProps> = ({
+  profiles,
+  initialProfileName = 'Supervisor de personal',
+  initialModules,
+  onCreateSession,
+  onLaunchParticipant,
+  onNavigate,
+  onToast,
+}) => {
+  const isInitialCustom = initialProfileName === 'Perfil personalizado';
+  const defaultCatalogProfile =
+    profiles.find((p) => p.name === initialProfileName)?.name ||
+    profiles[0]?.name ||
+    'Supervisor de personal';
+
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [batteryMode, setBatteryMode] = useState<'profile' | 'custom'>(
+    isInitialCustom ? 'custom' : 'profile'
+  );
+  const [profileName, setProfileName] = useState(defaultCatalogProfile);
+  const [customName, setCustomName] = useState('');
+  const [selectedModules, setSelectedModules] = useState<string[]>(() => {
+    if (initialModules && initialModules.length > 0) return initialModules;
+    if (isInitialCustom) return [];
+    const found = profiles.find((p) => p.name === defaultCatalogProfile);
+    return found ? [...found.modules] : ['W01', 'W03', 'F02'];
+  });
+  const [alias, setAlias] = useState('PART-DEMO-042');
+  const [validity, setValidity] = useState('7 días calendario');
+  const [extendedTime, setExtendedTime] = useState(true);
+  const [generatedCode, setGeneratedCode] = useState('INF-9042-DEMO');
+  const [copied, setCopied] = useState(false);
+
+  const activeProfile = useMemo(
+    () => profiles.find((p) => p.name === profileName) || profiles[0],
+    [profiles, profileName]
+  );
+
+  const selectedModuleDetails = useMemo(
+    () =>
+      selectedModules
+        .map((id) => ASSESSMENT_MODULES.find((m) => m.id === id))
+        .filter((m): m is NonNullable<typeof m> => Boolean(m)),
+    [selectedModules]
+  );
+
+  const baseMinutes = useMemo(
+    () => calcModulesMinutes(selectedModules),
+    [selectedModules]
+  );
+
+  const totalMinutes = useMemo(() => {
+    return extendedTime ? Math.round(baseMinutes * 1.25) : baseMinutes;
+  }, [baseMinutes, extendedTime]);
+
+  const handleProfileChange = (nextName: string) => {
+    setProfileName(nextName);
+    setBatteryMode('profile');
+    const match = profiles.find((p) => p.name === nextName);
+    if (match) {
+      setSelectedModules([...match.modules]);
+    }
+  };
+
+  const handleModeSwitch = (mode: 'profile' | 'custom') => {
+    setBatteryMode(mode);
+    if (mode === 'profile') {
+      const target = profiles.find((p) => p.name === profileName) || profiles[0];
+      if (target) {
+        setProfileName(target.name);
+        setSelectedModules([...target.modules]);
+      }
+    } else {
+      setSelectedModules([]);
+    }
+  };
+
+  const toggleMod = (id: string) => {
+    setSelectedModules((prev) =>
+      prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+    );
+  };
+
+  const handleGenerateCode = () => {
+    const finalName =
+      customName.trim() ||
+      (batteryMode === 'custom' ? 'Batería personalizada' : profileName);
+    const code = onCreateSession({
+      profileName: finalName,
+      alias: alias.trim() || 'PART-DEMO',
+      modules: selectedModules.length > 0 ? selectedModules : ['W01', 'W03'],
+      validity,
+      extendedTime,
+    });
+    setGeneratedCode(code);
+    setStep(4);
+    onToast(`Invitación ${code} registrada en el panel de demostración.`);
+  };
+
+  const handleCopy = () => {
+    const demoUrl = `${window.location.origin}${window.location.pathname}#participant/${generatedCode}`;
+    navigator.clipboard?.writeText(demoUrl).catch(() => undefined);
+    setCopied(true);
+    onToast('Enlace de demostración copiado al portapapeles.');
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const selectableModules = ASSESSMENT_MODULES.filter((m) => !m.restricted);
+
+  const profileModulesChanged =
+    batteryMode === 'profile' &&
+    activeProfile &&
+    (activeProfile.modules.length !== selectedModules.length ||
+      activeProfile.modules.some((id) => !selectedModules.includes(id)));
+
+  return (
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <header className="bg-surface-card border-b border-outline-subtle min-h-[70px] py-2.5 px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => onNavigate('dashboard')}
+            className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+            aria-label="Ir a Inicio / Panel"
+          >
+            <BrandMark variant="light" width={30} height={18} animated />
+          </button>
+
+          <nav aria-label="Ubicación actual" className="flex items-center gap-1.5 text-sm min-w-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('dashboard')}
+              className="group inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors font-label text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <AnimatedBrandIcon name="home" size="xs" animated={false} />
+              <span>Inicio / Panel</span>
+            </button>
+            <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
+            <h1 className="font-headline text-sm sm:text-base font-bold text-on-surface truncate">
+              Configurar nueva batería
+            </h1>
+          </nav>
+        </div>
+
+        <span className="font-label text-xs font-medium text-warning whitespace-nowrap">
+          Demostración · Sin envío real
+        </span>
+      </header>
+
+      <main className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8 anim-enter">
+        {/* Stepper */}
+        <nav
+          aria-label="Pasos de configuración"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+        >
+          {(
+            [
+              [1, '1. Perfil', 'Puesto o libre'],
+              [2, '2. Evaluaciones', 'Módulos y tiempos'],
+              [3, '3. Condiciones', 'IA y accesibilidad'],
+              [4, '4. Compartir', 'Código de ejemplo'],
+            ] as [1 | 2 | 3 | 4, string, string][]
+          ).map(([n, title, sub]) => {
+            const active = step === n;
+            return (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setStep(n)}
+                className={`p-3.5 rounded-xl text-left flex flex-col gap-0.5 transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-primary text-on-primary'
+                    : 'bg-surface-card border border-outline-subtle text-on-surface hover:border-primary'
+                }`}
+              >
+                <span className="font-label text-sm font-semibold">{title}</span>
+                <span
+                  className={`font-body text-xs ${
+                    active ? 'text-on-primary/85' : 'text-text-secondary'
+                  }`}
+                >
+                  {sub}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Paso 1 */}
+        {step === 1 && (
+          <section className="bg-surface-card border border-outline-subtle rounded-2xl p-6 flex flex-col gap-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="flex flex-col gap-1 max-w-xl">
+                <h2 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+                  Define el punto de partida de la batería
+                </h2>
+                <p className="font-body text-sm text-text-secondary">
+                  Mapa formativo preliminar para sugerir módulos personalizables; nunca funciona como criterio laboral validado ni filtro automático.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('profiles')}
+                className="group min-h-[40px] px-3.5 rounded-md border border-outline text-on-surface hover:border-primary font-label text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <AnimatedBrandIcon name="profiles" size="xs" animated={false} />
+                Ver los {profiles.length} perfiles
+              </button>
+            </div>
+
+            {/* Mode Toggle */}
+            <div
+              role="tablist"
+              aria-label="Modo de armado de batería"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-xl bg-surface border border-outline-subtle"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={batteryMode === 'profile'}
+                onClick={() => handleModeSwitch('profile')}
+                className={`group min-h-[46px] px-4 py-2.5 rounded-lg font-label text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  batteryMode === 'profile'
+                    ? 'bg-primary text-on-primary shadow-sm'
+                    : 'text-on-surface hover:bg-surface-card'
+                }`}
+              >
+                <AnimatedBrandIcon
+                  name="profiles"
+                  size="xs"
+                  surface={batteryMode === 'profile' ? 'dark' : 'light'}
+                  animated={false}
+                />
+                <span>Usar perfil sugerido</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={batteryMode === 'custom'}
+                onClick={() => handleModeSwitch('custom')}
+                className={`group min-h-[46px] px-4 py-2.5 rounded-lg font-label text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                  batteryMode === 'custom'
+                    ? 'bg-primary text-on-primary shadow-sm'
+                    : 'text-on-surface hover:bg-surface-card'
+                }`}
+              >
+                <AnimatedBrandIcon
+                  name="wizard"
+                  size="xs"
+                  surface={batteryMode === 'custom' ? 'dark' : 'light'}
+                  animated={false}
+                />
+                <span>Armar batería desde cero (libre)</span>
+              </button>
+            </div>
+
+            {batteryMode === 'profile' ? (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+                  <label className="md:col-span-8 flex flex-col gap-1.5">
+                    <span className="font-label text-sm font-medium text-on-surface">
+                      Puesto ({profiles.length} perfiles)
+                    </span>
+                    <select
+                      value={profileName}
+                      onChange={(e) => handleProfileChange(e.target.value)}
+                      className="w-full min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-body text-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                    >
+                      {JOB_CATEGORIES.map((cat) => (
+                        <optgroup key={cat} label={cat}>
+                          {profiles
+                            .filter((p) => p.category === cat)
+                            .map((p) => (
+                              <option key={p.id} value={p.name}>
+                                {p.name} (~{calcModulesMinutes(p.modules)} min)
+                              </option>
+                            ))}
+                        </optgroup>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label className="md:col-span-4 flex flex-col gap-1.5">
+                    <span className="font-label text-sm font-medium text-on-surface">
+                      Etiqueta (opcional)
+                    </span>
+                    <input
+                      type="text"
+                      value={customName}
+                      onChange={(e) => setCustomName(e.target.value)}
+                      placeholder="Ej. Líder digital"
+                      className="w-full min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-body text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                    />
+                  </label>
+                </div>
+
+                {/* Live Module Preview */}
+                <div className="bg-surface border border-outline-subtle rounded-xl p-4 sm:p-5 flex flex-col gap-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-label text-sm font-semibold text-on-surface">
+                        Vista previa de módulos incluidos
+                      </span>
+                      <span className="font-code text-xs font-semibold text-on-primary-container bg-primary-container px-2 py-0.5 rounded tabular-nums">
+                        {selectedModuleDetails.length} módulos
+                      </span>
+                      {profileModulesChanged && activeProfile && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedModules([...activeProfile.modules])}
+                          className="inline-flex items-center gap-1 font-label text-xs font-medium text-primary hover:underline cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          Restaurar sugeridos
+                        </button>
+                      )}
+                    </div>
+                    <div className="inline-flex items-center gap-2 text-sm font-label font-semibold text-primary tabular-nums">
+                      <AnimatedBrandIcon name="clock" size="xs" animated={false} />
+                      <span>Tiempo total estimado: ~{baseMinutes} min</span>
+                    </div>
+                  </div>
+
+                  {selectedModuleDetails.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {selectedModuleDetails.map((m) => {
+                        const isFuture = m.family === 'Future Skills';
+                        return (
+                          <span
+                            key={m.id}
+                            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-body ${
+                              isFuture
+                                ? 'bg-future-container/60 border-future/30 text-on-future-container'
+                                : 'bg-primary-container/45 border-primary/25 text-on-primary-container'
+                            }`}
+                          >
+                            <span className="font-code font-semibold">{m.id}</span>
+                            <span className="font-medium">{m.name}</span>
+                            <span className="font-code text-xs opacity-75 tabular-nums">
+                              {m.durationMin}m
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => toggleMod(m.id)}
+                              aria-label={`Quitar módulo ${m.id} ${m.name}`}
+                              className="ml-0.5 p-0.5 rounded hover:bg-black/10 transition-colors cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="font-body text-sm text-text-secondary">
+                      Quitaste todos los módulos sugeridos. Puedes restaurarlos o elegir nuevos módulos en el Paso 2.
+                    </p>
+                  )}
+
+                  {activeProfile && (
+                    <p className="font-body text-xs text-text-secondary border-t border-outline-subtle pt-2.5">
+                      <strong className="text-on-surface">Enfoque orientativo ({activeProfile.name}):</strong>{' '}
+                      {activeProfile.desc} En el siguiente paso podrás activar, quitar o sumar cualquiera de los 18 módulos disponibles del catálogo de 19 evaluaciones.
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="flex flex-col gap-4">
+                <label className="flex flex-col gap-1.5">
+                  <span className="font-label text-sm font-medium text-on-surface">
+                    Nombre de la batería personalizada
+                  </span>
+                  <input
+                    type="text"
+                    value={customName}
+                    onChange={(e) => setCustomName(e.target.value)}
+                    placeholder="Ej. Evaluación formativa de ingreso comercial"
+                    className="w-full min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-body text-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                  />
+                </label>
+
+                <div className="bg-surface border border-outline-subtle rounded-xl p-4 sm:p-5 flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-label text-sm font-semibold text-on-surface">
+                      Selección libre ({selectedModuleDetails.length} módulos activos)
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-sm font-label font-semibold text-primary tabular-nums">
+                      <AnimatedBrandIcon name="clock" size="xs" animated={false} />
+                      <span>Tiempo total estimado: ~{baseMinutes} min</span>
+                    </span>
+                  </div>
+
+                  {selectedModuleDetails.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                      {selectedModuleDetails.map((m) => (
+                        <span
+                          key={m.id}
+                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-body ${
+                            m.family === 'Future Skills'
+                              ? 'bg-future-container/60 border-future/30 text-on-future-container'
+                              : 'bg-primary-container/45 border-primary/25 text-on-primary-container'
+                          }`}
+                        >
+                          <span className="font-code font-semibold">{m.id}</span>
+                          <span className="font-medium">{m.name}</span>
+                          <span className="font-code text-xs opacity-75 tabular-nums">
+                            {m.durationMin}m
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleMod(m.id)}
+                            aria-label={`Quitar módulo ${m.id} ${m.name}`}
+                            className="ml-0.5 p-0.5 rounded hover:bg-black/10 cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="font-body text-sm text-text-secondary">
+                      Inicias con una batería en blanco. Pulsa <strong>Elegir evaluaciones manualmente</strong> para marcar los módulos que necesites de los 4 bloques formativos (Personalidad, Cognición, Laborales y Future Skills).
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="min-h-[44px] px-6 rounded-md bg-primary text-on-primary hover:bg-on-primary-container font-label text-sm font-semibold cursor-pointer"
+              >
+                {batteryMode === 'profile'
+                  ? 'Personalizar evaluaciones recomendadas'
+                  : 'Elegir evaluaciones manualmente'}
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* Paso 2 */}
+        {step === 2 && (
+          <section className="bg-surface-card border border-outline-subtle rounded-2xl p-6 flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+                  Módulos y modalidad de IA
+                </h2>
+                <p className="font-body text-sm text-text-secondary">
+                  {selectedModules.length} seleccionados · Duración total estimada:{' '}
+                  <strong className="text-on-surface tabular-nums">
+                    {calcModulesMinutes(selectedModules)} min
+                  </strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-[420px] overflow-y-auto pr-1">
+              {selectableModules.map((m) => {
+                const checked = selectedModules.includes(m.id);
+                return (
+                  <label
+                    key={m.id}
+                    className={`group p-3.5 rounded-lg border flex items-center justify-between gap-3 cursor-pointer transition-colors ${
+                      checked
+                        ? 'border-primary bg-primary-container/25'
+                        : 'border-outline-subtle bg-surface hover:border-outline'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleMod(m.id)}
+                        className="w-4 h-4 rounded text-primary focus:ring-primary shrink-0"
+                      />
+                      <AnimatedBrandIcon
+                        name={m.id as BrandIconName}
+                        size="xs"
+                        animated={false}
+                      />
+                      <div className="min-w-0">
+                        <p className="font-title text-sm font-semibold text-on-surface truncate">
+                          {m.id} · {m.name}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                          <span className="font-body text-xs text-text-secondary">
+                            {m.family}
+                          </span>
+                          <span aria-hidden="true" className="text-outline text-xs">·</span>
+                          <span
+                            className={`inline-flex items-center px-1.5 py-0.5 rounded font-label text-[11px] font-semibold ${
+                              m.mode === 'IA autorizada'
+                                ? 'bg-future-container/75 text-future border border-future/25'
+                                : 'bg-surface-card text-on-surface/75 border border-outline-subtle'
+                            }`}
+                          >
+                            {m.mode === 'IA autorizada' ? 'IA permitida' : 'Sin IA (Autónoma)'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <span className="font-code text-xs text-text-secondary tabular-nums shrink-0">
+                      {m.durationMin}m
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="min-h-[44px] px-5 rounded-md border border-outline text-on-surface font-label text-sm font-medium cursor-pointer"
+              >
+                Anterior
+              </button>
+              <button
+                type="button"
+                disabled={selectedModules.length === 0}
+                onClick={() => setStep(3)}
+                className="min-h-[44px] px-6 rounded-md bg-primary text-on-primary font-label text-sm font-semibold disabled:opacity-45 cursor-pointer"
+              >
+                Continuar a condiciones
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* Paso 3 */}
+        {step === 3 && (
+          <section className="bg-surface-card border border-outline-subtle rounded-2xl p-6 flex flex-col gap-6">
+            <div>
+              <h2 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+                Condiciones, plazo y accesibilidad
+              </h2>
+              <p className="font-body text-sm text-text-secondary">
+                No solicitamos documento de identidad, cámara ni geolocalización.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-sm font-medium text-on-surface">
+                  Identificador seudónimo (sin cédula)
+                </span>
+                <input
+                  type="text"
+                  value={alias}
+                  onChange={(e) => setAlias(e.target.value)}
+                  className="min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-code text-sm focus:border-primary focus:outline-none"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-sm font-medium text-on-surface">
+                  Vigencia del enlace
+                </span>
+                <select
+                  value={validity}
+                  onChange={(e) => setValidity(e.target.value)}
+                  className="min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-body text-sm focus:border-primary focus:outline-none"
+                >
+                  <option>7 días calendario</option>
+                  <option>72 horas</option>
+                  <option>14 días calendario</option>
+                </select>
+              </label>
+            </div>
+
+            <label className="flex items-start gap-3 p-4 rounded-xl bg-surface border border-outline-subtle cursor-pointer">
+              <input
+                type="checkbox"
+                checked={extendedTime}
+                onChange={(e) => setExtendedTime(e.target.checked)}
+                className="mt-0.5 w-4 h-4 rounded text-primary focus:ring-primary"
+              />
+              <div className="flex flex-col gap-0.5">
+                <span className="font-body text-sm font-medium text-on-surface">
+                  Habilitar tiempo ampliado (+25%) y pausa/reanudación por accesibilidad
+                </span>
+                <span className="font-body text-xs text-text-secondary tabular-nums">
+                  Duración efectiva estimada: {totalMinutes} min
+                </span>
+              </div>
+            </label>
+
+            <div className="flex justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="min-h-[44px] px-5 rounded-md border border-outline text-on-surface font-label text-sm font-medium cursor-pointer"
+              >
+                Anterior
+              </button>
+              <button
+                type="button"
+                onClick={handleGenerateCode}
+                className="min-h-[44px] px-6 rounded-md bg-primary text-on-primary font-label text-sm font-semibold hover:bg-on-primary-container cursor-pointer"
+              >
+                Generar código de ejemplo
+              </button>
+            </div>
+          </section>
+        )}
+
+        {/* Paso 4 */}
+        {step === 4 && (
+          <section className="bg-surface-card border border-outline-subtle rounded-2xl p-6 flex flex-col gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-headline text-xl sm:text-2xl font-bold text-on-surface">
+                Invitación de ejemplo lista
+              </h2>
+              <span className="font-label text-xs font-medium text-warning">
+                Simulado en demostración
+              </span>
+            </div>
+
+            <div className="bg-surface border border-outline-subtle rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-5">
+              <div className="flex flex-col gap-1.5 text-center md:text-left">
+                <span className="font-label text-xs font-medium text-text-secondary">
+                  Código único de participante ({customName.trim() || profileName})
+                </span>
+                <span className="font-code text-2xl sm:text-3xl font-semibold text-primary tabular-nums">
+                  {generatedCode}
+                </span>
+                <span className="font-body text-xs text-text-secondary">
+                  En producción se genera un token aleatorio de 128 bits en servidor. Vigencia: {validity}.
+                </span>
+              </div>
+              <QrCodeSvg value={generatedCode} />
+            </div>
+
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="min-h-[42px] px-4 rounded-md bg-primary text-on-primary font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? 'Copiado' : 'Copiar enlace (demo)'}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onToast('Vista previa de WhatsApp simulada (no se envían mensajes reales).')
+                }
+                className="min-h-[42px] px-4 rounded-md border border-outline text-on-surface font-label text-sm font-medium inline-flex items-center gap-2 hover:border-primary cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Compartir por WhatsApp (simulado)
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onToast('Vista previa de correo simulada (no se envían correos reales).')
+                }
+                className="min-h-[42px] px-4 rounded-md border border-outline text-on-surface font-label text-sm font-medium inline-flex items-center gap-2 hover:border-primary cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                Enviar por correo (simulado)
+              </button>
+            </div>
+
+            <div className="pt-4 border-t border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('dashboard')}
+                className="min-h-[42px] px-4 rounded-md border border-outline text-on-surface font-label text-sm font-medium cursor-pointer"
+              >
+                Volver al dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => onLaunchParticipant(generatedCode)}
+                className="group min-h-[42px] px-5 rounded-md bg-link text-on-link font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <AnimatedBrandIcon name="code" size="xs" surface="dark" animated={false} />
+                Probar código en Portal Participante
+              </button>
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+};

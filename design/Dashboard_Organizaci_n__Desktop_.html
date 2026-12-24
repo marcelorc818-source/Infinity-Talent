@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Organización Demo — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Sidebar Navigation (Desktop) -->
+  <aside class="hidden lg:flex w-64 bg-night-navy text-on-night-navy min-h-screen flex-col justify-between p-md shrink-0">
+    <div class="flex flex-col gap-lg">
+      <div class="flex items-center gap-sm px-sm py-xs">
+        <svg width="34" height="20" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+          <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path>
+          <path d="M48 28C42 24 36 14 26 14" stroke="#2DD4BF" stroke-width="6.5" stroke-linecap="round"></path>
+          <circle cx="26" cy="28" r="5" fill="#2DD4BF"></circle>
+          <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-night-navy">Infinity Talent</span>
+      </div>
+
+      <nav aria-label="Menú de organización" class="flex flex-col gap-xs">
+        <a href="#" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md">Inicio</span>
+        </a>
+        <a href="#catalogo" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+          <span data-design-text-token="label-md">Catálogo (15)</span>
+        </a>
+        <a href="../profiles-desktop/CatalogoPerfilesDesktop.html" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work_outline</span>
+          <span data-design-text-token="label-md">Perfiles de puesto (20)</span>
+        </a>
+        <a href="#baterias" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span>
+          <span data-design-text-token="label-md">Baterías e invitaciones</span>
+        </a>
+        <a href="#resultados" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span data-design-text-token="label-md">Resultados e informes</span>
+        </a>
+        <a href="#shield" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px] text-luminous-teal" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md">Talent Shield</span>
+        </a>
+        <a href="#config" class="flex items-center gap-sm min-h-[44px] px-md rounded-md text-on-night-navy hover:bg-surface-card/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md">Roles y privacidad</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-md rounded-md bg-surface-card/10 flex flex-col gap-xs">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-luminous-teal">Modo DEMOSTRACIÓN</span>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-night-navy/80">
+        Datos ficticios. Las invitaciones no se envían externamente.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Topbar -->
+    <header class="bg-surface-card border-b border-outline-subtle min-h-[72px] py-sm px-md lg:px-xl flex flex-wrap items-center justify-between gap-md">
+      <div class="relative w-full sm:w-80">
+        <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-text-secondary text-[20px]" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar batería, perfil o código..." aria-label="Buscar en organización" class="w-full min-h-[44px] pl-2xl pr-md rounded-md border border-outline bg-surface text-on-surface font-body text-body-sm focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+      <div class="flex flex-wrap items-center gap-sm">
+        <span data-design-text-token="label-md" class="font-label text-label-md px-md py-xs rounded-full bg-warning-container text-on-warning-container">DEMOSTRACIÓN</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Organización Demo (Propietario)</span>
+        <a href="#nueva-bateria" class="inline-flex items-center gap-xs min-h-[44px] px-lg rounded-md bg-primary text-on-primary hover:bg-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Nueva batería</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="p-xl max-w-[1200px] w-full flex flex-col gap-xl">
+      <section class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Hola, equipo de Organización Demo</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Resumen formativo de evaluaciones activas con datos sintéticos de demostración. No se generan rankings ni etiquetas de aptitud.
+        </p>
+      </section>
+
+      <!-- 4 KPIs coherentes -->
+      <section aria-label="Indicadores clave" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Invitaciones emitidas</span>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">mail</span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">24</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">En 4 baterías activas</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">En progreso</span>
+            <span class="material-symbols-outlined text-link text-[20px]" aria-hidden="true">pending_actions</span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Pausa y reanudación activas</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Completadas</span>
+            <span class="material-symbols-outlined text-shield text-[20px]" aria-hidden="true">task_alt</span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">14</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Informes descriptivos listos</span>
+        </article>
+
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">Pendientes de revisión</span>
+            <span class="material-symbols-outlined text-warning text-[20px]" aria-hidden="true">rate_review</span>
+          </div>
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Contexto Shield por documentar</span>
+        </article>
+      </section>
+
+      <!-- Actividad reciente y accesos directos -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <div class="lg:col-span-8 bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Actividad reciente (demostración)</h2>
+            <a href="#resultados" data-design-text-token="label-md" class="font-label text-label-md text-link hover:underline">Ver todas</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-outline-subtle text-text-secondary font-label text-label-md">
+                <tr>
+                  <th class="py-sm pr-md">Código</th>
+                  <th class="py-sm pr-md">Perfil de puesto</th>
+                  <th class="py-sm pr-md">Estado</th>
+                  <th class="py-sm">Shield</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr>
+                  <td class="py-md pr-md font-code text-on-surface tabular-nums">INF-8421-DEMO</td>
+                  <td class="py-md pr-md text-on-surface">Supervisor de personal</td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-shield-container text-on-shield-container font-label text-label-md">Completada</span></td>
+                  <td class="py-md text-text-secondary">Contexto documentado</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md font-code text-on-surface tabular-nums">INF-3910-DEMO</td>
+                  <td class="py-md pr-md text-on-surface">Auxiliar administrativo</td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-link-container text-on-link-container font-label text-label-md">En progreso</span></td>
+                  <td class="py-md text-text-secondary">Registro disponible</td>
+                </tr>
+                <tr>
+                  <td class="py-md pr-md font-code text-on-surface tabular-nums">INF-5504-DEMO</td>
+                  <td class="py-md pr-md text-on-surface">Servicio al cliente</td>
+                  <td class="py-md pr-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Revisión</span></td>
+                  <td class="py-md text-text-secondary">Incidencias por contextualizar</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Accesos rápidos</h2>
+          <a href="../profiles-desktop/CatalogoPerfilesDesktop.html" class="p-md rounded-md border border-outline-subtle hover:border-primary flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Explorar 20 perfiles editables</span>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#informe" class="p-md rounded-md border border-outline-subtle hover:border-primary flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ver informe descriptivo ejemplo</span>
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#shield" class="p-md rounded-md border border-outline-subtle hover:border-shield flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Revisar bitácora Shield</span>
+            <span class="material-symbols-outlined text-shield text-[20px]" aria-hidden="true">verified_user</span>
+          </a>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

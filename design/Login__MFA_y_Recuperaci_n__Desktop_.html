@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión, MFA y Recuperación — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col justify-center items-center p-lg">
+
+  <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+    <!-- Tarjeta principal de Autenticación -->
+    <main class="lg:col-span-7 bg-surface-card border border-outline-subtle rounded-lg p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <svg width="34" height="20" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+            <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#0B172B" stroke-width="6.5" stroke-linecap="round"></path>
+            <circle cx="26" cy="28" r="5" fill="#0F766E"></circle>
+            <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface">Infinity Talent</span>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">DEMO</span>
+      </div>
+
+      <!-- Selector de vista de flujo -->
+      <div class="flex flex-wrap gap-xs border-b border-outline-subtle pb-sm">
+        <button type="button" onclick="showAuth(&#39;login&#39;)" class="min-h-[44px] px-md rounded-md bg-primary-container text-on-primary-container font-label text-label-md">Login</button>
+        <button type="button" onclick="showAuth(&#39;mfa&#39;)" class="min-h-[44px] px-md rounded-md bg-surface text-on-surface font-label text-label-md">MFA TOTP</button>
+        <button type="button" onclick="showAuth(&#39;recover&#39;)" class="min-h-[44px] px-md rounded-md bg-surface text-on-surface font-label text-label-md">Recuperar</button>
+        <button type="button" onclick="showAuth(&#39;expired&#39;)" class="min-h-[44px] px-md rounded-md bg-surface text-on-surface font-label text-label-md">Enlace expirado</button>
+      </div>
+
+      <!-- Login -->
+      <section id="auth-login" class="flex flex-col gap-md">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Acceso a organización</h1>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Correo electrónico</span>
+          <input type="email" autocomplete="username" placeholder="nombre@organizacion-demo.cr" class="min-h-[44px] px-md rounded-md border border-outline bg-surface-card font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Contraseña</span>
+          <div class="relative flex items-center">
+            <input id="pwd" type="password" autocomplete="current-password" placeholder="Frase de contraseña" class="w-full min-h-[44px] pl-md pr-2xl rounded-md border border-outline bg-surface-card font-body text-body-md">
+            <button type="button" onclick="togglePwd()" aria-label="Mostrar u ocultar contraseña" class="absolute right-sm w-10 h-10 flex items-center justify-center text-text-secondary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="showAuth(&#39;recover&#39;)" class="min-h-[44px] text-link font-label text-label-md hover:underline">¿Olvidaste tu contraseña?</button>
+        </div>
+        <button type="button" onclick="showAuth(&#39;mfa&#39;)" class="min-h-[44px] w-full rounded-md bg-primary text-on-primary font-label text-label-lg">Continuar (demo)</button>
+      </section>
+
+      <!-- MFA TOTP -->
+      <section id="auth-mfa" hidden class="flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Verificación en dos pasos (TOTP)</h2>
+        <p class="font-body text-body-sm text-text-secondary">Ingresa el código de 6 dígitos de tu aplicación autenticadora.</p>
+        <input type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000 000" class="min-h-[48px] px-md rounded-md border border-outline font-code text-headline-md text-center tracking-widest">
+        <button type="button" onclick="alert(&#39;Acceso demo verificado. En producción establece cookie HttpOnly Secure SameSite.&#39;)" class="min-h-[44px] w-full rounded-md bg-primary text-on-primary font-label text-label-lg">Verificar e ingresar</button>
+      </section>
+
+      <!-- Recuperar contraseña -->
+      <section id="auth-recover" hidden class="flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recuperar contraseña</h2>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Correo electrónico</span>
+          <input type="email" placeholder="nombre@organizacion-demo.cr" class="min-h-[44px] px-md rounded-md border border-outline">
+        </label>
+        <div class="p-md rounded-md bg-link-container text-on-link-container font-body text-body-sm">
+          Mensaje neutro: si el correo está registrado, se enviaría un enlace temporal de un solo uso (15–30 min). En modo demostración no se envían correos reales.
+        </div>
+        <button type="button" onclick="showAuth(&#39;login&#39;)" class="min-h-[44px] w-full rounded-md border border-outline text-on-surface font-label text-label-lg">Volver al acceso</button>
+      </section>
+
+      <!-- Enlace expirado -->
+      <section id="auth-expired" hidden class="flex flex-col gap-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-error">El enlace temporal expiró</h2>
+        <p class="font-body text-body-md text-text-secondary">Por seguridad, los enlaces de recuperación caducan tras un solo uso o al cumplirse el plazo. Solicita uno nuevo.</p>
+        <button type="button" onclick="showAuth(&#39;recover&#39;)" class="min-h-[44px] w-full rounded-md bg-primary text-on-primary font-label text-label-lg">Solicitar nuevo enlace</button>
+      </section>
+    </main>
+
+    <!-- Panel de Identidad 3D + Anotaciones de Handoff de Seguridad -->
+    <aside class="lg:col-span-5 bg-night-navy text-on-night-navy rounded-lg p-lg flex flex-col gap-md border border-luminous-teal/20">
+      <div data-threejs-scene="infinity-sphere-v1" data-effects="cinematic-reveal,floating,subtle-glow" data-reduced-motion-fallback="static-image" class="flex items-center gap-md pb-md border-b border-luminous-teal/20">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj_vMY1jMySTzvU1zHoEcFa37SpRiJ6mDMlxjzguC_6Vt8BEokRPd_Fb-NyPt3KxU4jeVt511otoe3ERQWERiXTxxB_ViYt7g-y2hhcd7365QjhH15IZ-OoF1lWIxmHnqtiOmIBvSxms-8Lhl-_2ars2r63megh-Cwz3JK2da7FyWNAOWFUcpvbEP-DQf76SQtCQ4YubAcVMezYRriFnvsC5_zlFAZ0GrNisLd2vWICQAIqs59AlcJiYZU" alt="Isotipo 3D Esfera Digital Infinita" class="w-20 h-20 rounded-lg object-cover border border-luminous-teal/40 shrink-0" data-stitch-original-src="ed2060d39a363ccc===../../images/isotipo_3d_esfera.jpg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-headline text-title-md text-on-night-navy">Infinity Talent by Novanty CR</span>
+          <span class="font-body text-body-sm text-luminous-teal">Por Andrey Rodríguez</span>
+          <span class="font-body text-body-sm text-on-night-navy/80">Respaldo estático y reducción de movimiento activos.</span>
+        </div>
+      </div>
+      <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-luminous-teal">Anotaciones de seguridad (Handoff Backend)</h2>
+      <ul class="flex flex-col gap-sm text-body-sm text-on-night-navy/90">
+        <li>• Auth administrada con hash adaptativo con sal (sin contraseñas en frontend).</li>
+        <li>• Capa BFF mismo origen (<code class="font-code text-luminous-teal">/api</code>) con cookies opacas <code class="font-code text-luminous-teal">HttpOnly; Secure; SameSite=Lax</code>.</li>
+        <li>• RLS multiempresa default-deny en Supabase Postgres y validación con esquemas en servidor.</li>
+        <li>• Protección CSRF, CSP restrictiva, rate limiting en login/reset/código y cero datos privados en cache PWA.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    function showAuth(id) {
+      ['login','mfa','recover','expired'].forEach(k => {
+        document.getElementById('auth-' + k).hidden = (k !== id);
+      });
+    }
+    function togglePwd() {
+      const el = document.getElementById('pwd');
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+
+</body></html>

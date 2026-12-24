@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity Talent — Portada Móvil</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Banner demo -->
+  <div class="bg-night-navy text-on-night-navy px-md py-sm text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm">
+      Portafolio y demostración · Datos ficticios
+    </p>
+  </div>
+
+  <!-- Header móvil -->
+  <header class="bg-surface-card border-b border-outline-subtle sticky top-0 z-30">
+    <div class="px-md h-16 flex items-center justify-between gap-sm">
+      <a href="#" class="flex items-center gap-sm">
+        <svg width="34" height="20" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+          <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#0B172B" stroke-width="6.5" stroke-linecap="round"></path>
+          <path d="M48 28C42 24 36 14 26 14" stroke="#0F766E" stroke-width="6.5" stroke-linecap="round"></path>
+          <circle cx="26" cy="28" r="5" fill="#0F766E"></circle>
+          <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Infinity Talent</span>
+      </a>
+      <a href="#login" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-md bg-primary text-on-primary font-label text-label-md">
+        <span data-design-text-token="label-md">Iniciar sesión</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 px-md py-lg flex flex-col gap-xl">
+    <!-- Hero móvil -->
+    <section class="flex flex-col gap-md">
+      <p data-design-text-token="label-md" class="font-label text-label-md text-primary">Human Potential Intelligence</p>
+      <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+        Evalúa habilidades. Desarrolla personas.
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary text-pretty">
+        Explora baterías por puesto y competencia, invita participantes con código individual y consulta informes descriptivos en español latinoamericano.
+      </p>
+
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUoKAVw8l8EU5N2F3KYLL3vo41C0KZp6AdLDkfecXlBOlqO4BQGEembYHq1fCP629IBFrm9OqP76vlcB0N_pyxumeLR05DWwymwK42m2AIg8aJbPHcIsvKsWn_KgjEd5C44uBPIJ-B0VZ1rvHQ94R-o0VYQNOKyURV0c9RYrNtlX_3jVdOZUGSzlqwvw1heeLB_47oa2P3O7DsIdauUJlqxusxK_e9rkwrGFhGmEMfOdA23R1CMnhk2g" alt="Profesionales latinoamericanos colaborando" class="w-full h-48 object-cover rounded-lg border border-outline-subtle" data-stitch-original-src="601d853bac011e4b===../../images/hero_latam_team.jpg">
+
+      <div class="flex flex-col gap-sm">
+        <a href="#catalogo" class="inline-flex items-center justify-center min-h-[44px] px-lg rounded-md bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Explorar evaluaciones</span>
+        </a>
+        <div class="grid grid-cols-2 gap-sm">
+          <a href="#demo" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-md bg-surface-card text-on-surface border border-outline font-label text-label-md">
+            <span data-design-text-token="label-md">Probar demo</span>
+          </a>
+          <a href="#codigo" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md rounded-md bg-link-container text-on-link-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-md">Tengo un código</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulos en carrusel accesible -->
+    <section class="flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Módulos integrados</h2>
+        <div class="flex items-center gap-xs">
+          <button type="button" onclick="scrollModules(-1)" aria-label="Módulo anterior" class="w-11 h-11 rounded-md border border-outline bg-surface-card flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" onclick="scrollModules(1)" aria-label="Siguiente módulo" class="w-11 h-11 rounded-md border border-outline bg-surface-card flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="modules-track" class="flex gap-md overflow-x-auto snap-x snap-mandatory pb-sm">
+        <article class="min-w-[280px] snap-start bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+          <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">assignment</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infinity Assess</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Catálogo de 15 evaluaciones, 20 perfiles editables y baterías configurables.</p>
+        </article>
+        <article class="min-w-[280px] snap-start bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+          <span class="material-symbols-outlined text-link text-[24px]" aria-hidden="true">analytics</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infinity Analytics</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Resultados descriptivos con unidades explícitas y planes formativos.</p>
+        </article>
+        <article class="min-w-[280px] snap-start bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+          <span class="material-symbols-outlined text-future text-[24px]" aria-hidden="true">auto_awesome</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infinity Future</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Competencias emergentes 2035–2040 como marco prospectivo.</p>
+        </article>
+        <article class="min-w-[280px] snap-start bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-xs">
+          <span class="material-symbols-outlined text-shield text-[24px]" aria-hidden="true">verified_user</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Infinity Talent Shield</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary">Trazabilidad de condiciones y revisión contextual humana.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Límites y metodología breve -->
+    <section class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-sm">
+      <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Alcance y límites</h2>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-text-secondary text-pretty">
+        Una evaluación aporta información complementaria y no sustituye entrevistas ni criterio profesional. No hay rankings ni decisiones automatizadas.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer corporativo Novanty CR (Móvil) -->
+  <footer class="bg-night-navy text-on-night-navy border-t border-luminous-teal/20 py-lg px-md flex flex-col gap-md">
+    <div class="flex flex-col gap-xs">
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-night-navy">Infinity Talent by Novanty CR</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-luminous-teal">Por Andrey Rodríguez</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-night-navy/80">Diseñado en Costa Rica 🇨🇷 · © 2026 Novanty CR.</span>
+    </div>
+
+    <nav aria-label="Enlaces legales" class="flex flex-wrap gap-x-md gap-y-xs">
+      <a href="../privacy-policy-desktop/PoliticaPrivacidadDesktop.html" class="font-body text-body-sm text-on-night-navy hover:text-luminous-teal py-xs">Política de privacidad</a>
+      <a href="../privacy-policy-desktop/PoliticaPrivacidadDesktop.html#terminos" class="font-body text-body-sm text-on-night-navy hover:text-luminous-teal py-xs">Términos de uso</a>
+      <a href="../privacy-policy-desktop/PoliticaPrivacidadDesktop.html#datos-personales" class="font-body text-body-sm text-on-night-navy hover:text-luminous-teal py-xs">Protección de datos personales</a>
+      <a href="../catalog-desktop/CatalogoPruebasDesktop.html" class="font-body text-body-sm text-on-night-navy hover:text-luminous-teal py-xs">Metodología de evaluación</a>
+      <a href="../results-report-desktop/ResultadosInformeDesktop.html#shield" class="font-body text-body-sm text-on-night-navy hover:text-luminous-teal py-xs">Infinity Talent Shield</a>
+    </nav>
+
+    <div class="pt-sm border-t border-luminous-teal/20 flex items-start gap-xs">
+      <span class="material-symbols-outlined text-luminous-teal text-[18px] shrink-0 mt-0.5" aria-hidden="true">shield</span>
+      <p class="font-body text-body-sm text-on-night-navy/80">
+        Diseñado bajo principios de privacidad y protección de datos personales, tomando como referencia la Ley N.° 8968 de Costa Rica.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function scrollModules(dir) {
+      const track = document.getElementById('modules-track');
+      if (track) track.scrollBy({ left: dir * 296, behavior: 'smooth' });
+    }
+  </script>
+
+
+</body></html>

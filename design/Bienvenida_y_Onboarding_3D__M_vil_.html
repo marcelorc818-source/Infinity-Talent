@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenida y Onboarding 3D — Infinity Talent by Novanty CR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes logoReveal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .anim-float { animation: floatSlow 5s ease-in-out infinite; }
+    .anim-orbit { animation: orbitSpin 18s linear infinite; }
+    .anim-reveal { animation: logoReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float, .anim-orbit, .anim-reveal { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-night-navy text-on-night-navy font-body min-h-screen flex flex-col justify-between p-md">
+
+  <!-- Barra superior: Marca simplificada + Saltar -->
+  <header class="flex items-center justify-between gap-sm">
+    <div class="flex items-center gap-xs">
+      <svg width="28" height="16" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+        <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"></path>
+        <circle cx="26" cy="28" r="5" fill="#2DD4BF"></circle>
+        <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+      </svg>
+      <span data-design-text-token="label-md" class="font-headline text-label-md text-on-night-navy">Infinity Talent</span>
+    </div>
+    <a href="../public-home-mobile/PortadaPublicaMobile.html" class="min-h-[44px] px-md inline-flex items-center font-label text-label-md text-luminous-teal hover:underline">
+      Saltar
+    </a>
+  </header>
+
+  <!-- Escena central 3D Sphere Isotype (Three.js / Antigravity ready + Static Fallback) -->
+  <main class="flex-1 flex flex-col items-center justify-center gap-lg py-md">
+    <div id="infinity-3d-stage" data-threejs-scene="infinity-sphere-v1" data-effects="3d-rotation,spherical-orbital-motion,floating,particles,subtle-glow,cinematic-reveal" data-reduced-motion-fallback="static-image" class="relative w-56 h-56 flex items-center justify-center anim-reveal">
+      <!-- Anillo orbital CSS (representación ligera + respaldo) -->
+      <div class="absolute inset-0 rounded-full border border-luminous-teal/40 anim-orbit" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-luminous-teal absolute -top-1 left-1/2 -translate-x-1/2"></span>
+      </div>
+      <div class="absolute inset-3 rounded-full border border-link/40" aria-hidden="true"></div>
+
+      <!-- Render 3D metálico y cristal translúcido (respaldo estático accesible) -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj_vMY1jMySTzvU1zHoEcFa37SpRiJ6mDMlxjzguC_6Vt8BEokRPd_Fb-NyPt3KxU4jeVt511otoe3ERQWERiXTxxB_ViYt7g-y2hhcd7365QjhH15IZ-OoF1lWIxmHnqtiOmIBvSxms-8Lhl-_2ars2r63megh-Cwz3JK2da7FyWNAOWFUcpvbEP-DQf76SQtCQ4YubAcVMezYRriFnvsC5_zlFAZ0GrNisLd2vWICQAIqs59AlcJiYZU" alt="Isotipo tridimensional de Infinity Talent: infinito metálico y cristal en esfera digital con anillos orbitales" class="w-44 h-44 rounded-full object-cover border border-luminous-teal/30 anim-float" data-stitch-original-src="ed2060d39a363ccc===../../images/isotipo_3d_esfera.jpg">
+    </div>
+
+    <!-- Tarjeta Glassmorphism de Onboarding (4 pantallas) -->
+    <section aria-live="polite" class="w-full bg-surface-card/10 border border-luminous-teal/30 rounded-xl p-lg flex flex-col gap-md text-center">
+      <span id="ob-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-luminous-teal">Paso 1 de 4 · Visión</span>
+      <h1 id="ob-title" data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-night-navy">Descubre el potencial</h1>
+      <p id="ob-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-night-navy/85 text-pretty">
+        Explora evaluaciones por puesto y competencia con un enfoque humano, descriptivo y libre de rankings automáticos.
+      </p>
+
+      <!-- Puntos de progreso -->
+      <div class="flex items-center justify-center gap-xs pt-xs" role="tablist" aria-label="Progreso de bienvenida">
+        <button type="button" onclick="setSlide(0)" id="dot-0" aria-label="Paso 1" class="w-6 h-2 rounded-full bg-luminous-teal transition-all"></button>
+        <button type="button" onclick="setSlide(1)" id="dot-1" aria-label="Paso 2" class="w-2 h-2 rounded-full bg-on-night-navy/30 transition-all"></button>
+        <button type="button" onclick="setSlide(2)" id="dot-2" aria-label="Paso 3" class="w-2 h-2 rounded-full bg-on-night-navy/30 transition-all"></button>
+        <button type="button" onclick="setSlide(3)" id="dot-3" aria-label="Paso 4" class="w-2 h-2 rounded-full bg-on-night-navy/30 transition-all"></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Controles accesibles + Firma Novanty CR -->
+  <footer class="flex flex-col gap-md">
+    <div class="grid grid-cols-2 gap-sm">
+      <button type="button" id="btn-prev" onclick="moveSlide(-1)" disabled class="min-h-[48px] rounded-md border border-on-night-navy/30 text-on-night-navy font-label text-label-md disabled:opacity-40">
+        Anterior
+      </button>
+      <button type="button" id="btn-next" onclick="moveSlide(1)" class="min-h-[48px] rounded-md bg-luminous-teal text-on-luminous-teal font-label text-label-lg">
+        Siguiente
+      </button>
+      <a id="btn-start" hidden href="../public-home-mobile/PortadaPublicaMobile.html" class="min-h-[48px] rounded-md bg-luminous-teal text-on-luminous-teal font-label text-label-lg inline-flex items-center justify-center">
+        Empezar
+      </a>
+    </div>
+    <p class="text-center font-body text-body-sm text-on-night-navy/70">
+      Infinity Talent by Novanty CR — Por Andrey Rodríguez · Costa Rica 🇨🇷
+    </p>
+  </footer>
+
+  <script>
+    const SLIDES = [
+      {
+        eyebrow: 'Paso 1 de 4 · Visión',
+        title: 'Descubre el potencial',
+        desc: 'Explora evaluaciones por puesto y competencia con un enfoque humano, descriptivo y libre de rankings automáticos.'
+      },
+      {
+        eyebrow: 'Paso 2 de 4 · Infinity Assess',
+        title: 'Configura baterías por puesto',
+        desc: 'Selecciona entre 20 perfiles profesionales o crea uno personalizado ajustando los 15 módulos formativos.'
+      },
+      {
+        eyebrow: 'Paso 3 de 4 · Infinity Talent Shield',
+        title: 'Comparte una evaluación',
+        desc: 'Envía un código individual con aviso previo de privacidad, consentimiento informado y trazabilidad justa.'
+      },
+      {
+        eyebrow: 'Paso 4 de 4 · Infinity Analytics & Future',
+        title: 'Resultados que orientan el desarrollo',
+        desc: 'Consulta gráficas comparables y competencias prospectivas 2035–2040 para acompañar planes de crecimiento.'
+      }
+    ];
+    let idx = 0;
+    function setSlide(n) {
+      idx = Math.max(0, Math.min(SLIDES.length - 1, n));
+      const s = SLIDES[idx];
+      document.getElementById('ob-eyebrow').textContent = s.eyebrow;
+      document.getElementById('ob-title').textContent = s.title;
+      document.getElementById('ob-desc').textContent = s.desc;
+      document.getElementById('btn-prev').disabled = idx === 0;
+      const isLast = idx === SLIDES.length - 1;
+      document.getElementById('btn-next').hidden = isLast;
+      document.getElementById('btn-start').hidden = !isLast;
+      SLIDES.forEach((_, i) => {
+        document.getElementById('dot-' + i).className = i === idx
+          ? 'w-6 h-2 rounded-full bg-luminous-teal transition-all'
+          : 'w-2 h-2 rounded-full bg-on-night-navy/30 transition-all';
+      });
+    }
+    function moveSlide(d) {
+      setSlide(idx + d);
+    }
+  </script>
+
+
+</body></html>

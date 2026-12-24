@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Participante — Infinity Talent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f3f9567e08e2900===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F766E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F0',
+        'on-primary-container': '#003733',
+        'night-navy': '#0B172B',
+        'on-night-navy': '#FFFFFF',
+        'luminous-teal': '#2DD4BF',
+        'on-luminous-teal': '#00201C',
+        'surface': '#F7FAFC',
+        'on-surface': '#0B172B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B172B',
+        'surface-muted': '#EAF1FF',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+        'link': '#2563EB',
+        'on-link': '#FFFFFF',
+        'link-container': '#EEF0FF',
+        'on-link-container': '#002A78',
+        'future': '#6D28D9',
+        'on-future': '#FFFFFF',
+        'future-container': '#F7EDFF',
+        'on-future-container': '#250059',
+        'shield': '#047857',
+        'on-shield': '#FFFFFF',
+        'shield-container': '#F4FFF7',
+        'on-shield-container': '#002115',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE6',
+        'on-warning-container': '#341000',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'code': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'code-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Barra mínima de participante (sin menú de organización ni FAB) -->
+  <header class="bg-surface-card border-b border-outline-subtle px-md h-16 flex items-center justify-between">
+    <div class="flex items-center gap-xs">
+      <svg width="28" height="16" viewBox="0 0 96 56" fill="none" aria-hidden="true">
+        <path d="M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28" stroke="#0B172B" stroke-width="6.5" stroke-linecap="round"></path>
+        <circle cx="26" cy="28" r="5" fill="#0F766E"></circle>
+        <circle cx="70" cy="28" r="5" fill="#2DD4BF"></circle>
+      </svg>
+      <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Portal Participante</span>
+    </div>
+    <button type="button" onclick="alert(&#39;Soporte técnico demo: puedes pausar o reportar cualquier desconexión.&#39;)" class="min-h-[44px] px-sm rounded-md text-link font-label text-label-md">Ayuda</button>
+  </header>
+
+  <main class="flex-1 px-md py-lg flex flex-col gap-lg">
+    <!-- Vista 1: Ingreso de código -->
+    <section id="p-step-1" class="flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-primary">Acceso sin instalación</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Ingresa tu código de invitación</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+          Solo verás tu propia evaluación, duración, modalidad y aviso de privacidad.
+        </p>
+      </div>
+
+      <label class="flex flex-col gap-xs">
+        <span class="font-label text-label-md text-on-surface">Código único</span>
+        <input id="code-input" type="text" value="INF-8421-DEMO" class="min-h-[48px] px-md rounded-md border border-outline bg-surface-card font-code text-code-md text-on-surface">
+      </label>
+
+      <div id="code-error" hidden role="alert" class="p-md rounded-md bg-error-container text-on-error-container font-body text-body-sm">
+        No pudimos validar ese código en demostración. Verifica que esté vigente o solicita uno nuevo a tu organización.
+      </div>
+
+      <button type="button" onclick="goP(&#39;privacy&#39;)" class="min-h-[48px] w-full rounded-md bg-primary text-on-primary font-label text-label-lg">Continuar</button>
+
+      <div class="pt-md border-t border-outline-subtle flex flex-wrap gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;code-error&#39;).hidden=false" class="min-h-[44px] px-md rounded-md border border-outline text-text-secondary font-label text-label-md">Simular código inválido / expirado</button>
+      </div>
+    </section>
+
+    <!-- Vista previa obligatoria: Privacidad, Finalidad, Acceso Autorizado y Consentimiento Informado -->
+    <section id="p-step-privacy" hidden class="flex flex-col gap-md">
+      <div class="flex items-center gap-xs text-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+        <span class="font-label text-label-md">Privacidad y Consentimiento Informado</span>
+      </div>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Antes de iniciar tus evaluaciones</h2>
+
+      <div class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-sm text-body-sm text-text-secondary">
+        <div>
+          <p class="font-title text-title-md text-on-surface">Finalidad del tratamiento</p>
+          <p class="text-pretty">Tus respuestas se utilizan únicamente con fines de evaluación formativa y orientación de desarrollo profesional. No se toman decisiones laborales automatizadas ni se generan rankings.</p>
+        </div>
+        <div class="pt-xs border-t border-outline-subtle">
+          <p class="font-title text-title-md text-on-surface">Acceso autorizado a resultados</p>
+          <p class="text-pretty">Solo el equipo evaluador autorizado de la organización y tú (cuando corresponda) podrán consultar el informe descriptivo y su contexto de sesión.</p>
+        </div>
+        <div class="pt-xs border-t border-outline-subtle">
+          <p class="font-title text-title-md text-on-surface">Privacidad y minimización</p>
+          <p class="text-pretty">No solicitamos cédula, cámara, micrófono ni ubicación. Referencia: principios de la Ley N.° 8968 de Costa Rica (plataforma en desarrollo).</p>
+        </div>
+        <a href="../privacy-policy-desktop/PoliticaPrivacidadDesktop.html" class="font-label text-label-md text-link hover:underline pt-xs">Leer política de privacidad completa</a>
+      </div>
+
+      <label class="flex items-start gap-sm p-md bg-surface-card border border-outline-subtle rounded-md min-h-[48px]">
+        <input id="consent-check" type="checkbox" checked class="mt-1 w-5 h-5 rounded text-primary">
+        <span class="font-body text-body-sm text-on-surface">Otorgo mi consentimiento informado para participar bajo estas condiciones de privacidad y finalidad formativa.</span>
+      </label>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="goP(1)" class="min-h-[48px] rounded-md border border-outline text-on-surface font-label text-label-md">Atrás</button>
+        <button type="button" onclick="goP(2)" class="min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg">Aceptar y seguir</button>
+      </div>
+    </section>
+
+    <!-- Vista 2: Condiciones y Declaración Shield -->
+    <section id="p-step-2" hidden class="flex flex-col gap-md">
+      <span class="font-label text-label-md text-shield">Infinity Talent Shield · Condiciones claras</span>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Condiciones de aplicación</h2>
+      <div class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-sm text-body-sm text-text-secondary">
+        <p><strong class="text-on-surface">Batería:</strong> Supervisor de personal (~53 min)</p>
+        <p><strong class="text-on-surface">Modalidad IA:</strong> Autónoma (sin asistentes de IA ni buscadores).</p>
+        <p class="text-pretty">
+          «Esta evaluación tiene como propósito conocer tus conocimientos o habilidades en las condiciones indicadas. Una interrupción de red no demuestra irregularidad; podrás aportar contexto y solicitar revisión.»
+        </p>
+      </div>
+      <label class="flex items-start gap-sm p-md bg-surface-card border border-outline-subtle rounded-md">
+        <input type="checkbox" checked class="mt-1 w-5 h-5 rounded text-primary">
+        <span class="font-body text-body-sm text-on-surface">Acepto las reglas de evaluación (modalidad autónoma).</span>
+      </label>
+      <button type="button" onclick="goP(3)" class="min-h-[48px] w-full rounded-md bg-primary text-on-primary font-label text-label-lg">Iniciar evaluación</button>
+    </section>
+
+    <!-- Vista 3: Ejercicio interactivo -->
+    <section id="p-step-3" hidden class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <span class="font-code text-code-md text-primary">C02 · Pregunta 2 de 8</span>
+        <span class="font-body text-body-sm text-shield">Guardado en demo</span>
+      </div>
+      <div class="w-full h-2 bg-outline-subtle rounded-full overflow-hidden">
+        <div class="w-1/4 h-full bg-primary"></div>
+      </div>
+
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-md flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+          Si el lote B siempre se inspecciona después del lote A y antes del lote C, ¿cuál secuencia es válida?
+        </h2>
+        <div class="flex flex-col gap-sm">
+          <label class="p-md rounded-md border border-outline-subtle flex items-center gap-sm min-h-[48px]">
+            <input type="radio" name="q2" class="w-5 h-5 text-primary">
+            <span class="font-body text-body-md">Lote B → Lote A → Lote C</span>
+          </label>
+          <label class="p-md rounded-md border-2 border-primary bg-primary-container/30 flex items-center gap-sm min-h-[48px]">
+            <input type="radio" name="q2" checked class="w-5 h-5 text-primary">
+            <span class="font-body text-body-md">Lote A → Lote B → Lote C</span>
+          </label>
+          <label class="p-md rounded-md border border-outline-subtle flex items-center gap-sm min-h-[48px]">
+            <input type="radio" name="q2" class="w-5 h-5 text-primary">
+            <span class="font-body text-body-md">Lote C → Lote B → Lote A</span>
+          </label>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="alert(&#39;Progreso guardado en modo demo. Puedes retomar luego.&#39;)" class="min-h-[44px] rounded-md border border-outline text-on-surface font-label text-label-md">Pausar y guardar</button>
+        <button type="button" onclick="goP(4)" class="min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">Finalizar (demo)</button>
+      </div>
+      <button type="button" onclick="alert(&#39;Incidente registrado para revisión contextual Shield.&#39;)" class="min-h-[44px] text-link font-label text-label-md text-center">Reportar interrupción o incidente</button>
+    </section>
+
+    <!-- Vista 4: Confirmación -->
+    <section id="p-step-4" hidden class="bg-surface-card border border-outline-subtle rounded-lg p-lg flex flex-col gap-md text-center items-center">
+      <div class="w-14 h-14 rounded-full bg-shield-container text-on-shield-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+      </div>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Evaluación enviada</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+        Tus respuestas de demostración se registraron correctamente. La organización revisará el informe descriptivo junto con el contexto de la sesión.
+      </p>
+      <button type="button" onclick="goP(1)" class="min-h-[44px] px-lg rounded-md border border-outline text-on-surface font-label text-label-md">Volver al inicio</button>
+    </section>
+  </main>
+
+  <script>
+    function goP(n) {
+      [1, 'privacy', 2, 3, 4].forEach(i => {
+        const el = document.getElementById('p-step-' + i);
+        if (el) el.hidden = (i !== n);
+      });
+    }
+  </script>
+
+
+</body></html>

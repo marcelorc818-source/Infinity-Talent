@@ -1,0 +1,6 @@
+{
+  "name": "Infinity Talent",
+  "description": "Plataforma en español latinoamericano para explorar evaluaciones por puesto y competencia, configurar baterías formativas, invitar participantes con código individual y consultar informes descriptivos con trazabilidad Shield.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
