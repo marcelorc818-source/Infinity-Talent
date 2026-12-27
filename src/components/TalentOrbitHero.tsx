@@ -24,7 +24,7 @@ export const TalentOrbitHero: React.FC = () => {
           ry="136"
           transform="rotate(-10 200 200)"
           fill="none"
-          stroke="rgba(23,25,28,0.09)"
+          stroke="rgba(255,255,255,0.12)"
           strokeWidth="1"
         />
         <ellipse
@@ -34,11 +34,11 @@ export const TalentOrbitHero: React.FC = () => {
           ry="102"
           transform="rotate(8 200 200)"
           fill="none"
-          stroke="rgba(23,25,28,0.07)"
+          stroke="rgba(255,255,255,0.08)"
           strokeWidth="1"
           strokeDasharray="3 5"
         />
-        <circle r="3.5" fill="#0F766E" opacity="0.75">
+        <circle r="3.5" fill="#2dd4bf" opacity="0.9">
           <animateMotion dur="14s" repeatCount="indefinite">
             <mpath href="#orbit-outer-path" />
           </animateMotion>
@@ -46,9 +46,9 @@ export const TalentOrbitHero: React.FC = () => {
       </svg>
 
       {/* Tarjeta / Medallón Ejecutivo Central */}
-      <div className="relative z-10 w-52 sm:w-56 bg-white/95 backdrop-blur-md rounded-3xl border border-white/60 shadow-[0_24px_48px_-12px_rgba(23,25,28,0.15)] p-5 flex flex-col items-center text-center">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0F766E]/10 text-[#0F766E] font-sans text-[10px] uppercase tracking-[0.14em] font-medium mb-3">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0F766E] animate-pulse" />
+      <div className="relative z-10 w-52 sm:w-56 bg-[#121826]/90 backdrop-blur-xl rounded-3xl border border-white/15 shadow-[0_0_50px_rgba(45,212,191,0.18)] p-5 flex flex-col items-center text-center">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 font-sans text-[10px] uppercase tracking-[0.14em] font-medium mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
           <span>Núcleo</span>
         </div>
 
@@ -60,7 +60,7 @@ export const TalentOrbitHero: React.FC = () => {
               cy="40"
               r="32"
               fill="none"
-              stroke="rgba(23,25,28,0.08)"
+              stroke="rgba(255,255,255,0.12)"
               strokeWidth="6"
             />
             <circle
@@ -68,19 +68,19 @@ export const TalentOrbitHero: React.FC = () => {
               cy="40"
               r="32"
               fill="none"
-              stroke="#0F766E"
+              stroke="#2dd4bf"
               strokeWidth="6"
               strokeLinecap="round"
               strokeDasharray="201"
               strokeDashoffset="34"
             />
           </svg>
-          <span className="absolute font-code text-sm font-semibold text-ink-black">
+          <span className="absolute font-code text-sm font-semibold text-white">
             83%
           </span>
         </div>
 
-        <p className="font-serif text-base text-ink-black mt-2">
+        <p className="font-serif text-base text-slate-100 mt-2">
           Criterio humano al centro
         </p>
       </div>
@@ -94,25 +94,25 @@ export const TalentOrbitHero: React.FC = () => {
       {/* 4 avatares reales en los círculos orbitales */}
       {[
         {
-          src: '/images/roles/ejecutiva.jpg',
+          src: '/images/ejecutiva.jpeg',
           label: 'Ejecutiva / Liderazgo',
           pos: '-top-2 left-1/2 -translate-x-1/2',
           ring: 'ring-[#2563EB]/45',
         },
         {
-          src: '/images/roles/operario.jpg',
+          src: '/images/operario.jpeg',
           label: 'Operario / Logística',
           pos: 'top-1/2 -translate-y-1/2 -left-4',
           ring: 'ring-[#0F766E]/45',
         },
         {
-          src: '/images/roles/mesero.jpg',
+          src: '/images/mesero.jpeg',
           label: 'Mesero / Hospitalidad',
           pos: 'top-1/2 -translate-y-1/2 -right-4',
           ring: 'ring-[#6D28D9]/45',
         },
         {
-          src: '/images/roles/miscelanea.jpg',
+          src: '/images/miscelanea.jpeg',
           label: 'Miscelánea / Servicios',
           pos: '-bottom-2 left-1/2 -translate-x-1/2',
           ring: 'ring-[#B45309]/45',
@@ -122,7 +122,7 @@ export const TalentOrbitHero: React.FC = () => {
           <img
             src={role.src}
             alt={role.label}
-            className={`w-16 h-16 rounded-full object-cover object-top border-2 border-white ring-2 ${role.ring} shadow-[0_14px_28px_-6px_rgba(23,25,28,0.22)] hover:scale-110 transition-transform duration-300 cursor-pointer bg-white`}
+            className={`w-16 h-16 rounded-full object-cover object-top border-2 border-white/25 ring-2 ${role.ring} shadow-[0_0_20px_rgba(255,255,255,0.12)] hover:scale-110 transition-transform duration-300 cursor-pointer bg-[#121826]`}
           />
           <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 -bottom-7 bg-ink-black text-paper-white font-sans text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
             {role.label}
@@ -138,9 +138,9 @@ export const TalentOrbitHero: React.FC = () => {
           animationPlayState: paused ? 'paused' : 'running',
         }}
       >
-        <div className="bg-white rounded-2xl border border-black/[0.06] shadow-[0_12px_28px_-8px_rgba(23,25,28,0.10)] px-3.5 py-2.5 flex items-center gap-2.5">
-          <Sparkles className="w-4 h-4 text-[#6D28D9] shrink-0" />
-          <span className="font-sans text-xs font-medium text-ink-black whitespace-nowrap">
+        <div className="bg-[#121826]/85 backdrop-blur-md rounded-2xl border border-white/15 shadow-lg px-3.5 py-2.5 flex items-center gap-2.5">
+          <Sparkles className="w-4 h-4 text-[#a78bfa] shrink-0" />
+          <span className="font-sans text-xs font-medium text-slate-100 whitespace-nowrap">
             IA transparente
           </span>
         </div>
@@ -153,9 +153,9 @@ export const TalentOrbitHero: React.FC = () => {
           animationPlayState: paused ? 'paused' : 'running',
         }}
       >
-        <div className="bg-white rounded-2xl border border-black/[0.06] shadow-[0_12px_28px_-8px_rgba(23,25,28,0.10)] px-3.5 py-2.5 flex items-center gap-2.5">
-          <Users className="w-4 h-4 text-[#0F766E] shrink-0" />
-          <span className="font-sans text-xs font-medium text-ink-black whitespace-nowrap">
+        <div className="bg-[#121826]/85 backdrop-blur-md rounded-2xl border border-white/15 shadow-lg px-3.5 py-2.5 flex items-center gap-2.5">
+          <Users className="w-4 h-4 text-[#2dd4bf] shrink-0" />
+          <span className="font-sans text-xs font-medium text-slate-100 whitespace-nowrap">
             Talento real
           </span>
         </div>
@@ -168,9 +168,9 @@ export const TalentOrbitHero: React.FC = () => {
           animationPlayState: paused ? 'paused' : 'running',
         }}
       >
-        <div className="bg-[#FBE1D1] rounded-2xl border border-[#5D2A1A]/15 shadow-[0_12px_28px_-8px_rgba(23,25,28,0.10)] px-3.5 py-2.5 flex items-center gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-[#5D2A1A] shrink-0" />
-          <span className="font-sans text-xs font-medium text-[#5D2A1A] whitespace-nowrap">
+        <div className="bg-[#121826]/85 backdrop-blur-md rounded-2xl border border-white/15 shadow-lg px-3.5 py-2.5 flex items-center gap-2.5">
+          <ShieldCheck className="w-4 h-4 text-[#ff6b35] shrink-0" />
+          <span className="font-sans text-xs font-medium text-slate-100 whitespace-nowrap">
             Ley N.° 8968
           </span>
         </div>
@@ -183,9 +183,9 @@ export const TalentOrbitHero: React.FC = () => {
           animationPlayState: paused ? 'paused' : 'running',
         }}
       >
-        <div className="bg-white rounded-2xl border border-black/[0.06] shadow-[0_12px_28px_-8px_rgba(23,25,28,0.10)] px-3.5 py-2.5 flex items-center gap-2.5">
-          <Scale className="w-4 h-4 text-[#2563EB] shrink-0" />
-          <span className="font-sans text-xs font-medium text-ink-black whitespace-nowrap">
+        <div className="bg-[#121826]/85 backdrop-blur-md rounded-2xl border border-white/15 shadow-lg px-3.5 py-2.5 flex items-center gap-2.5">
+          <Scale className="w-4 h-4 text-[#38bdf8] shrink-0" />
+          <span className="font-sans text-xs font-medium text-slate-100 whitespace-nowrap">
             Ética y equidad
           </span>
         </div>

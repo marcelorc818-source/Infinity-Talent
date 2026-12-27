@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 interface RadarChartProps {
   labels: string[];
@@ -38,19 +38,47 @@ export const RadarChart: React.FC<RadarChartProps> = ({
   primaryValues,
   secondaryValues,
   max = 5,
-  fontSize = 14,
+  fontSize = 13,
   ariaLabel,
 }) => {
-  const cx = 280;
-  const cy = 186;
-  const r = 88;
+  const [progress, setProgress] = useState(1);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setProgress(1);
+      return;
+    }
+    setProgress(0);
+    const start = performance.now();
+    const duration = 800;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setProgress(eased);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [primaryValues]);
+
+  const cx = 300;
+  const cy = 205;
+  const r = 94;
   const count = labels.length;
   const angles = labels.map((_, i) => -Math.PI / 2 + (i * 2 * Math.PI) / count);
 
-  const polygonPoints = (vals: number[]) =>
+  const polygonPoints = (vals: number[], scaleFactor = 1) =>
     angles
       .map((a, i) => {
-        const raw = vals[i] ?? 0;
+        const raw = (vals[i] ?? 0) * scaleFactor;
         const vr = (r * Math.min(max, Math.max(0, raw))) / max;
         return `${(cx + vr * Math.cos(a)).toFixed(1)},${(cy + vr * Math.sin(a)).toFixed(1)}`;
       })
@@ -59,142 +87,227 @@ export const RadarChart: React.FC<RadarChartProps> = ({
   const lineHeight = Math.round(fontSize * 1.25);
 
   return (
-    <svg
-      viewBox="0 0 560 372"
-      className="w-full max-w-[540px] h-auto overflow-visible"
-      role="img"
-      aria-label={ariaLabel}
-    >
-      {[1, 2, 3, 4, 5].map((lvl) => {
-        const lr = (r * lvl) / 5;
-        const pts = angles
-          .map((a) => `${(cx + lr * Math.cos(a)).toFixed(1)},${(cy + lr * Math.sin(a)).toFixed(1)}`)
-          .join(' ');
-        return (
-          <g key={lvl}>
-            <polygon
-              points={pts}
-              fill={lvl === 5 ? '#F8FAFC' : 'none'}
-              fillOpacity={lvl === 5 ? 0.55 : 0}
-              stroke={lvl === 5 ? '#CBD5E1' : '#E2E8F0'}
-              strokeWidth="1"
-            />
-            <text
-              x={cx + 5}
-              y={cy - lr + 4}
-              fill="#64748B"
-              fontSize="10.5"
-              fontWeight="600"
-              fontFamily="Source Code Pro, monospace"
-            >
-              {lvl}
-            </text>
-          </g>
-        );
-      })}
-      {angles.map((a, idx) => (
-        <line
-          key={idx}
-          x1={cx}
-          y1={cy}
-          x2={cx + r * Math.cos(a)}
-          y2={cy + r * Math.sin(a)}
-          stroke="#E2E8F0"
-          strokeWidth="1"
-        />
-      ))}
+    <div className="relative w-full max-w-[580px] mx-auto radar-print-wrap">
+      {/* Leyenda superior con chips limpios */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 mb-3">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 font-sans text-xs font-medium text-[#2dd4bf]">
+          <span className="w-2 h-2 rounded-full bg-[#2dd4bf]" />
+          Resultado actual
+        </span>
+        {secondaryValues && (
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#60a5fa]/15 border border-[#60a5fa]/30 font-sans text-xs font-medium text-[#93c5fd]">
+            <span className="w-3 border-t-2 border-dashed border-[#60a5fa]" />
+            Referencia esperada del puesto
+          </span>
+        )}
+      </div>
 
-      {/* Secondary area (Expected reference) rendered first so primary stands crisply on top */}
-      {secondaryValues && (
-        <>
-          <polygon
-            points={polygonPoints(secondaryValues)}
-            fill="#2563EB"
-            fillOpacity="0.11"
-            stroke="#2563EB"
-            strokeWidth="2.2"
-            strokeDasharray="6 4"
+      <svg
+        viewBox="0 0 600 410"
+        className="w-full h-auto overflow-visible"
+        role="img"
+        aria-label={ariaLabel}
+      >
+        <defs>
+          <linearGradient id="radar-teal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="rgba(45, 212, 191, 0.45)" />
+            <stop offset="100%" stopColor="rgba(14, 165, 233, 0.12)" />
+          </linearGradient>
+          <filter id="radar-depth" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="rgba(0,0,0,0.45)" />
+          </filter>
+        </defs>
+
+        {/* Anillos concéntricos 1 a 5 sin fondo gris opaco */}
+        {[1, 2, 3, 4, 5].map((lvl) => {
+          const lr = (r * lvl) / 5;
+          const pts = angles
+            .map((a) => `${(cx + lr * Math.cos(a)).toFixed(1)},${(cy + lr * Math.sin(a)).toFixed(1)}`)
+            .join(' ');
+          return (
+            <g key={lvl}>
+              <polygon
+                points={pts}
+                fill={lvl === 5 ? 'rgba(15, 23, 42, 0.55)' : 'none'}
+                stroke="rgba(255, 255, 255, 0.09)"
+                strokeWidth="1"
+                filter={lvl === 5 ? 'url(#radar-depth)' : undefined}
+              />
+              <text
+                x={cx + 6}
+                y={cy - lr + 4}
+                fill="#64748b"
+                fontSize="10.5"
+                fontWeight="600"
+                fontFamily="Source Code Pro, monospace"
+              >
+                {lvl}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Ejes radiales */}
+        {angles.map((a, idx) => (
+          <line
+            key={idx}
+            x1={cx}
+            y1={cy}
+            x2={cx + r * Math.cos(a)}
+            y2={cy + r * Math.sin(a)}
+            stroke={hoveredIdx === idx ? 'rgba(45, 212, 191, 0.55)' : 'rgba(255, 255, 255, 0.09)'}
+            strokeWidth={hoveredIdx === idx ? '1.6' : '1'}
           />
-          {angles.map((a, i) => {
-            const raw = secondaryValues[i] ?? 0;
-            const vr = (r * Math.min(max, Math.max(0, raw))) / max;
-            return (
+        ))}
+
+        {/* Referencia esperada del puesto */}
+        {secondaryValues && (
+          <>
+            <polygon
+              points={polygonPoints(secondaryValues)}
+              fill="rgba(96, 165, 250, 0.06)"
+              stroke="#60a5fa"
+              strokeWidth="2"
+              strokeDasharray="6 4"
+            />
+            {angles.map((a, i) => {
+              const raw = secondaryValues[i] ?? 0;
+              const vr = (r * Math.min(max, Math.max(0, raw))) / max;
+              return (
+                <circle
+                  key={`pt2-${i}`}
+                  cx={cx + vr * Math.cos(a)}
+                  cy={cy + vr * Math.sin(a)}
+                  r="3.2"
+                  fill="#0f172a"
+                  stroke="#60a5fa"
+                  strokeWidth="1.8"
+                />
+              );
+            })}
+          </>
+        )}
+
+        {/* Resultado actual con gradiente luminoso y glow */}
+        <polygon
+          points={polygonPoints(primaryValues, progress)}
+          fill="url(#radar-teal-grad)"
+          stroke="#2dd4bf"
+          strokeWidth="2.5"
+          style={{ filter: 'drop-shadow(0 0 8px rgba(45, 212, 191, 0.55))' }}
+        />
+        {angles.map((a, i) => {
+          const raw = (primaryValues[i] ?? 0) * progress;
+          const vr = (r * Math.min(max, Math.max(0, raw))) / max;
+          const isHovered = hoveredIdx === i;
+          return (
+            <g
+              key={`pt-${i}`}
+              className="cursor-pointer"
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+            >
               <circle
-                key={`pt2-${i}`}
                 cx={cx + vr * Math.cos(a)}
                 cy={cy + vr * Math.sin(a)}
-                r="3.5"
-                fill="#FFFFFF"
-                stroke="#2563EB"
-                strokeWidth="2"
+                r={isHovered ? '12' : '9'}
+                fill="rgba(45, 212, 191, 0.22)"
+                className="animate-pulse motion-reduce:animate-none"
               />
-            );
-          })}
-        </>
+              <circle
+                cx={cx + vr * Math.cos(a)}
+                cy={cy + vr * Math.sin(a)}
+                r={isHovered ? '6' : '4.5'}
+                fill="#2dd4bf"
+                stroke="#0b0e14"
+                strokeWidth="1.5"
+              />
+            </g>
+          );
+        })}
+
+        {/* Etiquetas de ejes + micro-badge numérico */}
+        {labels.map((lbl, i) => {
+          const a = angles[i];
+          const cos = Math.cos(a);
+          const sin = Math.sin(a);
+          const lines = wrapRadarLabel(lbl, 15);
+          const anchor = cos > 0.2 ? 'start' : cos < -0.2 ? 'end' : 'middle';
+          const radialOffset = Math.abs(sin) > 0.75 ? 28 : 26;
+          const lx = cx + (r + radialOffset) * cos;
+          let baseY = cy + (r + radialOffset) * sin;
+
+          if (sin < -0.75) {
+            baseY = cy - r - 24 - (lines.length - 1) * lineHeight;
+          } else if (sin > 0.75) {
+            baseY = cy + r + 30;
+          } else {
+            baseY = baseY - ((lines.length - 1) * lineHeight) / 2 + 4;
+          }
+
+          const scoreVal = (primaryValues[i] ?? 0).toFixed(1);
+
+          return (
+            <g
+              key={lbl + i}
+              className="cursor-pointer"
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
+            >
+              <text
+                x={lx}
+                y={baseY}
+                textAnchor={anchor}
+                fill="#e2e8f0"
+                fontSize={fontSize}
+                fontWeight="500"
+                fontFamily="Inter, sans-serif"
+                className="radar-axis-label"
+              >
+                {lines.map((line, lineIdx) => (
+                  <tspan key={lineIdx} x={lx} dy={lineIdx === 0 ? 0 : lineHeight}>
+                    {line}
+                  </tspan>
+                ))}
+                <tspan
+                  x={lx}
+                  dy={lineHeight}
+                  fill="#2dd4bf"
+                  fontSize="11.5"
+                  fontFamily="Source Code Pro, monospace"
+                >
+                  {scoreVal} / {max}
+                </tspan>
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+
+      {/* Tooltip glass oscuro al hacer hover */}
+      {hoveredIdx !== null && (
+        <div
+          role="status"
+          className="mt-2 mx-auto w-fit px-4 py-2.5 rounded-xl bg-[#0f172a]/95 border border-white/15 shadow-xl text-xs font-sans text-slate-100 flex flex-wrap items-center gap-4"
+        >
+          <span className="font-semibold text-white">{labels[hoveredIdx]}</span>
+          <span className="text-[#2dd4bf] font-code">
+            Actual: {(primaryValues[hoveredIdx] ?? 0).toFixed(1)}
+          </span>
+          {secondaryValues && (
+            <>
+              <span className="text-[#93c5fd] font-code">
+                Esperado: {(secondaryValues[hoveredIdx] ?? 0).toFixed(1)}
+              </span>
+              <span className="text-slate-300 font-code">
+                Brecha:{' '}
+                {((primaryValues[hoveredIdx] ?? 0) - (secondaryValues[hoveredIdx] ?? 0)).toFixed(1)}
+              </span>
+            </>
+          )}
+        </div>
       )}
-
-      {/* Primary area (Observed current result) */}
-      <polygon
-        points={polygonPoints(primaryValues)}
-        fill="#0F766E"
-        fillOpacity="0.22"
-        stroke="#0F766E"
-        strokeWidth="2.6"
-      />
-      {angles.map((a, i) => {
-        const raw = primaryValues[i] ?? 0;
-        const vr = (r * Math.min(max, Math.max(0, raw))) / max;
-        return (
-          <circle
-            key={`pt-${i}`}
-            cx={cx + vr * Math.cos(a)}
-            cy={cy + vr * Math.sin(a)}
-            r={raw > 0 ? '4.2' : '3'}
-            fill={raw > 0 ? '#0F766E' : '#94A3B8'}
-            stroke="#FFFFFF"
-            strokeWidth="1.5"
-          />
-        );
-      })}
-
-      {labels.map((lbl, i) => {
-        const a = angles[i];
-        const cos = Math.cos(a);
-        const sin = Math.sin(a);
-        const lines = wrapRadarLabel(lbl, 15);
-        const anchor = cos > 0.2 ? 'start' : cos < -0.2 ? 'end' : 'middle';
-        const radialOffset = Math.abs(sin) > 0.75 ? 22 : 20;
-        const lx = cx + (r + radialOffset) * cos;
-        let baseY = cy + (r + radialOffset) * sin;
-
-        if (sin < -0.75) {
-          baseY = cy - r - 18 - (lines.length - 1) * lineHeight;
-        } else if (sin > 0.75) {
-          baseY = cy + r + 24;
-        } else {
-          baseY = baseY - ((lines.length - 1) * lineHeight) / 2 + 4;
-        }
-
-        return (
-          <text
-            key={lbl + i}
-            x={lx}
-            y={baseY}
-            textAnchor={anchor}
-            fill="#0B172B"
-            fontSize={fontSize}
-            fontWeight="600"
-            fontFamily="Instrument Sans, sans-serif"
-          >
-            {lines.map((line, lineIdx) => (
-              <tspan key={lineIdx} x={lx} dy={lineIdx === 0 ? 0 : lineHeight}>
-                {line}
-              </tspan>
-            ))}
-          </text>
-        );
-      })}
-    </svg>
+    </div>
   );
 };
 

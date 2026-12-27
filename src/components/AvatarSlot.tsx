@@ -81,7 +81,7 @@ export const IconMedallion: React.FC<IconMedallionProps> = ({
 }) => {
   return (
     <div
-      className={`w-11 h-11 rounded-2xl border border-white/60 flex items-center justify-center shrink-0 ${MEDALLION_STYLE[tone]} ${className}`}
+      className={`w-11 h-11 rounded-2xl border border-white/60 flex items-center justify-center shrink-0 animate-[floatSlow_4.5s_ease-in-out_infinite] hover:scale-110 transition-transform duration-300 motion-reduce:animate-none ${MEDALLION_STYLE[tone]} ${className}`}
     >
       {children}
     </div>

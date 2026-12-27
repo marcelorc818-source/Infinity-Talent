@@ -15,6 +15,7 @@ import {
   formatCostaRicaDate,
   generateUniqueSessionCode,
 } from './utils/sessionStorage';
+import { scoreBigFiveAnswers } from './utils/scoringEngine';
 import { Onboarding3D } from './views/Onboarding3D';
 import { PrivacyPolicy } from './views/PrivacyPolicy';
 import { BrandIdentity } from './views/BrandIdentity';
@@ -354,6 +355,17 @@ export default function App() {
         : 2;
     const baseScore = Math.min(5, Math.max(1, Number((2.6 + avgOption * 0.65).toFixed(1))));
 
+    const bigFive = scoreBigFiveAnswers(answers);
+    const bigFiveDims = bigFive
+      ? [
+          bigFive.dimensions.A.scale5,
+          bigFive.dimensions.C.scale5,
+          bigFive.dimensions.E.scale5,
+          bigFive.dimensions.O.scale5,
+          bigFive.dimensions.N.scale5,
+        ]
+      : null;
+
     setSessions((prev) => {
       const exists = prev.some((s) => s.code === code);
       if (!exists) return prev;
@@ -361,8 +373,11 @@ export default function App() {
         if (s.code !== code) return s;
         const updatedMetrics = s.moduleMetrics.map((m, idx) => {
           if (!m.pending) return m;
+          const isP01 = m.code === 'P01' && bigFive !== null;
           const offset = ((idx % 3) - 1) * 0.2;
-          const realScore = Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
+          const realScore = isP01
+            ? bigFive.overallScale5
+            : Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
           const pct = Math.round((realScore / 5) * 100);
           return {
             ...m,
@@ -376,12 +391,16 @@ export default function App() {
                 : realScore >= m.expectedScale5
                   ? ('Adecuado / Esperado' as const)
                   : ('Básico / En desarrollo' as const),
-            practicalInterpretation:
-              'Módulo completado; resultado descriptivo calculado a partir de las respuestas registradas.',
+            practicalInterpretation: isP01
+              ? `IPIP Big Five (50 ítems): E ${bigFive.dimensions.E.scale5}, A ${bigFive.dimensions.A.scale5}, C ${bigFive.dimensions.C.scale5}, N ${bigFive.dimensions.N.scale5}, O ${bigFive.dimensions.O.scale5}.`
+              : 'Módulo completado; resultado descriptivo calculado a partir de las respuestas registradas.',
           };
         });
         const updatedRadarValues = s.radarValues.map((v, idx) => {
           if (v > 0) return v;
+          if (bigFiveDims && idx < bigFiveDims.length) {
+            return bigFiveDims[idx];
+          }
           const offset = ((idx % 3) - 1) * 0.2;
           return Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
         });
@@ -574,6 +593,39 @@ export default function App() {
 
   return (
     <>
+      {/* Líneas de luz en movimiento (estilo Infinity DJ) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none motion-reduce:hidden"
+      >
+        <div
+          className="absolute -top-1/4 -left-1/4 w-[150%] h-[2px] bg-gradient-to-r from-transparent via-[#2dd4bf]/35 to-transparent rotate-[18deg] blur-[1px]"
+          style={{ animation: 'marqueeLeft 18s linear infinite' }}
+        />
+        <div
+          className="absolute top-1/3 -left-1/4 w-[150%] h-[1.5px] bg-gradient-to-r from-transparent via-[#38bdf8]/30 to-transparent -rotate-[12deg] blur-[1px]"
+          style={{ animation: 'marqueeRight 24s linear infinite' }}
+        />
+        <div
+          className="absolute bottom-1/4 -left-1/4 w-[150%] h-[1.5px] bg-gradient-to-r from-transparent via-[#a78bfa]/25 to-transparent rotate-[10deg] blur-[1px]"
+          style={{ animation: 'marqueeLeft 28s linear infinite' }}
+        />
+      </div>
+
+      {/* Marca de agua gigante en movimiento sutil (estilo Infinity DJ) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden z-0 select-none motion-reduce:hidden"
+      >
+        <div
+          className="flex whitespace-nowrap font-serif text-[96px] sm:text-[140px] tracking-[0.08em] text-white/[0.025] uppercase"
+          style={{ animation: 'marqueeLeft 60s linear infinite' }}
+        >
+          <span className="pr-16">INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE ·</span>
+          <span className="pr-16">INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE ·</span>
+        </div>
+      </div>
+
       {renderView()}
       {!isParticipantTesting && (
         <TrinityAssistant

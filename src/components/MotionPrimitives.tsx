@@ -102,3 +102,54 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     </Component>
   );
 };
+
+interface MotionNumberProps {
+  value: number;
+  decimals?: number;
+  suffix?: string;
+  prefix?: string;
+  className?: string;
+}
+
+export const MotionNumber: React.FC<MotionNumberProps> = ({
+  value,
+  decimals = 0,
+  suffix = '',
+  prefix = '',
+  className = '',
+}) => {
+  const [display, setDisplay] = useState(value);
+
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setDisplay(value);
+      return;
+    }
+    const start = performance.now();
+    const duration = 750;
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(value * eased);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [value]);
+
+  return (
+    <span className={`tabular-nums ${className}`}>
+      {prefix}
+      {display.toFixed(decimals)}
+      {suffix}
+    </span>
+  );
+};

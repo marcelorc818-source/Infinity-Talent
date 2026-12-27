@@ -1,54 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  /* Editorial Design Tokens */
-  --color-paper-white: #FFFFFF;
-  --color-fog-white: #FAFAFB;
-  --color-mist-gray: #F2F2F3;
-  --color-ink-black: #17191C;
-  --color-slate-gray: #777B86;
-  --color-ash-gray: #979799;
-  --color-blush-peach: #FBE1D1;
-  --color-sienna-brown: #5D2A1A;
+  /* Dark Glassmorphism Design Tokens */
+  --color-paper-white: #0b0e14;
+  --color-fog-white: #111622;
+  --color-mist-gray: rgba(255, 255, 255, 0.04);
+  --color-ink-black: #f8fafc;
+  --color-slate-gray: #cbd5e1;
+  --color-ash-gray: #94a3b8;
+  --color-blush-peach: rgba(255, 107, 53, 0.14);
+  --color-sienna-brown: #ff6b35;
 
-  /* Semantic Mapping (95%+ Achromatic Editorial) */
-  --color-primary: #17191C;
-  --color-on-primary: #FFFFFF;
-  --color-primary-container: #F2F2F3;
-  --color-on-primary-container: #17191C;
-  --color-night-navy: #17191C;
-  --color-on-night-navy: #FFFFFF;
-  --color-luminous-teal: #5D2A1A;
-  --color-on-luminous-teal: #FFFFFF;
-  --color-surface: #FFFFFF;
-  --color-on-surface: #17191C;
-  --color-surface-card: #FFFFFF;
-  --color-on-surface-card: #17191C;
-  --color-surface-muted: #F2F2F3;
-  --color-on-surface-muted: #777B86;
-  --color-text-secondary: #777B86;
-  --color-outline: rgba(23, 25, 28, 0.12);
-  --color-outline-subtle: rgba(23, 25, 28, 0.06);
-  --color-link: #17191C;
-  --color-on-link: #FFFFFF;
-  --color-link-container: #F2F2F3;
-  --color-on-link-container: #17191C;
-  --color-future: #5D2A1A;
-  --color-on-future: #FFFFFF;
-  --color-future-container: #FBE1D1;
-  --color-on-future-container: #5D2A1A;
-  --color-shield: #17191C;
-  --color-on-shield: #FFFFFF;
-  --color-shield-container: #FAFAFB;
-  --color-on-shield-container: #17191C;
-  --color-warning: #5D2A1A;
-  --color-on-warning: #FFFFFF;
-  --color-warning-container: #FBE1D1;
-  --color-on-warning-container: #5D2A1A;
-  --color-error: #7F1D1D;
-  --color-on-error: #FFFFFF;
-  --color-error-container: #FEF2F2;
-  --color-on-error-container: #7F1D1D;
+  /* Semantic Mapping (Dark Glassmorphism) */
+  --color-primary: #2dd4bf;
+  --color-on-primary: #0b0e14;
+  --color-primary-container: rgba(45, 212, 191, 0.14);
+  --color-on-primary-container: #2dd4bf;
+  --color-night-navy: #07090e;
+  --color-on-night-navy: #f8fafc;
+  --color-luminous-teal: #2dd4bf;
+  --color-on-luminous-teal: #0b0e14;
+  --color-surface: #0b0e14;
+  --color-on-surface: #f8fafc;
+  --color-surface-card: rgba(255, 255, 255, 0.04);
+  --color-on-surface-card: #f8fafc;
+  --color-surface-muted: rgba(255, 255, 255, 0.06);
+  --color-on-surface-muted: #94a3b8;
+  --color-text-secondary: #94a3b8;
+  --color-outline: rgba(255, 255, 255, 0.12);
+  --color-outline-subtle: rgba(255, 255, 255, 0.08);
+  --color-link: #2dd4bf;
+  --color-on-link: #0b0e14;
+  --color-link-container: rgba(45, 212, 191, 0.14);
+  --color-on-link-container: #2dd4bf;
+  --color-future: #a78bfa;
+  --color-on-future: #0b0e14;
+  --color-future-container: rgba(167, 139, 250, 0.14);
+  --color-on-future-container: #a78bfa;
+  --color-shield: #2dd4bf;
+  --color-on-shield: #0b0e14;
+  --color-shield-container: rgba(45, 212, 191, 0.1);
+  --color-on-shield-container: #f8fafc;
+  --color-warning: #ff6b35;
+  --color-on-warning: #0b0e14;
+  --color-warning-container: rgba(255, 107, 53, 0.14);
+  --color-on-warning-container: #ff6b35;
+  --color-error: #f87171;
+  --color-on-error: #0b0e14;
+  --color-error-container: rgba(248, 113, 113, 0.14);
+  --color-on-error-container: #f87171;
 
   --font-serif: "Source Serif 4", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -66,8 +66,11 @@
     scroll-behavior: smooth;
   }
   body {
-    background-color: var(--color-paper-white);
-    color: var(--color-ink-black);
+    background-color: #0b0e14;
+    background-image:
+      radial-gradient(720px circle at 6% 4%, rgba(255, 107, 53, 0.18), transparent 60%),
+      radial-gradient(720px circle at 94% 10%, rgba(45, 212, 191, 0.16), transparent 60%);
+    color: #f8fafc;
     font-family: var(--font-sans);
     font-weight: 400;
   }
@@ -93,7 +96,10 @@
 }
 
 .editorial-card {
-  background-color: #F2F2F3;
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
   border-radius: 24px;
 }
 
@@ -182,6 +188,16 @@
   }
   .chip-sheen::after {
     display: none;
+  }
+}
+
+@media print {
+  .radar-print-wrap svg {
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+  .radar-axis-label {
+    fill: #0f172a !important;
   }
 }
 

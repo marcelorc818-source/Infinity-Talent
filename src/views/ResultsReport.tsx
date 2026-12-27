@@ -703,7 +703,9 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
         {/* Participant Header & Methodological Frame */}
         <section className="group bg-surface-card border border-outline-subtle rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 print-flat">
           <div className="flex items-start gap-4 min-w-0">
-            <AnimatedBrandIcon name="analytics" size="md" />
+            <div className="w-10 h-10 rounded-xl bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-5 h-5 text-[#2dd4bf]" />
+            </div>
             <div className="flex flex-col gap-1.5 min-w-0">
               <span className="font-label text-xs font-semibold text-primary">
                 {viewMode === 'coaching'

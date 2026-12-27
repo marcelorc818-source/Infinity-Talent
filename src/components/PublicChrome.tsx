@@ -42,8 +42,8 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
       <header
         className={`sticky top-0 z-40 transition-all duration-300 no-print ${
           scrolled
-            ? 'bg-paper-white/80 backdrop-blur-md border-b border-[rgba(23,25,28,0.06)]'
-            : 'bg-transparent border-b border-transparent'
+            ? 'bg-[#0b0e14]/85 backdrop-blur-md border-b border-white/10'
+            : 'bg-[#0b0e14]/40 backdrop-blur-sm border-b border-transparent'
         }`}
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[76px] flex items-center justify-between gap-4 sm:gap-8">
@@ -112,14 +112,14 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('participant')}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full border border-ink-black bg-transparent text-ink-black hover:bg-mist-gray active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full border border-white/25 bg-white/[0.04] text-white hover:bg-white/10 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               Tengo un código
             </button>
             <button
               type="button"
               onClick={() => onNavigate('login')}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full bg-ink-black text-paper-white hover:opacity-90 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full bg-[#2dd4bf] text-[#0b0e14] hover:opacity-90 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               Iniciar sesión
             </button>
@@ -128,7 +128,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={menuOpen}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-black/15 bg-paper-white/80 text-ink-black hover:bg-mist-gray active:scale-[0.98] transition-all duration-200 shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-white/[0.06] text-white hover:bg-white/15 active:scale-[0.98] transition-all duration-200 shrink-0 cursor-pointer"
             >
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>

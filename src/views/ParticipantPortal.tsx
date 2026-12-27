@@ -8,8 +8,9 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { AppRoute, EvaluationSession } from '../types/infinity';
+import { AppRoute, DemoQuestion, EvaluationSession } from '../types/infinity';
 import { DEMO_QUESTIONS, calcModulesMinutes } from '../data/infinityData';
+import { BIG_FIVE_ITEMS } from '../utils/scoringEngine';
 import { BrandMark } from '../components/BrandMark';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 import {
@@ -76,8 +77,23 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   const estimatedMinutes = calcModulesMinutes(resolvedModules);
   const aiAllowed = activeSession?.aiMode === 'IA autorizada';
 
-  const currentQuestion = DEMO_QUESTIONS[qIdx];
-  const progressPct = Math.round(((qIdx + 1) / DEMO_QUESTIONS.length) * 100);
+  const activeQuestions: DemoQuestion[] = resolvedModules.includes('P01')
+    ? BIG_FIVE_ITEMS.map((item) => ({
+        id: `p01_${item.id}`,
+        moduleCode: 'P01',
+        prompt: item.text,
+        options: [
+          'Muy en desacuerdo',
+          'En desacuerdo',
+          'Neutral',
+          'De acuerdo',
+          'Muy de acuerdo',
+        ],
+      }))
+    : DEMO_QUESTIONS;
+
+  const currentQuestion = activeQuestions[qIdx] || activeQuestions[0];
+  const progressPct = Math.round(((qIdx + 1) / activeQuestions.length) * 100);
   const answeredCount = Object.keys(answers).length;
 
   const handleValidateCode = (e: React.FormEvent) => {
@@ -93,7 +109,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
     const saved = loadParticipantProgress(cleaned);
     if (saved) {
       setAnswers(saved.answers);
-      if (typeof saved.qIdx === 'number' && saved.qIdx >= 0 && saved.qIdx < DEMO_QUESTIONS.length) {
+      if (typeof saved.qIdx === 'number' && saved.qIdx >= 0 && saved.qIdx < activeQuestions.length) {
         setQIdx(saved.qIdx);
       }
       setLastSavedLabel('Progreso recuperado automáticamente');
@@ -102,8 +118,9 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   };
 
   const handleSelectOption = (questionId: string, optionIdx: number) => {
+    const storedValue = questionId.startsWith('p01_') ? optionIdx + 1 : optionIdx;
     setAnswers((prev) => {
-      const next = { ...prev, [questionId]: optionIdx };
+      const next = { ...prev, [questionId]: storedValue };
       saveParticipantProgress(codeInput, next, qIdx);
       return next;
     });
@@ -394,7 +411,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                     {currentQuestion.moduleCode}
                   </span>
                   <span className="font-label text-sm font-semibold text-on-surface tabular-nums">
-                    Pregunta {qIdx + 1} de {DEMO_QUESTIONS.length}
+                    Pregunta {qIdx + 1} de {activeQuestions.length}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -413,7 +430,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                 aria-valuenow={progressPct}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-label={`Progreso de la evaluación: pregunta ${qIdx + 1} de ${DEMO_QUESTIONS.length}`}
+                aria-label={`Progreso de la evaluación: pregunta ${qIdx + 1} de ${activeQuestions.length}`}
                 className="w-full h-2.5 bg-outline-subtle/75 rounded-full overflow-hidden"
               >
                 <div
@@ -428,7 +445,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                   <span>{lastSavedLabel}</span>
                 </span>
                 <span className="tabular-nums">
-                  {answeredCount}/{DEMO_QUESTIONS.length} respondidas
+                  {answeredCount}/{activeQuestions.length} respondidas
                 </span>
               </div>
             </div>
@@ -518,7 +535,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                 </button>
               </div>
 
-              {qIdx < DEMO_QUESTIONS.length - 1 ? (
+              {qIdx < activeQuestions.length - 1 ? (
                 <button
                   type="button"
                   onClick={() => setQIdx((i) => i + 1)}
@@ -574,7 +591,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                   Reactivos guardados
                 </span>
                 <span className="font-code font-semibold text-on-surface tabular-nums">
-                  {answeredCount} de {DEMO_QUESTIONS.length}
+                  {answeredCount} de {activeQuestions.length}
                 </span>
               </div>
               <div>

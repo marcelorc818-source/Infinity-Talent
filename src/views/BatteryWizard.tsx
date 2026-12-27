@@ -218,10 +218,10 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                   <span
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-code text-xs font-semibold transition-all duration-300 ${
                       completed
-                        ? 'bg-[#0F766E] text-white shadow-[0_6px_16px_-4px_rgba(15,118,110,0.45)]'
+                        ? 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_6px_16px_-4px_rgba(45,212,191,0.45)]'
                         : active
-                          ? 'bg-ink-black text-paper-white ring-4 ring-[#0F766E]/15 shadow-[0_8px_20px_-4px_rgba(23,25,28,0.3)]'
-                          : 'bg-paper-white border border-black/15 text-slate-gray group-hover:border-ink-black'
+                          ? 'bg-gradient-to-r from-[#ff6b35] to-[#f59e0b] text-white ring-4 ring-[#ff6b35]/25 shadow-lg shadow-[#ff6b35]/25'
+                          : 'bg-white/[0.06] border border-white/15 text-[#cbd5e1] group-hover:border-white/30'
                     }`}
                   >
                     {completed ? <Check className="w-4 h-4" /> : n}

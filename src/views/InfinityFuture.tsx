@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { MotionNumber } from '../components/MotionPrimitives';
 import {
   ArrowRight,
   BookOpen,
@@ -732,24 +733,24 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                         <span>{skill.title}</span>
                       </span>
                       <span className="font-code text-xs tabular-nums flex items-center gap-2 shrink-0">
-                        <span className="text-primary font-semibold">{metrics.autonomous}</span>
+                        <MotionNumber value={metrics.autonomous} className="text-[#2dd4bf] font-semibold" />
                         <span className="text-outline">/</span>
-                        <span className="text-future font-semibold">{metrics.aiAssisted}</span>
+                        <MotionNumber value={metrics.aiAssisted} className="text-[#a78bfa] font-semibold" />
                       </span>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       {/* Autonomous bar */}
-                      <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-outline-subtle/60">
+                      <div className="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden border border-white/10">
                         <div
-                          className="h-full bg-primary rounded-full transition-all duration-500"
+                          className="h-full bg-gradient-to-r from-[#2dd4bf] to-[#0ea5e9] rounded-full shadow-[0_0_10px_rgba(45,212,191,0.45)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                           style={{ width: `${metrics.autonomous}%` }}
                         />
                       </div>
                       {/* AI-assisted bar */}
-                      <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-outline-subtle/60">
+                      <div className="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden border border-white/10">
                         <div
-                          className="h-full bg-future rounded-full transition-all duration-500"
+                          className="h-full bg-gradient-to-r from-[#a78bfa] to-[#ec4899] rounded-full shadow-[0_0_10px_rgba(167,139,250,0.45)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
                           style={{ width: `${metrics.aiAssisted}%` }}
                         />
                       </div>

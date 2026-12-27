@@ -8,6 +8,7 @@ import {
 import { AppRoute } from '../types/infinity';
 import { BrandMark } from './BrandMark';
 import { AnimatedBrandIcon, BrandIconName } from './AnimatedBrandIcon';
+import heroTeamImg from '../assets/images/hero_latam_team_1797896594074.jpg';
 
 interface OrgShellProps {
   activeRoute: AppRoute;
@@ -76,7 +77,16 @@ export const OrgShell: React.FC<OrgShellProps> = ({
   ];
 
   return (
-    <div className="min-h-screen w-full flex bg-surface text-on-surface">
+    <div className="relative min-h-screen w-full flex bg-surface text-on-surface overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 opacity-30 bg-cover bg-center z-0"
+        style={{ backgroundImage: `url(${heroTeamImg})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#0b0e14]/80 via-[#0b0e14]/85 to-[#0b0e14]/95 z-0"
+      />
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex w-64 bg-night-navy text-on-night-navy min-h-screen flex-col justify-between p-4 shrink-0 sticky top-0 h-screen no-print">
         <div className="flex flex-col gap-6">

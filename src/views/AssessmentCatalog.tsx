@@ -274,14 +274,14 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
               >
                 <SpotlightCard
                   as="article"
-                  className={`chip-sheen rounded-[24px] border p-6 flex flex-col justify-between gap-4 h-full transition-all duration-300 ease-out hover:-translate-y-1.5 ${
+                  className={`chip-sheen rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.45)] p-6 flex flex-col justify-between gap-4 h-full transition-all duration-300 ease-out hover:-translate-y-1.5 ${
                     m.id.startsWith('P')
-                      ? 'bg-gradient-to-br from-white via-white to-[#CCFBF1]/45 border-[#0F766E]/15 hover:border-[#0F766E]/45'
+                      ? 'hover:border-[#ff6b35]/60'
                       : m.id.startsWith('C')
-                        ? 'bg-gradient-to-br from-white via-white to-[#DBEAFE]/45 border-[#2563EB]/15 hover:border-[#2563EB]/45'
+                        ? 'hover:border-[#38bdf8]/60'
                         : m.id.startsWith('W')
-                          ? 'bg-gradient-to-br from-white via-white to-[#FEF3C7]/55 border-[#B45309]/15 hover:border-[#B45309]/45'
-                          : 'bg-gradient-to-br from-white via-white to-[#EDE9FE]/55 border-[#6D28D9]/15 hover:border-[#6D28D9]/45'
+                          ? 'hover:border-[#a78bfa]/60'
+                          : 'hover:border-[#2dd4bf]/60'
                   } ${
                     isFlipped ? 'pointer-events-none opacity-0 motion-reduce:hidden' : ''
                   }`}

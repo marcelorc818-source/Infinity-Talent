@@ -16,96 +16,82 @@ const INFINITY_LOOP_PATH =
   'M26 14C16.0589 14 8 20.268 8 28C8 35.732 16.0589 42 26 42C36 42 42 32 48 28C54 24 60 14 70 14C79.9411 14 88 20.268 88 28C88 35.732 79.9411 42 70 42C60 42 54 32 48 28C42 24 36 14 26 14Z';
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
-  variant = 'light',
-  width = 36,
+  width = 38,
   height = 22,
   className = '',
-  animated = false,
 }) => {
-  const strokeMain = variant === 'dark' ? '#FFFFFF' : '#0B172B';
-  const strokeAccent =
-    variant === 'mono' ? '#0B172B' : variant === 'dark' ? '#2DD4BF' : '#0F766E';
-  const nodeLeft =
-    variant === 'mono' ? '#0B172B' : variant === 'dark' ? '#2DD4BF' : '#0F766E';
-  const nodeRight =
-    variant === 'mono' ? '#0B172B' : '#2DD4BF';
-
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox="0 0 96 56"
-      fill="none"
-      aria-hidden="true"
-      className={className}
+    <span
+      className={`inline-flex items-center justify-center ${className}`}
+      style={{ perspective: '400px' }}
     >
-      <path
-        d={INFINITY_LOOP_PATH}
-        stroke={strokeMain}
-        strokeWidth="6.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {variant !== 'mono' && (
-        <path
-          d="M48 28C42 24 36 14 26 14"
-          stroke={strokeAccent}
-          strokeWidth="6.5"
-          strokeLinecap="round"
-        />
-      )}
-      <circle cx="26" cy="28" r="4.5" fill={nodeLeft} />
-      <circle cx="70" cy="28" r="4.5" fill={nodeRight} />
+      <svg
+        width={width}
+        height={height}
+        viewBox="0 0 96 56"
+        fill="none"
+        aria-hidden="true"
+        className="drop-shadow-[0_0_14px_rgba(56,189,248,0.55)] animate-[float3d_5s_ease-in-out_infinite] motion-reduce:animate-none"
+      >
+        <defs>
+          <linearGradient id="inf3d-body" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="38%" stopColor="#a78bfa" />
+            <stop offset="70%" stopColor="#2dd4bf" />
+            <stop offset="100%" stopColor="#38bdf8" />
+          </linearGradient>
+          <linearGradient id="inf3d-spec" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.92)" />
+            <stop offset="55%" stopColor="rgba(255,255,255,0.18)" />
+            <stop offset="100%" stopColor="rgba(15,23,42,0.5)" />
+          </linearGradient>
+          <radialGradient id="inf3d-core" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.95)" />
+            <stop offset="45%" stopColor="rgba(56,189,248,0.55)" />
+            <stop offset="100%" stopColor="rgba(56,189,248,0)" />
+          </radialGradient>
+        </defs>
 
-      {animated && variant !== 'mono' && (
-        <>
-          {/* Turquoise luminous pulse node (#2DD4BF) */}
-          <path
-            d={INFINITY_LOOP_PATH}
-            pathLength={100}
-            fill="none"
-            stroke="#2DD4BF"
-            strokeWidth="12.5"
-            strokeLinecap="round"
-            strokeDasharray="0.1 99.9"
-            opacity="0.34"
-            className="anim-infinity-node-a"
-          />
-          <path
-            d={INFINITY_LOOP_PATH}
-            pathLength={100}
-            fill="none"
-            stroke="#2DD4BF"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-            strokeDasharray="0.1 99.9"
-            className="anim-infinity-node-a"
-          />
-          {/* Blue luminous pulse node (#60A5FA) */}
-          <path
-            d={INFINITY_LOOP_PATH}
-            pathLength={100}
-            fill="none"
-            stroke="#60A5FA"
-            strokeWidth="12.5"
-            strokeLinecap="round"
-            strokeDasharray="0.1 99.9"
-            opacity="0.32"
-            className="anim-infinity-node-b"
-          />
-          <path
-            d={INFINITY_LOOP_PATH}
-            pathLength={100}
-            fill="none"
-            stroke="#60A5FA"
-            strokeWidth="6.5"
-            strokeLinecap="round"
-            strokeDasharray="0.1 99.9"
-            className="anim-infinity-node-b"
-          />
-        </>
-      )}
-    </svg>
+        {/* Sombra de profundidad 3D */}
+        <path
+          d={INFINITY_LOOP_PATH}
+          stroke="rgba(15,23,42,0.75)"
+          strokeWidth="10"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Cuerpo metálico/luminoso */}
+        <path
+          d={INFINITY_LOOP_PATH}
+          stroke="url(#inf3d-body)"
+          strokeWidth="7.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Reflejo especular 3D */}
+        <path
+          d={INFINITY_LOOP_PATH}
+          stroke="url(#inf3d-spec)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Destello central */}
+        <circle cx="48" cy="28" r="9" fill="url(#inf3d-core)" />
+        {/* Pulso luminoso recorriendo la cinta */}
+        <path
+          d={INFINITY_LOOP_PATH}
+          pathLength={100}
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeDasharray="10 90"
+          opacity="0.85"
+          className="anim-infinity-node-a"
+        />
+      </svg>
+    </span>
   );
 };
 

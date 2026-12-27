@@ -20,69 +20,80 @@ interface RoleMorphShowcaseProps {
 
 const PAGE_SIZE = 4;
 
-function resolveAvatarForProfile(profile: JobProfile): {
+const FALLBACK_AVATARS = [
+  { src: '/images/operario.jpeg', gradient: 'from-[#DBEAFE] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: '/images/logistica.jpeg', gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
+  { src: '/images/miscelanea.jpeg', gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]' },
+  { src: '/images/mesero.jpeg', gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: '/images/analista.jpeg', gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
+  { src: '/images/tecnologia.jpeg', gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]' },
+  { src: '/images/gerente.jpeg', gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
+  { src: '/images/ejecutiva.jpeg', gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
+];
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function resolveAvatarForProfile(
+  profile: JobProfile,
+  index: number
+): {
   src: string;
   initials: string;
   gradient: string;
 } {
-  const nameLower = profile.name.toLowerCase();
-  const catLower = profile.category.toLowerCase();
+  const haystack = normalizeText(`${profile.name} ${profile.category}`);
   const words = profile.name.trim().split(/\s+/);
   const initials =
     words.length >= 2
       ? `${words[0][0]}${words[1][0]}`.toUpperCase()
       : profile.name.slice(0, 2).toUpperCase();
 
-  if (nameLower.includes('miscel') || nameLower.includes('limpieza')) {
-    return {
-      src: '/images/roles/miscelanea.jpg',
-      initials,
-      gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]',
-    };
+  const groups: { keys: string[]; avatarIdx: number }[] = [
+    {
+      avatarIdx: 0,
+      keys: ['operario', 'produccion', 'planta', 'manufactura', 'mantenimiento', 'mecanico', 'tecnico', 'industrial'],
+    },
+    {
+      avatarIdx: 1,
+      keys: ['logistica', 'bodega', 'almacen', 'inventario', 'distribucion', 'despacho', 'transporte', 'conductor', 'ruta', 'cadena de suministro'],
+    },
+    {
+      avatarIdx: 2,
+      keys: ['miscelaneo', 'miscelanea', 'limpieza', 'aseo', 'conserje', 'servicios generales', 'salon', 'cocina', 'mantenimiento de instalaciones'],
+    },
+    {
+      avatarIdx: 3,
+      keys: ['mesero', 'restaurante', 'hotel', 'turismo', 'hospitalidad', 'cajero', 'tienda', 'ventas', 'vendedor', 'servicio al cliente', 'call center', 'soporte'],
+    },
+    {
+      avatarIdx: 4,
+      keys: ['rr. hh.', 'recursos humanos', 'talento', 'reclutamiento', 'seleccion', 'asistente', 'administrativo', 'recepcion', 'secretaria', 'oficina'],
+    },
+    {
+      avatarIdx: 5,
+      keys: ['tecnologia', 'ti', 'sistemas', 'software', 'desarrollador', 'datos', 'bi', 'analitica', 'innovacion', 'ciberseguridad'],
+    },
+    {
+      avatarIdx: 6,
+      keys: ['gerente', 'gerencia', 'director', 'finanzas', 'contabilidad', 'auditoria', 'comercial', 'jefe de operaciones'],
+    },
+    {
+      avatarIdx: 7,
+      keys: ['ejecutiva', 'ejecutivo', 'lider', 'liderazgo', 'coordinadora', 'coordinador', 'supervisora', 'supervisor', 'proyecto', 'calidad', 'mercadeo', 'legal'],
+    },
+  ];
+
+  for (const group of groups) {
+    if (group.keys.some((k) => haystack.includes(k))) {
+      return { ...FALLBACK_AVATARS[group.avatarIdx], initials };
+    }
   }
-  if (
-    nameLower.includes('mesero') ||
-    nameLower.includes('salon') ||
-    nameLower.includes('salón') ||
-    catLower.includes('servicio')
-  ) {
-    return {
-      src: '/images/roles/mesero.jpg',
-      initials,
-      gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]',
-    };
-  }
-  if (
-    catLower.includes('tecnolog') ||
-    nameLower.includes('datos') ||
-    nameLower.includes('ti') ||
-    nameLower.includes('desarroll')
-  ) {
-    return {
-      src: '/images/roles/operario.jpg',
-      initials,
-      gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]',
-    };
-  }
-  if (catLower.includes('liderazgo') || nameLower.includes('geren') || nameLower.includes('supervisor')) {
-    return {
-      src: '/images/roles/ejecutiva.jpg',
-      initials,
-      gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]',
-    };
-  }
-  if (catLower.includes('gesti') || catLower.includes('admin') || nameLower.includes('analista')) {
-    return {
-      src: '/images/roles/ejecutiva.jpg',
-      initials,
-      gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]',
-    };
-  }
-  return {
-    src: '/images/roles/operario.jpg',
-    initials,
-    gradient: 'from-[#DBEAFE] to-[#0F766E]/25 text-[#0F766E]',
-  };
+  return { ...FALLBACK_AVATARS[index % 8], initials };
 }
 
 export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
@@ -102,13 +113,13 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
     if (paused) return;
     const timer = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % totalProfiles);
-    }, 4500);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, [paused, totalProfiles]);
 
   const activeProfile = INITIAL_PROFILES[activeIdx];
   const estimatedMinutes = calcModulesMinutes(activeProfile.modules);
-  const avatar = resolveAvatarForProfile(activeProfile);
+  const avatar = resolveAvatarForProfile(activeProfile, activeIdx);
   const avatarFailed = Boolean(failedSrcs[avatar.src]);
 
   const displayModules = activeProfile.modules.slice(0, 4).map((code) => {
@@ -175,10 +186,10 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
                 key={profile.id}
                 type="button"
                 onClick={() => setActiveIdx(globalIdx)}
-                className={`w-full text-left px-5 py-3.5 rounded-[20px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border ${
+                className={`w-full text-left px-5 py-3.5 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border ${
                   isActive
-                    ? 'bg-ink-black text-paper-white border-ink-black'
-                    : 'bg-mist-gray/70 text-ink-black border-black/[0.04] hover:bg-mist-gray'
+                    ? 'bg-white/[0.10] backdrop-blur-md text-[#f8fafc] border-[#2dd4bf]/50 shadow-[0_8px_24px_-6px_rgba(45,212,191,0.2)]'
+                    : 'bg-white/[0.04] backdrop-blur-md text-[#f8fafc] border-white/10 hover:bg-white/[0.07] hover:border-white/20'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -209,7 +220,7 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
 
         {/* Derecha: Escenario central con transición suave */}
         <div className="lg:col-span-7">
-          <div className="relative rounded-[24px] bg-fog-white border border-black/[0.06] p-6 sm:p-8 overflow-hidden">
+          <div className="relative rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 p-6 sm:p-8 overflow-hidden">
             {/* Barra de progreso */}
             <div className="flex items-center justify-between gap-4 mb-6">
               <span className="font-sans text-xs text-ash-gray">
@@ -260,9 +271,9 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
                 {displayModules.map((mod) => (
                   <div
                     key={mod.code}
-                    className="flex items-center gap-3 bg-paper-white rounded-[16px] border border-black/[0.05] px-4 py-2.5 shadow-[0_8px_16px_-6px_rgba(0,0,0,0.04)]"
+                    className="flex items-center gap-3 bg-white/[0.05] backdrop-blur-sm rounded-2xl border border-white/10 px-4 py-2.5"
                   >
-                    <span className="w-8 h-8 rounded-full bg-mist-gray flex items-center justify-center font-code text-xs font-medium text-ink-black shrink-0">
+                    <span className="w-8 h-8 rounded-full bg-[#2dd4bf]/15 text-[#2dd4bf] flex items-center justify-center font-code text-xs font-medium shrink-0">
                       {mod.code}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -280,7 +291,7 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
                     onClick={() =>
                       onCreateBatteryForRole(activeProfile.name, activeProfile.modules)
                     }
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink-black text-paper-white hover:opacity-90 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2dd4bf] text-[#0b0e14] hover:opacity-90 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-semibold cursor-pointer"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Crear batería para este rol</span>
