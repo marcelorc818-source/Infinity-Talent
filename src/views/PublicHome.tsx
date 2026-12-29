@@ -43,6 +43,16 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
   onToast,
 }) => {
   const [trinityQuery, setTrinityQuery] = useState('');
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [stepsPaused, setStepsPaused] = useState(false);
+
+  useEffect(() => {
+    if (stepsPaused) return;
+    const id = window.setInterval(() => {
+      setActiveStepIdx((prev) => (prev + 1) % 4);
+    }, 2200);
+    return () => window.clearInterval(id);
+  }, [stepsPaused]);
   const [eyebrowText, setEyebrowText] = useState(EYEBROW_TARGET);
 
   useEffect(() => {
@@ -135,8 +145,8 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                 Evaluación de talento con <em className="italic text-mask-editorial">criterio humano</em>.
               </h1>
               <p className="font-sans text-[16px] sm:text-[17px] text-slate-gray max-w-[62ch] mt-6 leading-[1.65]">
-                Plataforma formativa para explorar 19 evaluaciones, 30 perfiles editables de Costa Rica y 10 competencias de{' '}
-                <span className="text-ink-black font-medium">Infinity Future</span> con trazabilidad ética.
+                Plataforma de evaluaciones profesionales de apoyo al criterio humano. Explora 21 evaluaciones, 30 perfiles editables de Costa Rica y 10 competencias de{' '}
+                <span className="text-ink-black font-medium">Infinity Future</span> para orientar entrevistas, desarrollar talento y alinear puestos con mayor precisión.
               </p>
 
               <div className="mt-9 flex flex-wrap lg:flex-nowrap items-center gap-3.5">
@@ -152,7 +162,7 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                   onClick={() => onNavigate('catalog')}
                   className="inline-flex items-center justify-center min-h-[46px] px-6 rounded-full border border-ink-black bg-transparent text-ink-black hover:bg-mist-gray active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap cursor-pointer"
                 >
-                  Explorar 19 evaluaciones
+                  Explorar 21 evaluaciones
                 </button>
                 <button
                   type="button"
@@ -225,53 +235,151 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
           </div>
         </section>
 
-        {/* 4. Flujo en 4 pasos (bg-[#FAFAFB]) */}
+        {/* 4. Flujo en 4 pasos */}
         <section className="bg-fog-white border-y border-black/[0.06] py-20">
           <ScrollReveal className="max-w-[1200px] mx-auto px-4 sm:px-6">
-            <div className="max-w-xl mb-12">
-              <p className="font-sans text-xs uppercase tracking-[0.14em] text-ash-gray mb-3">
+            <div className="max-w-2xl mb-12">
+              <p className="font-sans text-xs uppercase tracking-[0.14em] text-[#2dd4bf] mb-3">
                 Flujo operativo
               </p>
               <h2 className="font-serif font-normal text-3xl sm:text-4xl tracking-[-0.015em] text-ink-black">
-                Cuatro pasos para evaluar con <em className="italic">serenidad</em>.
+                Cuatro pasos para evaluar con{' '}
+                <em className="italic text-[#2dd4bf]">criterio humano.</em>
               </h2>
+              <p className="font-sans text-sm sm:text-base text-slate-300/90 max-w-2xl mt-3 leading-relaxed">
+                Un flujo ágil de apoyo al criterio humano para evaluar, orientar entrevistas, desarrollar talento y alinear perfiles con mayor precisión.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {[
-                { num: '01', title: 'Perfil', desc: 'Elige entre 30 puestos de Costa Rica o crea uno propio.', tone: 'teal' as const, Icon: Users, border: 'hover:border-[#2dd4bf]/50' },
-                { num: '02', title: 'Evaluaciones', desc: 'Combina módulos de las 19 evaluaciones disponibles.', tone: 'blue' as const, Icon: Layers, border: 'hover:border-[#38bdf8]/50' },
-                { num: '03', title: 'Condiciones', desc: 'Define vigencia, tiempo extendido y reglas de IA.', tone: 'amber' as const, Icon: Sliders, border: 'hover:border-[#ff6b35]/50' },
-                { num: '04', title: 'Código y QR', desc: 'Comparte el enlace único sin solicitar cédula.', tone: 'violet' as const, Icon: QrCode, border: 'hover:border-[#a78bfa]/50' },
-              ].map((step) => (
+            <div
+              className="relative"
+              onMouseEnter={() => setStepsPaused(true)}
+              onMouseLeave={() => setStepsPaused(false)}
+            >
+              {/* Línea conectora horizontal (desktop) con pulso luminoso */}
+              <div
+                aria-hidden="true"
+                className="hidden lg:block absolute top-1/2 left-8 right-8 h-[2px] -translate-y-1/2 bg-white/10 rounded-full overflow-hidden pointer-events-none"
+              >
                 <div
-                  key={step.num}
-                  className={`bg-white/[0.05] backdrop-blur-xl rounded-2xl border border-white/10 ${step.border} p-6 transition-all duration-300 hover:-translate-y-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.35)]`}
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <IconMedallion tone={step.tone}>
-                      <step.Icon className="w-5 h-5" />
-                    </IconMedallion>
-                    <span className="font-code text-lg text-white/40">{step.num}</span>
-                  </div>
-                  <h3 className="font-serif font-normal text-xl text-white mb-1.5">{step.title}</h3>
-                  <p className="font-sans text-sm text-slate-300 leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
+                  className="h-full w-1/3 bg-gradient-to-r from-[#2dd4bf] via-[#06b6d4] to-[#6366f1] blur-[0.5px] transition-transform duration-700 ease-out"
+                  style={{ transform: `translateX(${activeStepIdx * 100}%)` }}
+                />
+              </div>
+
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  {
+                    num: '01',
+                    title: 'Perfil',
+                    desc: 'Elige entre 30 puestos de Costa Rica o crea uno propio.',
+                    Icon: Users,
+                    img: heroTeamImg,
+                    iconStyle:
+                      'bg-gradient-to-br from-teal-400 via-teal-600 to-emerald-800 border-t border-white/30 shadow-lg shadow-teal-500/35',
+                  },
+                  {
+                    num: '02',
+                    title: 'Evaluaciones',
+                    desc: 'Combina módulos de las 21 evaluaciones disponibles.',
+                    Icon: Layers,
+                    img: analyticsImg,
+                    iconStyle:
+                      'bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-800 border-t border-white/30 shadow-lg shadow-blue-500/35',
+                  },
+                  {
+                    num: '03',
+                    title: 'Condiciones',
+                    desc: 'Define vigencia, tiempo extendido y reglas de IA.',
+                    Icon: Sliders,
+                    img: mentoringImg,
+                    iconStyle:
+                      'bg-gradient-to-br from-amber-400 via-orange-600 to-amber-900 border-t border-white/30 shadow-lg shadow-amber-500/35',
+                  },
+                  {
+                    num: '04',
+                    title: 'Código y QR',
+                    desc: 'Comparte el enlace único sin solicitar cédula.',
+                    Icon: QrCode,
+                    img: operationsImg,
+                    iconStyle:
+                      'bg-gradient-to-br from-violet-400 via-purple-600 to-indigo-900 border-t border-white/30 shadow-lg shadow-violet-500/35',
+                  },
+                ].map((step, idx) => {
+                  const isActive = activeStepIdx === idx;
+                  return (
+                    <div
+                      key={step.num}
+                      onMouseEnter={() => setActiveStepIdx(idx)}
+                      className={`group relative overflow-hidden bg-[#090e1a] rounded-2xl border p-6 transition-all duration-500 ${
+                        isActive
+                          ? 'border-teal-400/50 -translate-y-1 shadow-[0_18px_40px_rgba(20,184,166,0.18)]'
+                          : 'border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:-translate-y-1 hover:border-white/25'
+                      }`}
+                    >
+                      <img
+                        src={step.img}
+                        alt=""
+                        aria-hidden="true"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                        className="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#090e1a] via-[#090e1a]/85 to-[#090e1a]/60 pointer-events-none"
+                      />
+
+                      <div className="relative z-10 flex items-center justify-between mb-4">
+                        <div
+                          className={`w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] ${step.iconStyle}`}
+                        >
+                          <step.Icon className="w-5 h-5" />
+                        </div>
+                        <span
+                          className={`font-code text-lg transition-colors duration-300 ${
+                            isActive ? 'text-teal-300' : 'text-white/40'
+                          }`}
+                        >
+                          {step.num}
+                        </span>
+                      </div>
+                      <h3 className="relative z-10 font-serif font-normal text-xl text-white mb-1.5">
+                        {step.title}
+                      </h3>
+                      <p className="relative z-10 font-sans text-sm text-slate-300 leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </ScrollReveal>
         </section>
 
-        {/* 5. Bloque destacado editorial (glass oscuro con halo) */}
+        {/* 5. Bloque destacado editorial (glass oscuro con halo y fotografía) */}
         <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-16">
           <ScrollReveal>
-            <div className="rounded-[24px] bg-gradient-to-r from-[#0f172a]/90 via-[#111827]/85 to-[#0f172a]/90 backdrop-blur-xl border border-[#2dd4bf]/30 shadow-[0_0_40px_rgba(45,212,191,0.12)] text-slate-100 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-              <div className="flex items-start gap-5 max-w-[62ch]">
-                <IconMedallion tone="sienna" className="hidden sm:flex mt-1">
+            <div className="relative overflow-hidden rounded-[24px] bg-[#090e1a] border border-[#2dd4bf]/30 shadow-[0_0_40px_rgba(45,212,191,0.12)] text-slate-100 p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <img
+                src={heroTeamImg}
+                alt=""
+                aria-hidden="true"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+                className="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-[#090e1a] via-[#090e1a]/90 to-[#090e1a]/75 pointer-events-none"
+              />
+              <div className="relative z-10 flex items-start gap-5 max-w-[62ch]">
+                <div className="hidden sm:flex w-12 h-12 rounded-xl items-center justify-center shrink-0 mt-1 text-white bg-gradient-to-br from-teal-400 via-teal-600 to-emerald-800 border-t border-white/30 shadow-lg shadow-teal-500/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]">
                   <ShieldCheck className="w-5 h-5" />
-                </IconMedallion>
+                </div>
                 <div>
                   <span className="font-sans text-xs uppercase tracking-[0.14em] text-[#2dd4bf] block mb-2">
                     Infinity Talent Shield · Ley N.° 8968
@@ -280,14 +388,14 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                     Trazabilidad ética y <em className="italic text-[#2dd4bf]">consentimiento</em> informado.
                   </h2>
                   <p className="font-sans text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Sin solicitud de cédula, con registro transparente de incidencias técnicas, distinción explícita entre módulos sin IA e IA autorizada y alineación con la Ley N.° 8968 de Costa Rica.
+                    Sin solicitud de cédula, con control explícito de uso o no uso de IA por prueba, registro transparente de incidencias técnicas, evaluación de competencias del futuro y alineación con la Ley N.° 8968 de Costa Rica.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('privacy')}
-                className="inline-flex items-center gap-2 self-start lg:self-center px-6 py-3 rounded-full border border-white/25 text-white hover:bg-white/10 transition-colors font-sans text-sm font-medium whitespace-nowrap cursor-pointer"
+                className="relative z-10 inline-flex items-center gap-2 self-start lg:self-center px-6 py-3 rounded-full border border-white/25 text-white hover:bg-white/10 transition-colors font-sans text-sm font-medium whitespace-nowrap cursor-pointer"
               >
                 Consultar marco ético <ArrowRight className="w-4 h-4" />
               </button>
@@ -295,10 +403,10 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
           </ScrollReveal>
         </section>
 
-        {/* 6. Artefactos flotantes de producto con fotografía real y medallones 3D */}
+        {/* 6. 3 accesos claros a los pilares reales de la plataforma */}
         <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-20">
           <ScrollReveal className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Artefacto 1: Mini-indicador de informe */}
+            {/* Tarjeta 1 (Teal) — Informe Ejecutivo */}
             <div className="relative overflow-hidden bg-slate-900/75 backdrop-blur-xl rounded-[20px] border border-[#2dd4bf]/30 text-slate-100 shadow-[0_18px_36px_-6px_rgba(45,212,191,0.18)] p-6 transition-all duration-300 hover:-translate-y-1.5 animate-[floatSlow_5s_ease-in-out_infinite] motion-reduce:animate-none">
               <div
                 aria-hidden="true"
@@ -312,14 +420,14 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                     <BarChart3 className="w-5 h-5" />
                   </IconMedallion>
                   <span className="font-code text-xs text-[#2dd4bf] bg-[#2dd4bf]/15 border border-[#2dd4bf]/30 px-2.5 py-0.5 rounded-full">
-                    4.3 / 5.0
+                    PDF Ejecutivo
                   </span>
                 </div>
                 <h3 className="font-serif font-normal text-xl text-white mb-2">
-                  Lectura por competencias
+                  Informes descriptivos claros
                 </h3>
                 <p className="font-sans text-sm text-slate-300 leading-relaxed mb-5">
-                  Comparativa entre el nivel observado y el perfil esperado sin etiquetas deterministas.
+                  Compara tendencias de competencias y guía entrevistas estructuradas con un informe listo para compartir.
                 </p>
                 <button
                   type="button"
@@ -331,7 +439,7 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
               </div>
             </div>
 
-            {/* Artefacto 2: Resumen de perfil Costa Rica */}
+            {/* Tarjeta 2 (Azul/Índigo) — Competencias del Futuro */}
             <div className="relative overflow-hidden bg-slate-900/75 backdrop-blur-xl rounded-[20px] border border-[#38bdf8]/30 text-slate-100 shadow-[0_18px_36px_-6px_rgba(56,189,248,0.18)] p-6 transition-all duration-300 hover:-translate-y-1.5 animate-[floatSlow_5.6s_ease-in-out_infinite_0.5s] motion-reduce:animate-none">
               <div
                 aria-hidden="true"
@@ -342,27 +450,29 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-4">
                   <IconMedallion tone="blue">
-                    <Users className="w-5 h-5" />
+                    <Sparkles className="w-5 h-5" />
                   </IconMedallion>
-                  <span className="font-sans text-xs text-slate-300">Operaciones</span>
+                  <span className="font-code text-xs text-sky-300 bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 rounded-full">
+                    10 competencias
+                  </span>
                 </div>
                 <h3 className="font-serif font-normal text-xl text-white mb-2">
-                  Supervisor de personal
+                  Infinity Future · 2025–2040
                 </h3>
                 <p className="font-sans text-sm text-slate-300 leading-relaxed mb-5">
-                  Batería sugerida: W01, W03, P04 y F01. Incluye guía de entrevista conductual.
+                  Evalúa adaptabilidad, criterio humano y trabajo asistido por IA frente a los escenarios laborales del futuro.
                 </p>
                 <button
                   type="button"
                   onClick={() => (onOpenFutureFramework ? onOpenFutureFramework() : onNavigate('future'))}
                   className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#2dd4bf] hover:underline underline-offset-4 cursor-pointer"
                 >
-                  Ver 10 competencias Future <ArrowRight className="w-4 h-4" />
+                  Explorar 10 competencias <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            {/* Artefacto 3: Barra rápida de consulta Trinity */}
+            {/* Tarjeta 3 (Violeta) — Búsqueda de perfiles */}
             <div className="relative overflow-hidden bg-slate-900/75 backdrop-blur-xl rounded-[20px] border border-[#a78bfa]/30 text-slate-100 shadow-[0_18px_36px_-6px_rgba(167,139,250,0.18)] p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 animate-[floatSlow_6.2s_ease-in-out_infinite_1s] motion-reduce:animate-none">
               <div
                 aria-hidden="true"
@@ -374,12 +484,14 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <IconMedallion tone="violet">
-                      <Sparkles className="w-5 h-5" />
+                      <Users className="w-5 h-5" />
                     </IconMedallion>
-                    <span className="font-sans text-xs text-slate-300">Trinity Assistant</span>
+                    <span className="font-code text-xs text-violet-300 bg-violet-500/15 border border-violet-400/30 px-2.5 py-0.5 rounded-full">
+                      30 perfiles CR
+                    </span>
                   </div>
                   <h3 className="font-serif font-normal text-xl text-white mb-2">
-                    ¿Qué puesto o competencia deseas evaluar?
+                    ¿Qué puesto deseas evaluar?
                   </h3>
                 </div>
                 <form
@@ -390,8 +502,8 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                     type="text"
                     value={trinityQuery}
                     onChange={(e) => setTrinityQuery(e.target.value)}
-                    placeholder="Ask anything..."
-                    aria-label="Consulta rápida a Trinity"
+                    placeholder="Ej. Servicio al cliente, contabilidad..."
+                    aria-label="Buscar puesto a evaluar"
                     className="flex-1 bg-transparent font-sans text-sm text-white placeholder:text-slate-400 focus:outline-none min-w-0"
                   />
                   <button

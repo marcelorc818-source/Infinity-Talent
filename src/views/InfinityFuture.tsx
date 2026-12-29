@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { HomePanelButton } from '../components/HomePanelButton';
+import { createPortal } from 'react-dom';
 import { MotionNumber } from '../components/MotionPrimitives';
 import {
   ArrowRight,
@@ -526,11 +528,39 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
   const yearX = (idx: number) => padL + (idx / (TREND_YEARS.length - 1)) * plotW;
   const valY = (val: number) => padT + ((5 - val) / 4) * plotH; // scale 1.0 to 5.0
 
+  const [isPlayingTrend, setIsPlayingTrend] = useState(false);
+
+  useEffect(() => {
+    if (!isPlayingTrend) return;
+    setHoveredYearIdx(0);
+    let step = 0;
+    const id = window.setInterval(() => {
+      step += 1;
+      if (step >= TREND_YEARS.length) {
+        setIsPlayingTrend(false);
+        window.clearInterval(id);
+        return;
+      }
+      setHoveredYearIdx(step);
+    }, 850);
+    return () => window.clearInterval(id);
+  }, [isPlayingTrend]);
+
   const horizonHighlightYearRange =
     horizon === '2025' ? [0, 0] : horizon === '2030' ? [1, 1] : [2, 3];
 
+  const inspectedSkill =
+    FUTURE_COMPETENCIES.find((c) => c.id === (hoveredBarId ?? focusedTrendId)) ??
+    FUTURE_COMPETENCIES[0];
+
   const mainContent = (
-    <div className="w-full max-w-[1200px] mx-auto flex flex-col gap-8">
+    <div className="relative w-full max-w-7xl mx-auto flex flex-col gap-8">
+      {/* Aurora ambiental detrás del simulador */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+        <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-500/20 blur-3xl opacity-20 animate-[floatSlow_9s_ease-in-out_infinite]" />
+        <div className="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-violet-500/20 blur-3xl opacity-20 animate-[floatSlow_11s_ease-in-out_infinite_1s]" />
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl opacity-20 animate-[floatSlow_10s_ease-in-out_infinite_2s]" />
+      </div>
       {/* Top Breadcrumb (Public mode) */}
       {!inOrgMode && (
         <nav
@@ -538,14 +568,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
           className="flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-center gap-1.5 text-sm">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="group inline-flex items-center gap-2 min-h-[38px] px-2.5 rounded-md border border-outline-subtle bg-surface-card text-on-surface hover:border-future hover:text-future transition-colors font-label text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer"
-            >
-              <AnimatedBrandIcon name="home" size="xs" animated={false} />
-              <span>Inicio / Panel</span>
-            </button>
+            <HomePanelButton onClick={() => onNavigate('home')} />
             <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
             <span className="font-headline text-sm font-bold text-future">
               Infinity Future · 2035–2040
@@ -569,7 +592,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
             <div className="flex flex-col gap-2">
               <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium">
                 <span className="font-label font-semibold text-future">
-                  Centro de Prospectiva y Desarrollo
+                  Simulador interactivo · Prospectiva y Desarrollo
                 </span>
                 <span className="text-outline" aria-hidden="true">
                   ·
@@ -579,7 +602,10 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                 </span>
               </div>
               <h1 className="font-headline text-2xl sm:text-[34px] sm:leading-[42px] font-bold tracking-[-0.5px] text-on-surface">
-                Infinity Future · Competencias emergentes 2035–2040
+                Infinity Future ·{' '}
+                <em className="text-gradient-flow text-gradient-flow-violet">
+                  Competencias emergentes 2035–2040
+                </em>
               </h1>
               <p className="font-body text-sm sm:text-base text-on-surface/80 leading-6">
                 Explora cómo evoluciona el equilibrio entre criterio humano autónomo y trabajo asistido con IA, identifica qué habilidades conviene priorizar por nivel de puesto en Costa Rica y conéctalas directamente con baterías formativas.
@@ -609,7 +635,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <span className="font-label text-xs sm:text-sm font-semibold text-on-surface flex items-center gap-2">
               <Compass className="w-4 h-4 text-future shrink-0" aria-hidden="true" />
-              Selecciona el horizonte de análisis:
+              Elige un escenario en el tiempo para explorar:
             </span>
 
             <div
@@ -626,10 +652,10 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setHorizon(opt.key)}
-                    className={`min-h-[40px] px-4 rounded-full font-label text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`min-h-[40px] px-4 rounded-full font-label text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-future text-on-future shadow-xs'
-                        : 'bg-surface border border-outline-subtle text-on-surface/85 hover:border-future hover:text-future'
+                        ? 'bg-gradient-to-r from-teal-500 to-violet-600 text-white shadow-[0_0_20px_rgba(45,212,191,0.35)] border border-white/25'
+                        : 'bg-surface border border-outline-subtle text-on-surface/85 hover:border-teal-400/50 hover:text-white'
                     }`}
                   >
                     {opt.label}
@@ -671,13 +697,31 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Franja única de 3 KPIs */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400">Brecha promedio</span>
+              <span className="font-code text-base font-bold text-violet-300">
+                +{Math.max(0, horizonAverages.aiAssisted - horizonAverages.autonomous)} pts
+              </span>
+            </div>
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400">Prioridad máxima</span>
+              <span className="font-code text-base font-bold text-teal-300">4.9 / 5.0</span>
+            </div>
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-2.5 flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-wider text-slate-400">Impulso IA</span>
+              <span className="font-code text-base font-bold text-cyan-300">{horizonAverages.aiAssisted}%</span>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* 2. Dos gráficas ejecutivas e interactivas */}
-      <section aria-label="Visualizaciones prospectivas" className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+      <section aria-label="Visualizaciones prospectivas" className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Gráfica 1: Barras comparativas (Habilidad autónoma vs Asistida con IA) */}
-        <article className="xl:col-span-7 bg-surface-card border border-outline-subtle rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <article className="lg:col-span-7 h-full bg-gradient-to-br from-[#0f172a]/90 via-[#0c1222]/95 to-[#090d1a] backdrop-blur-xl border border-white/10 border-t-white/25 hover:border-teal-400/60 hover:shadow-[0_0_30px_rgba(45,212,191,0.22)] transition-all duration-300 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -690,26 +734,28 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
               </div>
             </div>
 
-            {/* Clean Legend */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-label font-semibold text-on-surface/85">
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3.5 h-2.5 rounded-xs bg-primary inline-block" aria-hidden="true" />
-                Habilidad autónoma (sin IA)
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="w-3.5 h-2.5 rounded-xs bg-future inline-block" aria-hidden="true" />
-                Habilidad asistida con IA
-              </span>
-              <span className="font-body font-normal text-text-secondary">
-                Haz clic en cualquier fila para ver detalle y acciones
-              </span>
+            {/* Mini cuadro guía de lectura rápida */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-surface/60 border border-outline-subtle rounded-xl p-3 text-xs">
+              <div className="flex items-start gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2dd4bf] mt-1 shrink-0" aria-hidden="true" />
+                <span className="text-on-surface/85 leading-5">
+                  <strong className="text-[#2dd4bf]">Autónoma sin IA:</strong> nivel donde el criterio humano sigue siendo central.
+                </span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#a78bfa] mt-1 shrink-0" aria-hidden="true" />
+                <span className="text-on-surface/85 leading-5">
+                  <strong className="text-[#a78bfa]">Asistida con IA:</strong> cuánto se potencia esa habilidad al trabajar con IA.
+                </span>
+              </div>
             </div>
 
             {/* Interactive Bar Rows */}
-            <div className="flex flex-col gap-2.5 pt-1">
+            <div className="flex flex-col gap-1.5 pt-1">
               {FUTURE_COMPETENCIES.map((skill) => {
                 const metrics = skill.horizons[horizon];
                 const isHovered = hoveredBarId === skill.id;
+                const gap = metrics.aiAssisted - metrics.autonomous;
                 return (
                   <button
                     key={skill.id}
@@ -719,45 +765,77 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                     onFocus={() => setHoveredBarId(skill.id)}
                     onBlur={() => setHoveredBarId(null)}
                     onClick={() => setSelectedSkill(skill)}
-                    className={`w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
+                    className={`w-full text-left p-2 rounded-xl border transition-colors cursor-pointer ${
                       isHovered
                         ? 'border-future/40 bg-future-container/25'
                         : 'border-transparent hover:bg-surface/80'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="font-title text-[13px] sm:text-sm font-semibold text-on-surface flex items-center gap-2">
+                      <span className="font-title text-[13px] sm:text-sm font-semibold text-on-surface flex items-center gap-2 min-w-0">
                         <span className="font-code text-xs text-future font-bold tabular-nums">
                           {String(skill.num).padStart(2, '0')}
                         </span>
-                        <span>{skill.title}</span>
+                        <span className="truncate">{skill.title}</span>
                       </span>
-                      <span className="font-code text-xs tabular-nums flex items-center gap-2 shrink-0">
-                        <MotionNumber value={metrics.autonomous} className="text-[#2dd4bf] font-semibold" />
-                        <span className="text-outline">/</span>
-                        <MotionNumber value={metrics.aiAssisted} className="text-[#a78bfa] font-semibold" />
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span
+                          className={`hidden sm:inline-flex text-[10px] font-code font-semibold px-2 py-0.5 rounded-full border ${
+                            gap >= 15
+                              ? 'bg-violet-500/15 border-violet-400/30 text-violet-300'
+                              : 'bg-teal-500/15 border-teal-400/30 text-teal-300'
+                          }`}
+                        >
+                          {gap >= 15 ? `+${gap} pts con IA` : 'Base humana'}
+                        </span>
+                        <span className="font-code text-xs tabular-nums flex items-center gap-2">
+                          <MotionNumber value={metrics.autonomous} className="text-[#2dd4bf] font-semibold" />
+                          <span className="text-outline">/</span>
+                          <MotionNumber value={metrics.aiAssisted} className="text-[#a78bfa] font-semibold" />
+                        </span>
+                      </div>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       {/* Autonomous bar */}
                       <div className="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden border border-white/10">
                         <div
-                          className="h-full bg-gradient-to-r from-[#2dd4bf] to-[#0ea5e9] rounded-full shadow-[0_0_10px_rgba(45,212,191,0.45)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                          className="relative h-full bg-gradient-to-r from-cyan-400 to-teal-300 rounded-full shadow-[0_0_12px_rgba(45,212,191,0.5)] transition-all duration-700 ease-out"
                           style={{ width: `${metrics.autonomous}%` }}
-                        />
+                        >
+                          <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#2dd4bf]" />
+                        </div>
                       </div>
                       {/* AI-assisted bar */}
                       <div className="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden border border-white/10">
                         <div
-                          className="h-full bg-gradient-to-r from-[#a78bfa] to-[#ec4899] rounded-full shadow-[0_0_10px_rgba(167,139,250,0.45)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                          className="relative h-full bg-gradient-to-r from-violet-500 to-fuchsia-400 rounded-full shadow-[0_0_12px_rgba(167,139,250,0.5)] transition-all duration-700 ease-out"
                           style={{ width: `${metrics.aiAssisted}%` }}
-                        />
+                        >
+                          <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#e879f9]" />
+                        </div>
                       </div>
                     </div>
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 pt-2">
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
+              <span className="block text-[10px] uppercase tracking-wider text-slate-400">Brecha promedio</span>
+              <span className="font-code text-base font-bold text-violet-300">
+                +{Math.max(0, horizonAverages.aiAssisted - horizonAverages.autonomous)} pts
+              </span>
+            </div>
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
+              <span className="block text-[10px] uppercase tracking-wider text-slate-400">Prioridad máxima</span>
+              <span className="font-code text-base font-bold text-teal-300">4.9 / 5.0</span>
+            </div>
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl p-3 text-center">
+              <span className="block text-[10px] uppercase tracking-wider text-slate-400">Impulso IA</span>
+              <span className="font-code text-base font-bold text-cyan-300">{horizonAverages.aiAssisted}%</span>
             </div>
           </div>
 
@@ -767,18 +845,28 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
         </article>
 
         {/* Gráfica 2: Líneas / Áreas de tendencia 2025–2040 */}
-        <article className="xl:col-span-5 bg-surface-card border border-outline-subtle rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <article className="lg:col-span-5 h-full bg-gradient-to-br from-[#0f172a]/90 via-[#0c1222]/95 to-[#090d1a] backdrop-blur-xl border border-white/10 border-t-white/25 hover:border-teal-400/60 hover:shadow-[0_0_30px_rgba(45,212,191,0.22)] transition-all duration-300 rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div className="flex flex-col gap-3">
-            <div>
-              <span className="font-label text-xs font-semibold text-future">
-                Gráfica 2 · Evolución 2025–2040
-              </span>
-              <h2 className="font-title text-lg font-bold text-on-surface mt-0.5">
-                Tendencia ilustrativa de prioridad (escala 1 a 5)
-              </h2>
-              <p className="font-body text-xs sm:text-[13px] text-text-secondary mt-1">
-                Pasa el cursor por un año o selecciona una competencia de la leyenda para enfocar su trayectoria.
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <span className="font-label text-xs font-semibold text-future">
+                  Paso 2 · Gráfica 2 · Evolución 2025–2040
+                </span>
+                <h2 className="font-title text-lg font-bold text-on-surface mt-0.5">
+                  Tendencia ilustrativa de prioridad (escala 1 a 5)
+                </h2>
+                <p className="font-body text-xs sm:text-[13px] text-text-secondary mt-1">
+                  Muestra cómo aumenta la prioridad esperada de cada competencia (escala 1 a 5) según el avance de la IA en el trabajo.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPlayingTrend(true)}
+                disabled={isPlayingTrend}
+                className="shrink-0 px-3 py-1.5 rounded-full bg-future/15 border border-future/35 text-future hover:bg-future/25 text-xs font-label font-semibold transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {isPlayingTrend ? 'Reproduciendo...' : '▶ Reproducir 2025 → 2040'}
+              </button>
             </div>
 
             {/* Interactive SVG Multi-line Trend Chart */}
@@ -885,7 +973,8 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                         d={pathD}
                         fill="none"
                         stroke={series.color}
-                        strokeWidth={focusedTrendId === series.id ? 3.2 : 2.4}
+                        strokeWidth={focusedTrendId === series.id ? 3.5 : 2.5}
+                        style={{ filter: 'drop-shadow(0 0 6px rgba(45,212,191,0.35))' }}
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       />
@@ -984,6 +1073,52 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                 </div>
               </div>
             </div>
+
+            {/* Inspector interactivo en vivo */}
+            <div className="bg-white/[0.04] border border-white/10 rounded-xl p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-label text-[11px] uppercase tracking-wider text-teal-300 font-semibold">
+                  Detalle de la competencia seleccionada
+                </span>
+                <span className="font-code text-xs font-bold text-future">
+                  {String(inspectedSkill?.num ?? 1).padStart(2, '0')}
+                </span>
+              </div>
+              <div>
+                <h3 className="font-title text-base font-bold text-white">
+                  {inspectedSkill?.title ?? 'Competencia'}
+                </h3>
+                <p className="font-body text-xs text-slate-300 leading-5 mt-1">
+                  {inspectedSkill?.summary ?? ''}
+                </p>
+              </div>
+              <div className="bg-future/10 border border-future/25 rounded-lg p-2.5 text-xs">
+                <span className="font-label font-semibold text-future block mb-0.5">
+                  ¿Por qué cambia entre 2025 y 2040?
+                </span>
+                <p className="text-slate-200 leading-5">{inspectedSkill?.scenario2035 ?? ''}</p>
+              </div>
+              <div>
+                <span className="font-label text-[11px] font-semibold text-slate-300 block mb-1">
+                  3 acciones prácticas:
+                </span>
+                <ul className="list-disc pl-4 space-y-1 text-xs text-slate-300 leading-5">
+                  {(inspectedSkill?.actions ?? []).slice(0, 3).map((act) => (
+                    <li key={act}>{act}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                {(inspectedSkill?.relatedModules ?? []).map((code) => (
+                  <span
+                    key={code}
+                    className="font-code text-[11px] font-semibold px-2 py-0.5 rounded bg-white/10 border border-white/15 text-teal-200"
+                  >
+                    {code}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           <p className="font-body text-xs text-text-secondary border-t border-outline-subtle pt-3">
@@ -1019,15 +1154,21 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                 key={skill.id}
                 type="button"
                 onClick={() => setSelectedSkill(skill)}
-                className="group text-left bg-surface-card border border-outline-subtle hover:border-future rounded-2xl p-4 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-future"
+                className="group relative overflow-hidden text-left bg-gradient-to-br from-[#0f172a]/90 via-[#0c1222]/95 to-[#090d1a] backdrop-blur-xl border border-white/10 border-t-white/25 hover:border-teal-400/60 hover:shadow-[0_0_30px_rgba(45,212,191,0.22)] rounded-2xl p-4 flex flex-col justify-between gap-4 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-future"
               >
-                <div className="flex flex-col gap-3">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+                />
+                <div className="relative z-10 flex flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
-                    <AnimatedBrandIcon
-                      name={skill.icon}
-                      tone="violet"
-                      size="md"
-                    />
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-400 via-purple-600 to-indigo-900 border-t border-white/30 shadow-lg shadow-violet-500/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] flex items-center justify-center">
+                      <AnimatedBrandIcon
+                        name={skill.icon}
+                        tone="violet"
+                        size="sm"
+                      />
+                    </div>
                     <span className="font-code text-xs font-bold text-future bg-future-container/60 px-2 py-0.5 rounded tabular-nums">
                       {String(skill.num).padStart(2, '0')}
                     </span>
@@ -1085,7 +1226,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
       >
         <div className="flex flex-col gap-2">
           <span className="font-label text-xs sm:text-sm font-semibold text-primary">
-            Aplicación práctica en Costa Rica · Conexión con los 30 perfiles
+            Paso 3 · Aplicación práctica en Costa Rica · Conexión con los 30 perfiles
           </span>
           <h2
             id="heading-costa-rica"
@@ -1096,6 +1237,14 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
           <p className="font-body text-sm sm:text-base text-on-surface/80 max-w-3xl">
             Filtra por nivel organizacional para identificar las 3 competencias Future prioritarias y revisar cómo se articulan directamente con los 30 perfiles editables de Costa Rica.
           </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 max-w-2xl">
+            <div className="bg-surface border border-outline-subtle rounded-lg px-3 py-2 text-xs text-on-surface/85">
+              <strong className="text-[#2dd4bf]">1. Elige un nivel organizacional:</strong> selecciona el grupo de puestos abajo.
+            </div>
+            <div className="bg-surface border border-outline-subtle rounded-lg px-3 py-2 text-xs text-on-surface/85">
+              <strong className="text-[#a78bfa]">2. Selecciona un puesto:</strong> arma tu batería desde la lista derecha.
+            </div>
+          </div>
         </div>
 
         {/* 4-level quick filter */}
@@ -1211,7 +1360,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-col gap-2 max-h-[300px] overflow-y-auto pr-1">
+            <div className="flex flex-col gap-2 max-h-[300px] overflow-y-auto pr-1 scrollbar-dark">
               {matchingCrProfiles.map((prof) => (
                 <div
                   key={prof.id}
@@ -1321,7 +1470,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                 Lleva Future Skills a tu próxima batería de evaluación
               </h3>
               <p className="font-body text-sm text-on-night-navy/85">
-                Combina F01 (Adaptabilidad y aprendizaje) y F02 (Competencia digital e IA) con cualquiera de las 19 evaluaciones del catálogo y 30 perfiles de Costa Rica.
+                Combina F01 (Adaptabilidad y aprendizaje), F02 (Competencia digital e IA) y F03 (Trabajo híbrido) con cualquiera de las 21 evaluaciones del catálogo y 30 perfiles de Costa Rica.
               </p>
             </div>
           </div>
@@ -1333,7 +1482,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
               className="min-h-[46px] px-4 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/20 font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Ver catálogo (19)</span>
+              <span>Ver catálogo (21)</span>
             </button>
             <button
               type="button"
@@ -1355,17 +1504,21 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
       </section>
 
       {/* Modal interactivo de detalle de competencia */}
-      {selectedSkill && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="future-skill-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedSkill(null);
-          }}
-          className="fixed inset-0 z-50 bg-night-navy/60 flex items-end md:items-center justify-center p-0 md:p-4"
-        >
-          <div className="bg-surface-card border-t md:border border-outline-subtle rounded-t-2xl md:rounded-2xl max-w-2xl w-full p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto anim-enter">
+      {selectedSkill &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="future-skill-modal-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedSkill(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setSelectedSkill(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+          >
+            <div className="bg-[#0c1222] border border-violet-400/30 rounded-3xl shadow-2xl shadow-violet-950/40 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 flex flex-col gap-5">
             {/* Modal Header */}
             <div className="flex items-start justify-between gap-4 border-b border-outline-subtle pb-4">
               <div className="flex items-center gap-3.5 min-w-0">
@@ -1492,7 +1645,7 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
                 className="min-h-[44px] px-4 rounded-lg border border-outline text-on-surface hover:border-primary font-label text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Ver en catálogo (19)</span>
+                <span>Ver en catálogo (21)</span>
               </button>
 
               <button
@@ -1510,7 +1663,8 @@ export const InfinityFuture: React.FC<InfinityFutureProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

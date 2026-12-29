@@ -25,6 +25,7 @@ import {
   BrandIconName,
   BrandIconTone,
 } from '../components/AnimatedBrandIcon';
+import mentoringImg from '../assets/images/hr_mentoring_latam_1797952690337.jpg';
 
 const categoryGlassIcon = (
   category: JobCategory
@@ -48,6 +49,77 @@ interface ProfilesCatalogProps {
   onCreateDemoInvite: (profile: JobProfile, modules: string[]) => string;
   onNavigate: (route: AppRoute) => void;
   onToast?: (msg: string) => void;
+}
+
+const PROFILE_AVATARS = [
+  '/images/operario.jpeg',
+  '/images/logistica.jpeg',
+  '/images/miscelanea.jpeg',
+  '/images/mesero.jpeg',
+  '/images/analista.jpeg',
+  '/images/tecnologia.jpeg',
+  '/images/gerente.jpeg',
+  '/images/ejecutiva.jpeg',
+  '/images/Analista Financiero .jpg',
+  '/images/Especialista de Servicio al Cliente.jpeg',
+  '/images/Agente de Televentas Atención Telefónica.jpeg',
+  '/images/mantenimiento.jpeg',
+  '/images/mensajero.jpeg',
+  '/images/disenadora.jpeg',
+  '/images/salud.jpeg',
+  '/images/Ingeniero de Software.jpg',
+  '/images/Supervisor de personal.jpeg',
+  '/images/Encargado de Bodega Inventarios.jpeg',
+  '/images/Coordinador de Recursos Humanos.jpeg',
+  '/images/Analista de datos.jpeg',
+  '/images/Coordinador de proyectos.jpeg',
+].map((p) => encodeURI(p));
+
+function getCategoryFallbackAvatar(category: string): string {
+  const c = category.toLowerCase();
+  if (c.includes('operat') || c.includes('serv')) return '/images/operario.jpeg';
+  if (c.includes('geren') || c.includes('lider') || c.includes('supervis')) return '/images/gerente.jpeg';
+  return '/images/analista.jpeg';
+}
+
+function getCategoryConic(category: string): string {
+  const c = category.toLowerCase();
+  if (c.includes('geren') || c.includes('estrat')) {
+    return 'conic-gradient(from 0deg, #8b5cf6, #d946ef, #c084fc, #8b5cf6)';
+  }
+  if (c.includes('supervis') || c.includes('coord')) {
+    return 'conic-gradient(from 0deg, #f59e0b, #fb923c, #fbbf24, #f59e0b)';
+  }
+  if (c.includes('admin') || c.includes('prof')) {
+    return 'conic-gradient(from 0deg, #3b82f6, #6366f1, #818cf8, #3b82f6)';
+  }
+  return 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #67e8f9, #2dd4bf)';
+}
+
+function getProfileAvatar(name: string, category: string, idx: number): string {
+  const txt = `${name} ${category}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (txt.includes('finan') || txt.includes('contab')) return PROFILE_AVATARS[8];
+  if (txt.includes('servicio al cliente') || txt.includes('soporte')) return PROFILE_AVATARS[9];
+  if (txt.includes('televenta') || txt.includes('call center') || txt.includes('venta')) return PROFILE_AVATARS[10];
+  if (txt.includes('mantenimiento') || txt.includes('electromec')) return PROFILE_AVATARS[11];
+  if (txt.includes('mensajer') || txt.includes('reparto') || txt.includes('conductor')) return PROFILE_AVATARS[12];
+  if (txt.includes('disen') || txt.includes('ux') || txt.includes('mercadeo')) return PROFILE_AVATARS[13];
+  if (txt.includes('salud') || txt.includes('enferm') || txt.includes('clinic')) return PROFILE_AVATARS[14];
+  if (txt.includes('software') || txt.includes('desarroll')) return PROFILE_AVATARS[15];
+  if (txt.includes('supervisor de personal') || txt.includes('coordinador de operaciones')) return PROFILE_AVATARS[16];
+  if (txt.includes('bodega') || txt.includes('inventario')) return PROFILE_AVATARS[17];
+  if (txt.includes('coordinador de recursos humanos')) return PROFILE_AVATARS[18];
+  if (txt.includes('analista de datos')) return PROFILE_AVATARS[19];
+  if (txt.includes('coordinador de proyectos') || txt.includes('calidad y cumplimiento')) return PROFILE_AVATARS[20];
+  if (txt.includes('tecnolog') || txt.includes('datos') || txt.includes('ti')) return PROFILE_AVATARS[5];
+  if (txt.includes('geren') || txt.includes('direct')) return PROFILE_AVATARS[6];
+  if (txt.includes('lider') || txt.includes('supervis') || txt.includes('coord')) return PROFILE_AVATARS[7];
+  if (txt.includes('logistic') || txt.includes('bodega') || txt.includes('almacen')) return PROFILE_AVATARS[1];
+  if (txt.includes('miscel') || txt.includes('limp')) return PROFILE_AVATARS[2];
+  if (txt.includes('meser') || txt.includes('salon') || txt.includes('hotel')) return PROFILE_AVATARS[3];
+  if (txt.includes('rr. hh.') || txt.includes('admin') || txt.includes('asistente')) return PROFILE_AVATARS[4];
+  if (txt.includes('operario') || txt.includes('produc')) return PROFILE_AVATARS[0];
+  return PROFILE_AVATARS[idx % PROFILE_AVATARS.length];
 }
 
 export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
@@ -82,6 +154,8 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
     Record<number, string>
   >({});
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [spotlightIndex, setSpotlightIndex] = useState(0);
+  const [isGridHovered, setIsGridHovered] = useState(false);
 
   useEffect(() => {
     const handleAfterPrint = () => {
@@ -155,6 +229,14 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
 
   const getActiveModules = (profile: JobProfile) =>
     customModulesByProfile[profile.id] ?? profile.modules;
+
+  useEffect(() => {
+    if (isGridHovered || expandedId !== null || filtered.length === 0) return;
+    const id = window.setInterval(() => {
+      setSpotlightIndex((prev) => (prev + 1) % filtered.length);
+    }, 1400);
+    return () => window.clearInterval(id);
+  }, [isGridHovered, expandedId, filtered.length]);
 
   const toggleExpand = (profile: JobProfile) => {
     setExpandedId((curr) => (curr === profile.id ? null : profile.id));
@@ -248,7 +330,10 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
               </span>
             </div>
             <h1 className="font-headline text-2xl sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.5px] text-on-surface">
-              Perfiles profesionales y baterías recomendadas
+              Perfiles profesionales y{' '}
+              <em className="text-gradient-flow text-gradient-flow-teal">
+                baterías recomendadas
+              </em>
             </h1>
             <p className="font-body text-sm sm:text-base text-text-secondary">
               Despliega cualquier puesto para revisar sus 6 funciones clave, perfil académico referencial en Costa Rica, competencias en dos capas (OIT 2030 / O*NET e Infinity Future 2035–2040), gráficas y batería personalizable.
@@ -264,12 +349,25 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
           </button>
         </section>
 
-        {/* Aviso formativo */}
-        <section className="group w-full bg-surface-card border border-outline-subtle rounded-xl p-4 flex items-start gap-3">
+        {/* Aviso orientativo */}
+        <section className="relative overflow-hidden group w-full bg-[#0c1222]/85 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+          <img
+            src={mentoringImg}
+            alt=""
+            aria-hidden="true"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+            className="pointer-events-none fixed inset-0 w-full h-full object-cover opacity-20 -z-20"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#070b14]/90 via-[#070b14]/85 to-[#070b14] -z-10"
+          />
           <AnimatedBrandIcon name="info" size="sm" animated={false} />
-          <p className="font-body text-sm text-text-secondary">
-            <strong className="text-on-surface font-semibold">
-              Enfoque formativo y descriptivo (Demostración):
+          <p className="font-body text-sm text-slate-300">
+            <strong className="text-white font-semibold">
+              Evaluación orientativa y de desarrollo:
             </strong>{' '}
             Los perfiles académicos y las metas de desarrollo en escala 1–5 son orientativos para Costa Rica. No mostramos porcentajes arbitrarios de compatibilidad laboral ni etiquetas de apto/no apto.
           </p>
@@ -280,6 +378,9 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
           aria-label="Buscar y filtrar perfiles por categoría"
           className="w-full flex flex-col gap-3"
         >
+          <p className="font-body text-xs sm:text-sm text-slate-400">
+            Haz clic en cualquier puesto para desplegar su ficha técnica, batería sugerida y guía de entrevista.
+          </p>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
               <Search
@@ -372,10 +473,14 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
         ) : (
           <section
             aria-label="Listado desplegable de perfiles de puesto"
+            onMouseEnter={() => setIsGridHovered(true)}
+            onMouseLeave={() => setIsGridHovered(false)}
             className="w-full grid grid-cols-1 lg:grid-cols-2 gap-3 items-start"
           >
-            {filtered.map((p) => {
+            {filtered.map((p, idx) => {
               const isOpen = expandedId === p.id;
+              const isSpotlight =
+                !isOpen && expandedId === null && !isGridHovered && idx === spotlightIndex;
               const activeMods = getActiveModules(p);
               const totalMin = calcModulesMinutes(activeMods);
               const catMeta = categoryGlassIcon(p.category);
@@ -388,25 +493,52 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                 <SpotlightCard
                   as="article"
                   key={p.id}
-                  className={`bg-mist-gray rounded-[24px] border border-black/[0.04] transition-transform duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`relative overflow-hidden rounded-[24px] transition-all duration-500 ${
                     isOpen
-                      ? 'lg:col-span-2 ring-1 ring-ink-black/15'
-                      : 'hover:-translate-y-1'
+                      ? 'lg:col-span-2 bg-[#0c1222]/95 border border-teal-400/60 shadow-[0_0_24px_rgba(45,212,191,0.12)]'
+                      : isSpotlight
+                        ? 'p-[1.5px] -translate-y-0.5 shadow-lg shadow-teal-500/15'
+                        : 'bg-[#0c1222]/85 border border-white/10 hover:border-teal-400/50 hover:bg-[#11192e] hover:-translate-y-0.5'
                   }`}
                 >
+                  {isSpotlight && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-[100%] animate-[spin_3.5s_linear_infinite]"
+                      style={{ background: getCategoryConic(p.category) }}
+                    />
+                  )}
+                  <div
+                    className={`relative z-10 rounded-[22.5px] overflow-hidden ${
+                      isSpotlight ? 'bg-[#0e1629]' : ''
+                    }`}
+                  >
+                    {isSpotlight && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 translate-x-full animate-[shimmerSweep_0.9s_ease-out] bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12"
+                      />
+                    )}
                   {/* Fila compacta del acordeón */}
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleExpand(p)}
-                    className="group w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+                    className="group relative z-10 w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <AnimatedBrandIcon
-                        name={catMeta.name}
-                        tone={catMeta.tone}
-                        size="xs"
-                        animated={false}
+                      <img
+                        src={getProfileAvatar(p.name, p.category, filtered.indexOf(p))}
+                        alt={p.name}
+                        onError={(e) => {
+                          const fallback = getCategoryFallbackAvatar(p.category);
+                          if (!e.currentTarget.src.endsWith(fallback)) {
+                            e.currentTarget.src = fallback;
+                          }
+                        }}
+                        className={`w-11 h-11 rounded-xl object-cover object-top border shadow-lg group-hover:border-teal-400/60 group-hover:scale-105 transition-all shrink-0 ${
+                          isSpotlight ? 'border-teal-400/70 shadow-teal-500/25' : 'border-white/15'
+                        }`}
                       />
                       <div className="min-w-0 flex flex-col gap-0.5">
                         <h2 className="font-title text-[15px] sm:text-base font-semibold text-on-surface leading-snug">
@@ -427,13 +559,19 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1.5 shrink-0 font-label text-[13px] sm:text-sm font-semibold text-on-surface/75 group-hover:text-primary transition-colors">
+                    <div
+                      className={`inline-flex items-center gap-1.5 shrink-0 px-3 py-1 rounded-full border font-label text-[13px] font-semibold transition-colors ${
+                        isSpotlight
+                          ? 'bg-teal-500/20 text-teal-200 border-teal-400/40'
+                          : 'bg-white/5 group-hover:bg-teal-500/15 text-slate-300 group-hover:text-teal-300 border-white/10'
+                      }`}
+                    >
                       <span className="hidden sm:inline">
                         {isOpen ? 'Contraer' : 'Desplegar'}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-primary' : ''
+                          isOpen ? 'rotate-180 text-teal-300' : ''
                         }`}
                         aria-hidden="true"
                       />
@@ -642,7 +780,13 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                                             }
                                             className="mt-1 w-4 h-4 rounded text-primary focus:ring-primary shrink-0"
                                           />
-                                          <div className="flex flex-col gap-1 min-w-0">
+                                          <div className="flex items-start gap-3 min-w-0">
+                        <img
+                          src={getProfileAvatar(p.name, p.category, filtered.indexOf(p))}
+                          alt={p.name}
+                          className="w-11 h-11 rounded-full object-cover object-top border border-white/25 shrink-0 bg-[#121826]"
+                        />
+                        <div className="flex flex-col gap-1 min-w-0">
                                             <p
                                               className={`font-body text-xs sm:text-sm leading-5 ${
                                                 isChecked
@@ -662,6 +806,7 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                                               </strong>{' '}
                                               {item.evidenceHint}
                                             </p>
+                                          </div>
                                           </div>
                                         </label>
                                       );
@@ -947,6 +1092,7 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                     </div>
                     );
                   })()}
+                  </div>
                 </SpotlightCard>
               );
             })}

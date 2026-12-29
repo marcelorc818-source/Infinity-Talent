@@ -61,9 +61,65 @@ const QUEUE_ROLES: QueueRole[] = [
   },
   {
     num: '08',
-    src: '/images/gerente.jpeg',
+    src: encodeURI('/images/gerente.jpeg'),
     name: 'Gerente',
     category: 'Dirección y finanzas',
+    discColor: 'bg-[#a78bfa] text-[#0b0e14] shadow-[0_0_16px_rgba(167,139,250,0.45)]',
+  },
+  {
+    num: '09',
+    src: '/images/Analista Financiero .jpg',
+    name: 'Analista Financiero',
+    category: 'Finanzas y administración',
+    discColor: 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_0_16px_rgba(45,212,191,0.45)]',
+  },
+  {
+    num: '10',
+    src: encodeURI('/images/Especialista de Servicio al Cliente.jpeg'),
+    name: 'Servicio al Cliente',
+    category: 'Atención y soporte',
+    discColor: 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_0_16px_rgba(45,212,191,0.45)]',
+  },
+  {
+    num: '11',
+    src: '/images/Agente de Televentas Atención Telefónica.jpeg',
+    name: 'Agente de Televentas',
+    category: 'Comercial y call center',
+    discColor: 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_0_16px_rgba(45,212,191,0.45)]',
+  },
+  {
+    num: '12',
+    src: encodeURI('/images/mantenimiento.jpeg'),
+    name: 'Mantenimiento',
+    category: 'Electromecánica y planta',
+    discColor: 'bg-[#ff6b35] text-white shadow-[0_0_16px_rgba(255,107,53,0.45)]',
+  },
+  {
+    num: '13',
+    src: encodeURI('/images/mensajero.jpeg'),
+    name: 'Mensajero',
+    category: 'Reparto y ruta',
+    discColor: 'bg-[#ff6b35] text-white shadow-[0_0_16px_rgba(255,107,53,0.45)]',
+  },
+  {
+    num: '14',
+    src: encodeURI('/images/disenadora.jpeg'),
+    name: 'Diseñadora',
+    category: 'Diseño, UX y mercadeo',
+    discColor: 'bg-[#a78bfa] text-[#0b0e14] shadow-[0_0_16px_rgba(167,139,250,0.45)]',
+  },
+  {
+    num: '15',
+    src: encodeURI('/images/salud.jpeg'),
+    name: 'Salud',
+    category: 'Clínica y bienestar',
+    discColor: 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_0_16px_rgba(45,212,191,0.45)]',
+  },
+  {
+    num: '16',
+    src: encodeURI('/images/Ingeniero de Software.jpg'),
+    name: 'Ingeniero de Software',
+    category: 'Desarrollo y TI',
     discColor: 'bg-[#a78bfa] text-[#0b0e14] shadow-[0_0_16px_rgba(167,139,250,0.45)]',
   },
 ];
@@ -213,9 +269,14 @@ export const TalentQueueShowcase: React.FC<TalentQueueShowcaseProps> = ({
                 {/* Retrato vertical */}
                 <div className="relative w-36 h-48 sm:w-44 sm:h-56 rounded-2xl overflow-hidden border border-white/15 shadow-[0_24px_48px_rgba(0,0,0,0.6)] bg-[#121826]">
                   <img
-                    src={role.src}
+                    src={encodeURI(role.src)}
                     alt={role.name}
                     draggable={false}
+                    onError={(e) => {
+                      if (!e.currentTarget.src.endsWith('/images/analista.jpeg')) {
+                        e.currentTarget.src = '/images/analista.jpeg';
+                      }
+                    }}
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0e14]/95 via-[#0b0e14]/60 to-transparent p-3 text-left">

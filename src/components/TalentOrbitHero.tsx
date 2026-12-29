@@ -1,6 +1,36 @@
 import React, { useState } from 'react';
 import { Scale, ShieldCheck, Sparkles, Users } from 'lucide-react';
 
+const INFINITY_BG_PATH =
+  'M105 140C65 140 35 166 35 200C35 234 65 260 105 260C148 260 175 218 200 200C225 182 252 140 295 140C335 140 365 166 365 200C365 234 335 260 295 260C252 260 225 218 200 200C175 182 148 140 105 140Z';
+
+const ORBIT_AVATARS = [
+  {
+    src: '/images/ejecutiva.jpeg',
+    label: 'Ejecutiva / Liderazgo',
+    angleDeg: -90,
+    ring: 'ring-[#2563EB]/55',
+  },
+  {
+    src: '/images/mesero.jpeg',
+    label: 'Mesero / Hospitalidad',
+    angleDeg: 0,
+    ring: 'ring-[#6D28D9]/55',
+  },
+  {
+    src: '/images/miscelanea.jpeg',
+    label: 'Miscelánea / Servicios',
+    angleDeg: 90,
+    ring: 'ring-[#B45309]/55',
+  },
+  {
+    src: '/images/operario.jpeg',
+    label: 'Operario / Logística',
+    angleDeg: 180,
+    ring: 'ring-[#0F766E]/55',
+  },
+];
+
 export const TalentOrbitHero: React.FC = () => {
   const [paused, setPaused] = useState(false);
 
@@ -10,127 +40,164 @@ export const TalentOrbitHero: React.FC = () => {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Fondo SVG con 2 anillos elípticos finos y punto luminoso */}
+      {/* Halo aurora suave que respira detrás del centro */}
+      <div
+        aria-hidden="true"
+        className="absolute w-64 h-64 rounded-full bg-gradient-to-tr from-[#14b8a6]/30 via-[#06b6d4]/25 to-[#6366f1]/30 blur-3xl pointer-events-none animate-pulse motion-reduce:animate-none"
+        style={{ animationDuration: '6s' }}
+      />
+
+      {/* Símbolo de Infinito (∞) luminoso por detrás con pulso de luz */}
       <svg
         aria-hidden="true"
         viewBox="0 0 400 400"
-        className="absolute inset-0 w-full h-full pointer-events-none"
+        className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_0_18px_rgba(20,184,166,0.35)]"
       >
-        <ellipse
-          id="orbit-outer-path"
-          cx="200"
-          cy="200"
-          rx="172"
-          ry="136"
-          transform="rotate(-10 200 200)"
+        <defs>
+          <linearGradient id="hero-inf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#14b8a6" />
+            <stop offset="50%" stopColor="#06b6d4" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+        <path
+          d={INFINITY_BG_PATH}
           fill="none"
-          stroke="rgba(255,255,255,0.12)"
-          strokeWidth="1"
+          stroke="url(#hero-inf-grad)"
+          strokeWidth="3"
+          strokeOpacity="0.28"
+          strokeLinecap="round"
         />
-        <ellipse
-          cx="200"
-          cy="200"
-          rx="132"
-          ry="102"
-          transform="rotate(8 200 200)"
+        <path
+          d={INFINITY_BG_PATH}
+          pathLength={100}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth="1"
-          strokeDasharray="3 5"
+          stroke="url(#hero-inf-grad)"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeDasharray="18 82"
+          className="anim-infinity-node-a motion-reduce:animate-none"
         />
-        <circle r="3.5" fill="#2dd4bf" opacity="0.9">
-          <animateMotion dur="14s" repeatCount="indefinite">
-            <mpath href="#orbit-outer-path" />
-          </animateMotion>
-        </circle>
       </svg>
 
+      {/* Anillo exterior girando en sentido horario (~35s) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-6 rounded-full border border-white/15 pointer-events-none motion-reduce:animate-none"
+        style={{
+          animation: 'orbitSpin 35s linear infinite',
+          animationPlayState: paused ? 'paused' : 'running',
+        }}
+      />
+
+      {/* Anillo punteado interior girando en sentido antihorario (~25s) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-14 rounded-full border border-dashed border-white/15 pointer-events-none motion-reduce:animate-none"
+        style={{
+          animation: 'orbitSpin 25s linear infinite reverse',
+          animationPlayState: paused ? 'paused' : 'running',
+        }}
+      />
+
+      {/* Órbita de los 4 avatares (~40s) con contra-rotación para mantenerlos derechos */}
+      <div
+        className="hidden sm:block absolute inset-6 rounded-full pointer-events-none motion-reduce:animate-none"
+        style={{
+          animation: 'orbitSpin 40s linear infinite',
+          animationPlayState: paused ? 'paused' : 'running',
+        }}
+      >
+        {ORBIT_AVATARS.map((role) => {
+          const rad = (role.angleDeg * Math.PI) / 180;
+          const xPct = 50 + 50 * Math.cos(rad);
+          const yPct = 50 + 50 * Math.sin(rad);
+
+          return (
+            <div
+              key={role.src}
+              className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto"
+              style={{ left: `${xPct}%`, top: `${yPct}%` }}
+            >
+              <div
+                className="group relative w-16 h-16 rounded-full overflow-hidden shrink-0 border-2 border-white/30 ring-2 shadow-[0_0_22px_rgba(45,212,191,0.22)] hover:scale-110 transition-transform duration-300 cursor-pointer bg-[#121826] motion-reduce:animate-none"
+                style={{
+                  animation: 'orbitSpin 40s linear infinite reverse',
+                  animationPlayState: paused ? 'paused' : 'running',
+                }}
+              >
+                <img
+                  src={role.src}
+                  alt={role.label}
+                  className={`w-full h-full object-cover object-top ring-2 ${role.ring}`}
+                />
+                <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 -bottom-7 bg-ink-black text-paper-white font-sans text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm z-30">
+                  {role.label}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
       {/* Tarjeta / Medallón Ejecutivo Central */}
-      <div className="relative z-10 w-52 sm:w-56 bg-[#121826]/90 backdrop-blur-xl rounded-3xl border border-white/15 shadow-[0_0_50px_rgba(45,212,191,0.18)] p-5 flex flex-col items-center text-center">
+      <div className="relative z-10 w-52 sm:w-56 bg-[#121826]/90 backdrop-blur-xl rounded-3xl border border-teal-400/25 shadow-[0_0_50px_rgba(45,212,191,0.22)] p-5 flex flex-col items-center text-center">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 font-sans text-[10px] uppercase tracking-[0.14em] font-medium mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
-          <span>Núcleo</span>
+          <span>INFINITY TALENT</span>
         </div>
 
-        {/* Mini anillo de progreso limpio */}
-        <div className="relative w-20 h-20 flex items-center justify-center my-1">
-          <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
-            <circle
-              cx="40"
-              cy="40"
-              r="32"
+        {/* Logo de Infinity (∞) luminoso con patrón sutil de radar detrás */}
+        <div className="relative w-28 h-20 flex items-center justify-center my-1">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 120 80"
+            className="w-full h-full drop-shadow-[0_0_12px_rgba(20,184,166,0.45)]"
+          >
+            <defs>
+              <linearGradient id="nucleo-inf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#14b8a6" />
+                <stop offset="50%" stopColor="#06b6d4" />
+                <stop offset="100%" stopColor="#6366f1" />
+              </linearGradient>
+            </defs>
+            {/* Patrón sutil de radar geométrico */}
+            <circle cx="60" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+            <circle cx="60" cy="40" r="18" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+            <line x1="25" y1="40" x2="95" y2="40" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+            <line x1="60" y1="8" x2="60" y2="72" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+
+            {/* Trazo base ∞ */}
+            <path
+              d="M34 24C21.85 24 12 31.16 12 40C12 48.84 21.85 56 34 56C47 56 54 44 60 40C66 36 73 24 86 24C98.15 24 108 31.16 108 40C108 48.84 98.15 56 86 56C73 56 66 44 60 40C54 36 47 24 34 24Z"
               fill="none"
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="6"
-            />
-            <circle
-              cx="40"
-              cy="40"
-              r="32"
-              fill="none"
-              stroke="#2dd4bf"
-              strokeWidth="6"
+              stroke="url(#nucleo-inf-grad)"
+              strokeWidth="4.5"
               strokeLinecap="round"
-              strokeDasharray="201"
-              strokeDashoffset="34"
+            />
+            {/* Pulso de luz suave recorriendo el trazo */}
+            <path
+              d="M34 24C21.85 24 12 31.16 12 40C12 48.84 21.85 56 34 56C47 56 54 44 60 40C66 36 73 24 86 24C98.15 24 108 31.16 108 40C108 48.84 98.15 56 86 56C73 56 66 44 60 40C54 36 47 24 34 24Z"
+              pathLength={100}
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray="16 84"
+              opacity="0.85"
+              className="anim-infinity-node-a motion-reduce:animate-none"
             />
           </svg>
-          <span className="absolute font-code text-sm font-semibold text-white">
-            83%
-          </span>
         </div>
 
-        <p className="font-serif text-base text-slate-100 mt-2">
-          Criterio humano al centro
+        <p className="font-serif text-sm sm:text-base leading-snug text-slate-100 mt-2 text-center">
+          Evaluaciones con
+          <br />
+          criterio humano
         </p>
       </div>
 
-      {/* Aura turquesa y azul detrás del núcleo central */}
-      <div
-        aria-hidden="true"
-        className="absolute w-56 h-56 rounded-full bg-gradient-to-tr from-[#0F766E] via-[#2563EB] to-[#6D28D9] blur-2xl opacity-25 pointer-events-none animate-pulse motion-reduce:animate-none"
-      />
-
-      {/* 4 avatares reales en los círculos orbitales */}
-      {[
-        {
-          src: '/images/ejecutiva.jpeg',
-          label: 'Ejecutiva / Liderazgo',
-          pos: '-top-2 left-1/2 -translate-x-1/2',
-          ring: 'ring-[#2563EB]/45',
-        },
-        {
-          src: '/images/operario.jpeg',
-          label: 'Operario / Logística',
-          pos: 'top-1/2 -translate-y-1/2 -left-4',
-          ring: 'ring-[#0F766E]/45',
-        },
-        {
-          src: '/images/mesero.jpeg',
-          label: 'Mesero / Hospitalidad',
-          pos: 'top-1/2 -translate-y-1/2 -right-4',
-          ring: 'ring-[#6D28D9]/45',
-        },
-        {
-          src: '/images/miscelanea.jpeg',
-          label: 'Miscelánea / Servicios',
-          pos: '-bottom-2 left-1/2 -translate-x-1/2',
-          ring: 'ring-[#B45309]/45',
-        },
-      ].map((role) => (
-        <div key={role.src} className={`hidden sm:block absolute ${role.pos} z-20 group`}>
-          <img
-            src={role.src}
-            alt={role.label}
-            className={`w-16 h-16 rounded-full object-cover object-top border-2 border-white/25 ring-2 ${role.ring} shadow-[0_0_20px_rgba(255,255,255,0.12)] hover:scale-110 transition-transform duration-300 cursor-pointer bg-[#121826]`}
-          />
-          <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 -bottom-7 bg-ink-black text-paper-white font-sans text-[11px] px-2.5 py-0.5 rounded-full whitespace-nowrap shadow-sm">
-            {role.label}
-          </span>
-        </div>
-      ))}
-
-      {/* 4 micro-tarjetas nítidas y derechas */}
+      {/* 4 micro-tarjetas flotantes orgánicas */}
       <div
         className="absolute top-6 left-2 sm:left-0 z-20 motion-reduce:animate-none"
         style={{

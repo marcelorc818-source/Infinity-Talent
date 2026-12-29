@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Autorregulación", "text": "Cuando surge un imprevisto urgente, logro mantener la calma antes de actuar.", "reverse": false },
+  { "id": 2, "dimension": "Empatía", "text": "Percibo con facilidad cuándo un compañero necesita apoyo aunque no lo pida.", "reverse": false },
+  { "id": 3, "dimension": "Manejo de presión", "text": "Si alguien me habla en tono tenso, suelo responder con serenidad y respeto.", "reverse": false },
+  { "id": 4, "dimension": "Autorregulación", "text": "Me cuesta desconectarme de una discusión laboral después de que termina.", "reverse": true },
+  { "id": 5, "dimension": "Empatía", "text": "Adapto mi forma de comunicar según el estado de ánimo y perfil de quien me escucha.", "reverse": false },
+  { "id": 6, "dimension": "Manejo de presión", "text": "En picos de trabajo, priorizo lo crítico sin contagiar ansiedad al equipo.", "reverse": false },
+  { "id": 7, "dimension": "Autorregulación", "text": "Reconozco mis propias señales de cansancio antes de que afecten mi trato.", "reverse": false },
+  { "id": 8, "dimension": "Empatía", "text": "Escucho sin interrumpir cuando alguien expresa una preocupación personal o laboral.", "reverse": false },
+  { "id": 9, "dimension": "Manejo de presión", "text": "Ante críticas inesperadas, reacciono de forma impulsiva.", "reverse": true },
+  { "id": 10, "dimension": "Empatía", "text": "Contribuyo a mantener un ambiente de respeto cuando hay diferencias de opinión.", "reverse": false }
+]

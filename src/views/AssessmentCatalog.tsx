@@ -1,5 +1,22 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { createPortal } from 'react-dom';
+import {
+  AlertTriangle,
+  BarChart3,
+  BookOpen,
+  Bot,
+  Brain,
+  ChevronRight,
+  Compass,
+  Leaf,
+  Lightbulb,
+  Lock,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  X,
+} from 'lucide-react';
 import {
   AppRoute,
   AssessmentFamily,
@@ -44,6 +61,20 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
   const [mode, setMode] = useState('todas');
   const [selectedModule, setSelectedModule] = useState<AssessmentModule | null>(null);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (!selectedModule) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedModule(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedModule]);
 
   const toggleFlip = (id: string) => {
     setFlippedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -96,7 +127,7 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
             </button>
             <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
             <span className="font-headline text-sm font-bold text-on-surface">
-              Catálogo de evaluaciones (19)
+              Catálogo de evaluaciones ({ASSESSMENT_MODULES.length})
             </span>
           </div>
           <button
@@ -116,10 +147,13 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
               <span className="text-primary">Infinity Assess · Descubrimiento de evaluaciones</span>
               <span className="text-outline" aria-hidden="true">·</span>
-              <span className="text-warning">Versión piloto · Uso formativo</span>
+              <span className="text-warning">Evaluación orientativa y de desarrollo</span>
             </div>
             <h1 className="font-headline text-2xl sm:text-[34px] sm:leading-[42px] font-bold tracking-[-0.5px] text-on-surface">
-              19 evaluaciones para conocer y desarrollar talento
+              <em className="text-gradient-flow text-gradient-flow-blue">
+                {ASSESSMENT_MODULES.length} evaluaciones
+              </em>{' '}
+              para conocer y desarrollar talento
             </h1>
             <p className="font-body text-base text-text-secondary">
               Explora cada instrumento desde su utilidad práctica para equipos, supervisión y liderazgo. En esta versión piloto no se exponen reactivos ni se afirman validaciones psicométricas comerciales.
@@ -291,42 +325,35 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
                 <div className="flex items-start justify-between gap-3">
                   <ModuleIcon3D id={m.id} family={m.family} restricted={m.restricted} />
                   <div className="flex flex-col items-end gap-1.5 min-w-0">
-                    <span
-                      className={`font-label text-[12.5px] font-semibold text-right leading-snug max-w-[185px] ${
-                        m.restricted
-                          ? 'text-error'
-                          : m.status.includes('referencia abierta')
-                            ? 'text-link'
-                            : m.status.includes('situacional')
-                              ? 'text-primary'
-                              : 'text-warning'
-                      }`}
-                    >
-                      {m.status}
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 font-label text-xs font-semibold whitespace-nowrap">
+                      Evaluación orientativa y de desarrollo
                     </span>
                     <span
                       title={
                         isAiAllowed
                           ? 'Infinity Talent Shield: IA permitida declarando su apoyo y verificando el resultado'
-                          : 'Infinity Talent Shield: Evaluación autónoma sin uso de asistentes de IA'
+                          : 'Esta evaluación debe responderse con tu propio criterio, sin consultar herramientas de inteligencia artificial.'
                       }
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md font-label text-xs font-semibold whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-label text-xs font-semibold whitespace-nowrap ${
                         isAiAllowed
                           ? 'bg-future-container/75 text-future border border-future/25'
-                          : 'bg-surface text-on-surface/80 border border-outline-subtle'
+                          : 'bg-amber-500/15 text-amber-300 border border-amber-400/35'
                       }`}
                     >
                       {isAiAllowed ? (
                         <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       ) : (
-                        <ShieldCheck className="w-3.5 h-3.5 text-link shrink-0" aria-hidden="true" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
                       )}
-                      <span>{isAiAllowed ? 'IA permitida' : 'Sin IA (Autónoma)'}</span>
+                      <span>{isAiAllowed ? 'IA permitida' : 'Responder sin apoyo de IA'}</span>
                     </span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5 text-[13px] sm:text-sm font-medium text-on-surface/80">
+                  {(m.status.toLowerCase().includes('situacional') || m.id.startsWith('W')) && (
+                    <span className="text-teal-300 font-sans text-xs">Situacional ·</span>
+                  )}
                   <span
                     className={`font-code font-semibold ${
                       m.restricted ? 'text-on-surface/70' : 'text-primary'
@@ -446,19 +473,25 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
       {/* Future Skills 2035-2040 */}
       <section
         id="future"
-        className="pt-8 border-t border-outline-subtle flex flex-col gap-6"
+        className="relative pt-10 border-t border-white/10 flex flex-col gap-6 overflow-hidden"
       >
+        {/* Halo difuminado suave detrás de las 10 tarjetas */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute -top-12 left-1/4 w-96 h-96 rounded-full bg-violet-500/15 blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl" />
+        </div>
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex items-start gap-4 max-w-2xl">
             <AnimatedBrandIcon name="future" size="md" />
             <div className="flex flex-col gap-1.5">
-              <span className="font-label text-sm font-semibold text-future">
+              <span className="font-label text-sm font-semibold text-violet-300">
                 Infinity Future · Marco prospectivo
               </span>
-              <h2 className="font-headline text-2xl sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.4px] text-on-surface">
+              <h2 className="font-headline text-2xl sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.4px] text-white">
                 10 competencias emergentes 2035–2040
               </h2>
-              <p className="font-body text-base text-on-surface/80">
+              <p className="font-body text-base text-slate-300">
                 Escenarios de planificación formativa inspirados en tendencias globales (horizonte WEF 2025–2030 y OIT proyectado a 2035–2040). No constituyen predicción científica validada.
               </p>
             </div>
@@ -466,41 +499,79 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('future')}
-            className="min-h-[42px] px-4 rounded-lg bg-future text-on-future hover:opacity-95 transition-opacity font-label text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+            className="min-h-[42px] px-5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white hover:shadow-[0_0_24px_rgba(139,92,246,0.45)] transition-all duration-300 font-label text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer"
           >
             Abrir centro Infinity Future →
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
-          {FUTURE_SKILLS_2035.map((skill) => (
-            <article
-              key={skill.num}
-              className="bg-mist-gray rounded-[24px] p-5 flex flex-col gap-2 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <h3 className="font-title text-base font-semibold text-future">
-                {skill.num}. {skill.title}
-              </h3>
-              <p className="font-body text-sm leading-6 text-on-surface/80">
-                {skill.text}
-              </p>
-            </article>
-          ))}
+          {FUTURE_SKILLS_2035.map((skill, idx) => {
+            const icons = [Brain, Bot, Compass, BookOpen, Lightbulb, Users, ShieldCheck, BarChart3, Leaf, Lock];
+            const SkillIcon = icons[idx % icons.length];
+            const years = ['2035', '2038', '2040', '2035–2040'];
+            const yearLabel = years[idx % years.length];
+            const yearBadgeClass =
+              yearLabel === '2035'
+                ? 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
+                : yearLabel === '2038'
+                  ? 'bg-violet-500/15 text-violet-300 border-violet-400/30'
+                  : yearLabel === '2040'
+                    ? 'bg-teal-500/15 text-teal-300 border-teal-400/30'
+                    : 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30';
+            const parts = skill.text.split('Acción:');
+            const scenarioText = parts[0]?.trim() || skill.text;
+            const actionText = parts[1]?.trim();
+
+            return (
+              <article
+                key={skill.num}
+                className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm p-5 flex flex-col justify-between gap-3 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/50 hover:shadow-[0_0_25px_rgba(139,92,246,0.18)]"
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="w-8 h-8 rounded-xl bg-violet-500/15 border border-violet-400/25 flex items-center justify-center text-violet-300">
+                      <SkillIcon className="w-4 h-4" />
+                    </span>
+                    <span className={`font-code text-[10px] font-semibold px-2 py-0.5 rounded-full border ${yearBadgeClass}`}>
+                      {yearLabel}
+                    </span>
+                  </div>
+                  <h3 className="font-title text-sm sm:text-base font-semibold text-white leading-snug">
+                    {skill.num}. {skill.title}
+                  </h3>
+                  <p className="font-body text-xs sm:text-sm leading-relaxed text-slate-300">
+                    {scenarioText}
+                  </p>
+                </div>
+
+                {actionText && (
+                  <div className="border-t border-white/10 pt-3">
+                    <p className="font-body text-xs leading-relaxed text-slate-300">
+                      <span className="font-semibold text-[#2dd4bf]">Acción: </span>
+                      {actionText}
+                    </p>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* Modal Ficha Técnica */}
-      {selectedModule && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="module-dialog-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedModule(null);
-          }}
-          className="fixed inset-0 z-50 bg-night-navy/60 flex items-end md:items-center justify-center p-0 md:p-4"
-        >
-          <div className="bg-surface-card border-t md:border border-outline-subtle rounded-t-2xl md:rounded-2xl max-w-2xl w-full p-6 flex flex-col gap-5 max-h-[88vh] overflow-y-auto anim-enter">
+      {selectedModule &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="module-dialog-title"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedModule(null);
+            }}
+            className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto bg-slate-950/85 backdrop-blur-md"
+          >
+            <div className="bg-[#0b1120] border border-white/15 shadow-2xl rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 flex flex-col gap-5">
             <div className="flex items-start justify-between gap-4 border-b border-outline-subtle pb-4">
               <div className="flex items-center gap-4 min-w-0">
                 <ModuleIcon3D
@@ -624,7 +695,8 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

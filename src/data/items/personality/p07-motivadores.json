@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Autonomía", "text": "Me motiva contar con margen para organizar cómo ejecuto mis tareas.", "reverse": false },
+  { "id": 2, "dimension": "Estabilidad", "text": "Valoro tener claridad en mis responsabilidades y reglas estables de trabajo.", "reverse": false },
+  { "id": 3, "dimension": "Reto", "text": "Disfruto asumir proyectos nuevos que me exigen aprender habilidades distintas.", "reverse": false },
+  { "id": 4, "dimension": "Reconocimiento", "text": "El reconocimiento oportuno por un buen resultado impulsa mi compromiso.", "reverse": false },
+  { "id": 5, "dimension": "Propósito", "text": "Me importa saber cómo mi trabajo diario aporta un beneficio real a otras personas.", "reverse": false },
+  { "id": 6, "dimension": "Autonomía", "text": "Prefiero que me definan el objetivo y me permitan proponer el camino.", "reverse": false },
+  { "id": 7, "dimension": "Reto", "text": "Me aburro con facilidad si mis funciones se vuelven demasiado repetitivas.", "reverse": false },
+  { "id": 8, "dimension": "Estabilidad", "text": "Un ambiente predecible y ordenado me ayuda a rendir al máximo.", "reverse": false },
+  { "id": 9, "dimension": "Reconocimiento", "text": "Valoro recibir retroalimentación concreta sobre lo que hice bien y lo que puedo mejorar.", "reverse": false },
+  { "id": 10, "dimension": "Propósito", "text": "Busco alinear mi desarrollo profesional con valores que considero importantes.", "reverse": false }
+]

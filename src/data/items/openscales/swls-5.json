@@ -1,0 +1,7 @@
+[
+  { "id": 1, "dimension": "SWLS", "text": "En la mayoría de los aspectos, mi vida se acerca a mi ideal.", "reverse": false },
+  { "id": 2, "dimension": "SWLS", "text": "Las condiciones de mi vida son excelentes.", "reverse": false },
+  { "id": 3, "dimension": "SWLS", "text": "Estoy satisfecho/a con mi vida.", "reverse": false },
+  { "id": 4, "dimension": "SWLS", "text": "Hasta ahora, he conseguido las cosas importantes que quiero en la vida.", "reverse": false },
+  { "id": 5, "dimension": "SWLS", "text": "Si pudiera vivir mi vida de nuevo, no cambiaría casi nada.", "reverse": false }
+]

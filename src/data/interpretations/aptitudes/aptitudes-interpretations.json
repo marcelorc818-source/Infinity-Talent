@@ -1,0 +1,62 @@
+{
+  "C02": {
+    "name": "Razonamiento lógico (C02)",
+    "low": {
+      "summary": "Requiere apoyo estructurado o ejemplos guiados para identificar patrones y reglas condicionales.",
+      "recommendation": "Practicar descomposición paso a paso de reglas operativas y validación de supuestos."
+    },
+    "medium": {
+      "summary": "Resuelve secuencias y reglas operativas habituales con precisión adecuada.",
+      "recommendation": "Reforzar la verificación de silogismos con excepciones múltiples."
+    },
+    "high": {
+      "summary": "Alta capacidad para detectar patrones, deducir consecuencias lógicas y aplicar reglas complejas.",
+      "recommendation": "Involucrar en diseño de flujos, control de calidad y resolución de incidencias."
+    }
+  },
+  "C03": {
+    "name": "Razonamiento numérico (C03)",
+    "low": {
+      "summary": "Precisión básica en cálculos cotidianos; conviene verificar porcentajes y proporciones.",
+      "recommendation": "Apoyarse en plantillas de cálculo o listas de verificación numérica."
+    },
+    "medium": {
+      "summary": "Manejo confiable de porcentajes, reglas de tres e inventarios operativos.",
+      "recommendation": "Consolidar lectura rápida de tablas comparativas y variaciones porcentuales."
+    },
+    "high": {
+      "summary": "Excelente agilidad y exactitud en cálculos operativos, proporciones y lectura de inventarios.",
+      "recommendation": "Asignar tareas de control presupuestario, conciliación o análisis de indicadores."
+    }
+  },
+  "C04": {
+    "name": "Comprensión verbal (C04)",
+    "low": {
+      "summary": "Puede pasar por alto excepciones o condiciones específicas en instrucciones extensas.",
+      "recommendation": "Confirmar por escrito los puntos clave y excepciones de cada protocolo."
+    },
+    "medium": {
+      "summary": "Comprende correos, protocolos e instrucciones operativas con buen nivel de precisión.",
+      "recommendation": "Mantener lectura atenta ante cambios de política o excepciones."
+    },
+    "high": {
+      "summary": "Alta comprensión lectora y precisión para interpretar protocolos, correos y cláusulas con excepciones.",
+      "recommendation": "Aprovechar en redacción de instructivos, soporte complejo y coordinación."
+    }
+  },
+  "C05": {
+    "name": "Atención al detalle (C05)",
+    "low": {
+      "summary": "Tendencia a omitir diferencias sutiles en códigos, guías o registros al trabajar rápido.",
+      "recommendation": "Implementar doble verificación visual antes de cerrar despachos o registros."
+    },
+    "medium": {
+      "summary": "Buen nivel de exactitud en comparación de códigos y registros administrativos.",
+      "recommendation": "Sostener pausas breves de revisión en lotes de alto volumen."
+    },
+    "high": {
+      "summary": "Precisión sobresaliente para detectar discrepancias mínimas en códigos, guías y registros.",
+      "recommendation": "Ideal para auditoría de datos, control de despacho y validación documental."
+    }
+  }
+}

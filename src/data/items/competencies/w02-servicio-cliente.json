@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Empatía", "text": "Un cliente llega molesto porque su pedido llegó incompleto antes de un evento.", "options": [
+    { "label": "Le indico que debe llenar un formulario en línea y esperar 5 días.", "score": 1 },
+    { "label": "Escucho sin interrumpir, ofrezco una disculpa genuina y gestiono la reposición urgente o alternativa inmediata.", "score": 4 },
+    { "label": "Le explico que la culpa fue del transporte externo.", "score": 1 },
+    { "label": "Le pido que baje la voz antes de atenderlo.", "score": 2 }
+  ]},
+  { "id": 2, "dimension": "Claridad", "text": "Un cliente tiene dudas sobre los términos de garantía de un servicio.", "options": [
+    { "label": "Le leo la cláusula legal completa sin explicarla.", "score": 2 },
+    { "label": "Le explico en lenguaje sencillo qué cubre, qué no cubre y cómo activarla paso a paso.", "score": 4 },
+    { "label": "Le digo que todo está cubierto para cerrar rápido.", "score": 1 },
+    { "label": "Lo transfiero a otro departamento sin contexto.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Reclamos", "text": "Detectas un cobro duplicado en la factura de un cliente habitual.", "options": [
+    { "label": "Espero a ver si el cliente lo nota.", "score": 1 },
+    { "label": "Gestiono la nota de crédito de inmediato y le informo proactivamente con el comprobante.", "score": 4 },
+    { "label": "Le envío un correo técnico sin explicar qué ocurrió.", "score": 2 },
+    { "label": "Le digo que se descontará en algún mes futuro sin fecha.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Empatía", "text": "Una persona adulta mayor tiene dificultad para usar el portal de autogestión.", "options": [
+    { "label": "Le digo que el trámite es solo digital y no puedo ayudarle.", "score": 1 },
+    { "label": "La guío con paciencia paso a paso o completo la gestión asistida dejando constancia.", "score": 4 },
+    { "label": "Le entrego un folleto impreso y sigo con el siguiente cliente.", "score": 2 },
+    { "label": "Hago el trámite sin explicarle qué estoy haciendo.", "score": 2 }
+  ]},
+  { "id": 5, "dimension": "Claridad", "text": "No tienes la respuesta exacta a una consulta técnica compleja.", "options": [
+    { "label": "Invento una respuesta aproximada para no quedar mal.", "score": 1 },
+    { "label": "Le indico con honestidad que verificaré con el área técnica y le doy una hora exacta de respuesta.", "score": 4 },
+    { "label": "Le pido que vuelva a llamar otro día.", "score": 1 },
+    { "label": "Le doy el número interno del área técnica para que llame él.", "score": 2 }
+  ]},
+  { "id": 6, "dimension": "Reclamos", "text": "Un cliente solicita una excepción que va contra la política vigente.", "options": [
+    { "label": "Le digo un 'no' seco sin alternativas.", "score": 1 },
+    { "label": "Explico el motivo de la política con respeto y le presento las opciones válidas disponibles.", "score": 4 },
+    { "label": "Apruebo la excepción sin autorización.", "score": 1 },
+    { "label": "Culpo a la gerencia por las reglas.", "score": 1 }
+  ]},
+  { "id": 7, "dimension": "Empatía", "text": "Hay fila de espera en hora pico y los clientes empiezan a impacientarse.", "options": [
+    { "label": "Ignoro la fila y sigo a mi ritmo.", "score": 1 },
+    { "label": "Saludo brevemente, informo el tiempo estimado y priorizo consultas rápidas si aplica.", "score": 4 },
+    { "label": "Cierro una ventanilla para descansar.", "score": 1 },
+    { "label": "Les pido que guarden silencio.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Claridad", "text": "Cierras la atención de un caso complejo por teléfono.", "options": [
+    { "label": "Me despido rápido sin confirmar si quedó claro.", "score": 1 },
+    { "label": "Resumo los acuerdos, el número de gestión y confirmo si tiene alguna duda adicional.", "score": 4 },
+    { "label": "Envío una encuesta automática sin resumen.", "score": 2 },
+    { "label": "Cuelgo apenas termino de explicar.", "score": 1 }
+  ]}
+]

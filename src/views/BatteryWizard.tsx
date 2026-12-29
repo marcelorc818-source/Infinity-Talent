@@ -15,6 +15,7 @@ import {
   calcModulesMinutes,
 } from '../data/infinityData';
 import { BrandMark } from '../components/BrandMark';
+import { HomePanelButton } from '../components/HomePanelButton';
 import { QrCodeSvg } from '../components/Charts';
 import { AnimatedBrandIcon, BrandIconName } from '../components/AnimatedBrandIcon';
 
@@ -28,6 +29,8 @@ interface BatteryWizardProps {
     modules: string[];
     validity: string;
     extendedTime: boolean;
+    timeMode: 'open' | 'stopwatch' | 'strict';
+    timeLimitMinutes: number;
   }) => string;
   onLaunchParticipant: (code: string) => void;
   onNavigate: (route: AppRoute) => void;
@@ -64,8 +67,24 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
   const [alias, setAlias] = useState('PART-DEMO-042');
   const [validity, setValidity] = useState('7 días calendario');
   const [extendedTime, setExtendedTime] = useState(true);
+  const [timeMode, setTimeMode] = useState<'open' | 'stopwatch' | 'strict'>('open');
   const [generatedCode, setGeneratedCode] = useState('INF-9042-DEMO');
   const [copied, setCopied] = useState(false);
+  const [templateKey, setTemplateKey] = useState<'seleccion' | 'desarrollo' | 'whatsapp'>('seleccion');
+  const [copiedMsg, setCopiedMsg] = useState(false);
+
+  const moduleCardClass = (id: string) => {
+    if (id.startsWith('P')) {
+      return 'bg-[#38bdf8]/10 border-[#38bdf8]/35 text-[#e0f2fe] shadow-[0_8px_20px_-8px_rgba(56,189,248,0.3)]';
+    }
+    if (id.startsWith('C')) {
+      return 'bg-[#ff6b35]/10 border-[#ff6b35]/35 text-[#ffedd5] shadow-[0_8px_20px_-8px_rgba(255,107,53,0.3)]';
+    }
+    if (id.startsWith('W')) {
+      return 'bg-[#2dd4bf]/10 border-[#2dd4bf]/35 text-[#ccfbf1] shadow-[0_8px_20px_-8px_rgba(45,212,191,0.3)]';
+    }
+    return 'bg-[#a78bfa]/10 border-[#a78bfa]/35 text-[#ede9fe] shadow-[0_8px_20px_-8px_rgba(167,139,250,0.3)]';
+  };
 
   const activeProfile = useMemo(
     () => profiles.find((p) => p.name === profileName) || profiles[0],
@@ -127,13 +146,15 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
       modules: selectedModules.length > 0 ? selectedModules : ['W01', 'W03'],
       validity,
       extendedTime,
+      timeMode,
+      timeLimitMinutes: totalMinutes,
     });
     setGeneratedCode(code);
     setStep(4);
     onToast(`Invitación ${code} registrada en el panel de demostración.`);
   };
 
-  const participantUrl = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(generatedCode)}#participant`;
+  const participantUrl = `${window.location.origin}/?codigo=${encodeURIComponent(generatedCode)}#participant`;
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(participantUrl).catch(() => undefined);
@@ -164,14 +185,7 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
           </button>
 
           <nav aria-label="Ubicación actual" className="flex items-center gap-1.5 text-sm min-w-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('dashboard')}
-              className="group inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors font-label text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <AnimatedBrandIcon name="home" size="xs" animated={false} />
-              <span>Inicio / Panel</span>
-            </button>
+            <HomePanelButton onClick={() => onNavigate('dashboard')} />
             <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
             <h1 className="font-headline text-sm sm:text-base font-bold text-on-surface truncate">
               Configurar nueva batería
@@ -184,7 +198,13 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
         </span>
       </header>
 
-      <main className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8 anim-enter">
+      <main className="relative max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-8 anim-enter">
+        {/* Fondo animado Aurora / Orbs */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+          <div className="absolute -top-20 -left-20 w-96 h-96 rounded-full bg-[#2dd4bf]/15 blur-3xl animate-[floatSlow_9s_ease-in-out_infinite]" />
+          <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-[#6366f1]/15 blur-3xl animate-[floatSlow_11s_ease-in-out_infinite_1s]" />
+          <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#ff6b35]/12 blur-3xl animate-[floatSlow_13s_ease-in-out_infinite_2s]" />
+        </div>
         {/* Stepper con línea conectora animada */}
         <nav aria-label="Pasos de configuración" className="relative">
           <div
@@ -418,7 +438,7 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                   {activeProfile && (
                     <p className="font-body text-xs text-text-secondary border-t border-outline-subtle pt-2.5">
                       <strong className="text-on-surface">Enfoque orientativo ({activeProfile.name}):</strong>{' '}
-                      {activeProfile.desc} En el siguiente paso podrás activar, quitar o sumar cualquiera de los 18 módulos disponibles del catálogo de 19 evaluaciones.
+                      {activeProfile.desc} En el siguiente paso podrás activar, quitar o sumar cualquiera de los 21 módulos disponibles del catálogo de 21 evaluaciones.
                     </p>
                   )}
                 </div>
@@ -630,6 +650,60 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
               </label>
             </div>
 
+            <div className="flex flex-col gap-2">
+              <span className="font-label text-xs font-semibold text-on-surface uppercase tracking-wide">
+                Modalidad de tiempo
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {[
+                  {
+                    id: 'open' as const,
+                    title: 'Abierto con duración estimada',
+                    badge: 'Recomendado',
+                    desc: `Muestra ~${totalMinutes} min estimados y permite pausar sin cerrar la prueba.`,
+                  },
+                  {
+                    id: 'stopwatch' as const,
+                    title: 'Cronómetro informativo',
+                    badge: 'Sin bloqueo',
+                    desc: 'Muestra el tiempo transcurrido/sugerido en la barra superior sin bloquear el avance.',
+                  },
+                  {
+                    id: 'strict' as const,
+                    title: 'Límite estricto',
+                    badge: 'Módulos cognitivos',
+                    desc: `Al agotarse ${totalMinutes} min, guarda las respuestas actuales y finaliza automáticamente.`,
+                  },
+                ].map((opt) => {
+                  const active = timeMode === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setTimeMode(opt.id)}
+                      className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col gap-1 ${
+                        active
+                          ? 'border-primary bg-primary-container/25 shadow-xs'
+                          : 'border-outline-subtle bg-surface hover:border-primary/40'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-label text-xs font-semibold text-on-surface">
+                          {opt.title}
+                        </span>
+                        <span className="text-[10px] font-code px-1.5 py-0.5 rounded bg-surface-card border border-outline-subtle text-text-secondary shrink-0">
+                          {opt.badge}
+                        </span>
+                      </div>
+                      <span className="font-body text-[11px] text-text-secondary leading-4">
+                        {opt.desc}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <label className="flex items-start gap-3 p-4 rounded-xl bg-surface border border-outline-subtle cursor-pointer">
               <input
                 type="checkbox"
@@ -693,24 +767,112 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
               <QrCodeSvg value={participantUrl} />
             </div>
 
+            {/* Selector de 3 plantillas de invitación */}
+            {(() => {
+              const roleLabel = customName.trim() || profileName;
+              const modList = selectedModuleDetails.map((m) => `${m.id} (${m.name})`).join(', ');
+              const templates = {
+                seleccion: {
+                  label: 'Profesional (Selección / Evaluación)',
+                  subject: `Invitación a evaluación formativa · ${roleLabel} (${generatedCode})`,
+                  body: `Hola,\n\nTe invitamos a completar la batería de evaluación para el puesto "${roleLabel}".\n• Duración estimada: ~${baseMinutes} min\n• Módulos: ${modList}\n• Código único: ${generatedCode}\n• Enlace directo: ${participantUrl}\n\nSaludos,\nEquipo de Talento`,
+                },
+                desarrollo: {
+                  label: 'Desarrollo y recomendaciones (Interna)',
+                  subject: `Batería de desarrollo · ${roleLabel} (${generatedCode})`,
+                  body: `Hola,\n\nComo parte de tu plan de desarrollo en "${roleLabel}", habilitamos esta batería formativa (~${baseMinutes} min) con los módulos: ${modList}.\nIngresa con el código ${generatedCode} en: ${participantUrl}`,
+                },
+                whatsapp: {
+                  label: 'Corta para WhatsApp / QR',
+                  subject: `Evaluación ${roleLabel} · ${generatedCode}`,
+                  body: `Hola! Te comparto tu acceso para "${roleLabel}" (~${baseMinutes} min).\nCódigo: ${generatedCode}\nEnlace: ${participantUrl}`,
+                },
+              };
+              const activeTpl = templates[templateKey];
+
+              return (
+                <div className="bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl p-5 flex flex-col gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-label text-xs uppercase tracking-wider text-slate-300">
+                      Plantillas de invitación
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(
+                        [
+                          ['seleccion', 'Profesional'],
+                          ['desarrollo', 'Desarrollo'],
+                          ['whatsapp', 'WhatsApp / QR'],
+                        ] as const
+                      ).map(([k, lbl]) => (
+                        <button
+                          key={k}
+                          type="button"
+                          onClick={() => setTemplateKey(k)}
+                          className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                            templateKey === k
+                              ? 'bg-[#2dd4bf] text-[#0b0e14]'
+                              : 'bg-white/[0.06] text-slate-300 hover:bg-white/10'
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 bg-black/25 border border-white/10 rounded-xl p-3.5 leading-relaxed">
+                    {activeTpl.body}
+                  </pre>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(activeTpl.body).catch(() => undefined);
+                        setCopiedMsg(true);
+                        onToast('Mensaje copiado al portapapeles.');
+                        setTimeout(() => setCopiedMsg(false), 2000);
+                      }}
+                      className="min-h-[40px] px-4 rounded-full bg-white/10 border border-white/15 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:bg-white/15 cursor-pointer"
+                    >
+                      {copiedMsg ? <Check className="w-4 h-4 text-[#2dd4bf]" /> : <Copy className="w-4 h-4" />}
+                      {copiedMsg ? 'Copiado' : 'Copiar mensaje'}
+                    </button>
+                    <a
+                      href={`mailto:?subject=${encodeURIComponent(activeTpl.subject)}&body=${encodeURIComponent(activeTpl.body)}`}
+                      className="min-h-[40px] px-4 rounded-full bg-gradient-to-r from-[#2dd4bf] to-[#38bdf8] text-[#0b0e14] text-xs sm:text-sm font-semibold inline-flex items-center gap-2 hover:opacity-90"
+                    >
+                      <Mail className="w-4 h-4" />
+                      Abrir en correo (mailto:)
+                    </a>
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(activeTpl.body)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] px-4 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-[#4ade80] text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:bg-[#25D366]/25"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      WhatsApp
+                    </a>
+                    <a
+                      href={`https://t.me/share/url?url=${encodeURIComponent(participantUrl)}&text=${encodeURIComponent(activeTpl.body)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[40px] px-4 rounded-full bg-[#38bdf8]/15 border border-[#38bdf8]/40 text-[#38bdf8] text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:bg-[#38bdf8]/25"
+                    >
+                      Compartir por Telegram
+                    </a>
+                  </div>
+                </div>
+              );
+            })()}
+
             <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="min-h-[42px] px-4 rounded-md bg-primary text-on-primary font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[42px] px-4 rounded-full bg-primary text-on-primary font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                {copied ? 'Copiado' : 'Copiar enlace (demo)'}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onToast('Vista previa de WhatsApp simulada (no se envían mensajes reales).')
-                }
-                className="min-h-[42px] px-4 rounded-md border border-outline text-on-surface font-label text-sm font-medium inline-flex items-center gap-2 hover:border-primary cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Compartir por WhatsApp (simulado)
+                {copied ? 'Copiado' : 'Copiar enlace'}
               </button>
               <button
                 type="button"
@@ -734,7 +896,10 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onLaunchParticipant(generatedCode)}
+                onClick={() => {
+                  console.log('[Infinity Debug] Abriendo portal con:', generatedCode);
+                  onLaunchParticipant(generatedCode);
+                }}
                 className="group min-h-[42px] px-5 rounded-md bg-link text-on-link font-label text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
               >
                 <AnimatedBrandIcon name="code" size="xs" surface="dark" animated={false} />

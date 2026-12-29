@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Send, X } from 'lucide-react';
+import { ArrowRight, Minimize2, Maximize2, Pause, Play, Send, Video, Volume2, VolumeX, X } from 'lucide-react';
 import { AppRoute, JobProfile } from '../types/infinity';
 import { ASSESSMENT_MODULES, calcModulesMinutes } from '../data/infinityData';
 
@@ -167,7 +167,7 @@ function buildGuidedReply(
   // 7. Default helpful guidance
   return {
     text: 'Estoy aquí en modo demostración para ayudarte con: (1) baterías recomendadas para cualquiera de los 30 puestos de Costa Rica, (2) cómo interpretar bandas descriptivas y el radar comparativo, (3) guías de entrevista en Checklist PDF y (4) funcionamiento de Infinity Talent Shield. ¿Sobre cuál tema o puesto deseas consultar?',
-    action: { label: 'Explorar catálogo (19 módulos)', route: 'catalog' },
+    action: { label: 'Explorar catálogo (21 módulos)', route: 'catalog' },
   };
 }
 
@@ -180,6 +180,13 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
+  const [videoMinimized, setVideoMinimized] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const [videoProgress, setVideoProgress] = useState(0);
+  const [videoAvailable, setVideoAvailable] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
@@ -205,6 +212,12 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
+  useEffect(() => {
+    if (open) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, open]);
+
   const handleSend = (rawText: string) => {
     const text = rawText.trim();
     if (!text) return;
@@ -214,61 +227,162 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
       sender: 'user',
       text,
     };
-    const replyData = buildGuidedReply(text, profiles);
-    const botMsg: ChatMessage = {
-      id: `t-${Date.now() + 1}`,
-      sender: 'trinity',
-      ...replyData,
-    };
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setInput('');
+
+    window.setTimeout(() => {
+      const replyData = buildGuidedReply(text, profiles);
+      const botMsg: ChatMessage = {
+        id: `t-${Date.now() + 1}`,
+        sender: 'trinity',
+        ...replyData,
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    }, 350);
   };
 
   const bottomOffsetClass = hasBottomMobileNav
-    ? 'bottom-20 lg:bottom-6'
-    : 'bottom-5 sm:bottom-6';
+    ? 'bottom-20 lg:bottom-5'
+    : 'bottom-5';
+
+  const toggleVideoPlay = () => {
+    const next = !videoPlaying;
+    setVideoPlaying(next);
+    if (videoRef.current) {
+      if (next) {
+        videoRef.current.play().catch(() => undefined);
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  };
 
   return (
     <div
-      className={`fixed right-4 sm:right-6 ${bottomOffsetClass} z-40 flex flex-col items-end gap-3 no-print`}
+      className={`fixed right-5 ${bottomOffsetClass} z-50 flex flex-col items-end gap-3 no-print`}
     >
       {/* Compact Guided AI Chat Panel */}
       {open && (
         <section
           role="dialog"
           aria-label="Asistente Trinity de Infinity Talent"
-          className="w-[350px] sm:w-[376px] max-w-[calc(100vw-2rem)] max-h-[min(540px,calc(100vh-7rem))] bg-surface-card border border-outline-subtle rounded-2xl shadow-xl flex flex-col overflow-hidden anim-enter"
+          className="w-[380px] max-w-[92vw] max-h-[82vh] bg-[#0c1222]/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden anim-enter"
         >
           {/* Header */}
-          <div className="bg-night-navy text-on-night-navy px-4 py-3.5 flex items-center justify-between gap-3 border-b border-luminous-teal/25 shrink-0">
+          <div className="bg-gradient-to-r from-[#0d1f2d] via-[#101936] to-[#1a1333] text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-white/10 border border-luminous-teal/40 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-teal-500/15 border border-teal-400/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(45,212,191,0.3)]">
                 <TrinityLogoSvg size={22} />
               </div>
               <div className="min-w-0">
                 <h2 className="font-headline text-sm font-bold text-white leading-tight">
                   Trinity
                 </h2>
-                <p className="font-body text-[11px] text-luminous-teal truncate">
+                <p className="font-body text-[11px] text-[#2dd4bf] truncate">
                   Asistente guía · Modo demostración
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Cerrar asistente Trinity"
-              className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-teal"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setVideoMuted((m) => !m)}
+                aria-label={videoMuted ? 'Activar audio' : 'Silenciar audio'}
+                title={videoMuted ? 'Activar audio' : 'Silenciar audio'}
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                {videoMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setVideoMinimized((v) => !v)}
+                aria-label={videoMinimized ? 'Expandir video' : 'Minimizar video'}
+                title={videoMinimized ? 'Expandir video' : 'Minimizar video'}
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                {videoMinimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Cerrar asistente Trinity"
+                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
+
+          {/* Módulo compacto: Guía interactiva Trinity Video */}
+          {!videoMinimized && (
+            <div className="px-3.5 pt-3 pb-2 shrink-0">
+              <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/15 bg-[#070b14]">
+                {videoAvailable ? (
+                  <video
+                    ref={videoRef}
+                    src="/trinity-guide.mp4"
+                    poster="/images/ejecutiva.jpeg"
+                    muted={videoMuted}
+                    playsInline
+                    controls={false}
+                    onError={() => setVideoAvailable(false)}
+                    onTimeUpdate={(e) => {
+                      const v = e.currentTarget;
+                      if (v.duration > 0) {
+                        setVideoProgress(Math.round((v.currentTime / v.duration) * 100));
+                      }
+                    }}
+                    onEnded={() => setVideoPlaying(false)}
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <img
+                    src="/images/ejecutiva.jpeg"
+                    alt="Trinity · Asistente guía"
+                    className="w-full h-full object-contain"
+                  />
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b14]/85 via-transparent to-[#070b14]/55" />
+
+                {/* Top overlay */}
+                <div className="absolute top-2 inset-x-2.5 flex items-center justify-between gap-2">
+                  <span className="font-sans text-[11px] font-semibold text-white drop-shadow">
+                    Guía interactiva Trinity Video
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-[10px] font-medium backdrop-blur-sm">
+                    <Video className="w-3 h-3" />
+                    {videoAvailable ? 'Video guía activo' : 'Vista previa'}
+                  </span>
+                </div>
+
+                {/* Bottom controls + real progress bar */}
+                {videoAvailable && (
+                  <div className="absolute bottom-2 inset-x-2.5 flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={toggleVideoPlay}
+                      aria-label={videoPlaying ? 'Pausar video' : 'Reproducir video'}
+                      className="w-7 h-7 rounded-full bg-teal-400 text-slate-950 flex items-center justify-center shrink-0 hover:bg-teal-300 transition-colors cursor-pointer shadow"
+                    >
+                      {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                    </button>
+                    <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-[#2dd4bf] to-[#06b6d4] rounded-full transition-all duration-300"
+                        style={{ width: `${videoProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Messages */}
           <div
             ref={scrollRef}
             aria-live="polite"
-            className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 bg-surface/60"
+            className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-surface/60 scrollbar-dark"
           >
             {messages.map((msg) => (
               <div
@@ -353,21 +467,39 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
         </section>
       )}
 
-      {/* Discreet Circular Floating Trigger Button */}
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label={open ? 'Cerrar asistente Trinity' : 'Abrir asistente Trinity'}
-        title="Trinity · Asistente guía"
-        className="w-13 h-13 rounded-full bg-night-navy hover:bg-[#132645] text-white border border-luminous-teal/55 shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-      >
-        {open ? (
-          <X className="w-5 h-5 text-luminous-teal" aria-hidden="true" />
-        ) : (
-          <TrinityLogoSvg size={26} />
+      {/* Floating Trigger Button con borde conic-gradient y etiqueta */}
+      <div className="flex items-center gap-2.5">
+        {!open && (
+          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0c1222]/90 backdrop-blur-md border border-white/15 text-xs font-label font-semibold text-slate-100 shadow-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#2dd4bf] animate-pulse" />
+            Trinity AI · En vivo
+          </span>
         )}
-      </button>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? 'Cerrar asistente Trinity' : 'Abrir asistente Trinity'}
+          title="Trinity AI · En vivo"
+          className="relative p-[2px] rounded-full overflow-hidden group cursor-pointer shadow-[0_0_24px_rgba(45,212,191,0.35)] hover:scale-105 active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-[100%] animate-[spin_3s_linear_infinite]"
+            style={{
+              background:
+                'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #8b5cf6, #2dd4bf)',
+            }}
+          />
+          <span className="relative z-10 w-12 h-12 rounded-full bg-[#0c1222] text-white flex items-center justify-center">
+            {open ? (
+              <X className="w-5 h-5 text-[#2dd4bf]" aria-hidden="true" />
+            ) : (
+              <TrinityLogoSvg size={26} />
+            )}
+          </span>
+        </button>
+      </div>
     </div>
   );
 };

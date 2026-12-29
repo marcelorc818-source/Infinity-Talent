@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Priorización", "text": "Llegan 3 solicitudes al mismo tiempo: una caída del sistema de facturación, un cambio de diseño menor y una duda de horario.", "options": [
+    { "label": "Atiendo primero la duda de horario porque es más rápida.", "score": 2 },
+    { "label": "Atiendo de inmediato la caída de facturación por su impacto operativo y comunico tiempos a las otras dos.", "score": 4 },
+    { "label": "Las atiendo en estricto orden de llegada sin evaluar impacto.", "score": 2 },
+    { "label": "Pospongo las tres para el día siguiente.", "score": 1 }
+  ]},
+  { "id": 2, "dimension": "Riesgos", "text": "Detectas una inconsistencia menor en un reporte que debe enviarse en 20 minutos.", "options": [
+    { "label": "Lo envío así esperando que nadie lo note.", "score": 1 },
+    { "label": "Verifico la fuente del dato, corrijo si da tiempo o adjunto nota transparente indicando el dato en revisión.", "score": 4 },
+    { "label": "No envío el reporte sin avisar.", "score": 1 },
+    { "label": "Maquillo el número para que cuadre.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Justificación", "text": "Debes elegir entre dos proveedores: A es 10% más barato pero sin respaldo local; B cuesta 10% más con garantía inmediata en Costa Rica.", "options": [
+    { "label": "Elijo A solo por precio sin analizar riesgo de parada.", "score": 2 },
+    { "label": "Comparo costo total de riesgo y tiempo de respuesta, y documento por qué B protege la continuidad.", "score": 4 },
+    { "label": "Lanzo una moneda al aire.", "score": 1 },
+    { "label": "Dejo la decisión sin resolver.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Priorización", "text": "Un proyecto tiene fecha límite mañana pero faltan pruebas de calidad.", "options": [
+    { "label": "Entrego sin pruebas para cumplir la hora.", "score": 1 },
+    { "label": "Ejecuto las pruebas críticas de mayor riesgo y coordino con el solicitante si se requiere ajuste de alcance.", "score": 4 },
+    { "label": "Apago el teléfono hasta terminar.", "score": 1 },
+    { "label": "Delego las pruebas sin explicar qué validar.", "score": 2 }
+  ]},
+  { "id": 5, "dimension": "Riesgos", "text": "Te piden compartir una base de datos con correos de clientes por un grupo de mensajería abierto.", "options": [
+    { "label": "La envío por el grupo para agilizar.", "score": 1 },
+    { "label": "Rechazo el canal abierto y uso el repositorio autorizado con permisos mínimos (Ley N.° 8968).", "score": 4 },
+    { "label": "La envío pero borro el mensaje después.", "score": 1 },
+    { "label": "La envío por correo personal.", "score": 1 }
+  ]},
+  { "id": 6, "dimension": "Justificación", "text": "Tu equipo propone automatizar una tarea, pero los datos de entrada tienen 30% de errores.", "options": [
+    { "label": "Automatizo igual y luego vemos qué pasa.", "score": 1 },
+    { "label": "Propongo limpiar y estandarizar primero los datos antes de automatizar.", "score": 4 },
+    { "label": "Rechazo cualquier automatización para siempre.", "score": 1 },
+    { "label": "Compro una herramienta cara sin probar.", "score": 1 }
+  ]},
+  { "id": 7, "dimension": "Priorización", "text": "Dos gerencias te piden reportes urgentes para la misma hora.", "options": [
+    { "label": "Intento hacer ambos a medias.", "score": 2 },
+    { "label": "Valido el criterio de urgencia con ambas partes y acuerdo una secuencia realista de entrega.", "score": 4 },
+    { "label": "Hago solo el de mi jefe directo sin avisar al otro.", "score": 2 },
+    { "label": "No entrego ninguno a tiempo.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Riesgos", "text": "Notas que una máquina de planta emite un ruido inusual pero sigue funcionando.", "options": [
+    { "label": "Sigo operando hasta que falle.", "score": 1 },
+    { "label": "Detengo de forma segura según protocolo y aviso a mantenimiento preventivo.", "score": 4 },
+    { "label": "Le subo el volumen a la música.", "score": 1 },
+    { "label": "Lo anoto para revisarlo el próximo mes.", "score": 2 }
+  ]}
+]

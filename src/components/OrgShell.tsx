@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { HomePanelButton } from './HomePanelButton';
+import { Moon, Sun } from 'lucide-react';
 import {
   ChevronRight,
   LogOut,
@@ -23,6 +25,82 @@ interface OrgShellProps {
   children: React.ReactNode;
 }
 
+function getSidebarTheme(label: string, route: AppRoute): {
+  conic: string;
+  cube: string;
+  activeBg: string;
+  hoverBorder: string;
+  shadow: string;
+} {
+  if (label === 'Talent Shield') {
+    return {
+      conic: 'conic-gradient(from 0deg, #10b981, #34d399, #6ee7b7, #10b981)',
+      cube: 'bg-gradient-to-br from-emerald-400 to-green-600 shadow-emerald-500/35',
+      activeBg: 'bg-gradient-to-r from-[#0a241c] via-[#0d2d22] to-[#0f3528]',
+      hoverBorder: 'hover:border-emerald-400/50',
+      shadow: 'shadow-lg shadow-emerald-500/20',
+    };
+  }
+  switch (route) {
+    case 'dashboard':
+      return {
+        conic: 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #67e8f9, #2dd4bf)',
+        cube: 'bg-gradient-to-br from-teal-300 to-cyan-600 shadow-teal-500/35',
+        activeBg: 'bg-gradient-to-r from-[#0b2229] via-[#0d2a35] to-[#10303d]',
+        hoverBorder: 'hover:border-teal-400/50',
+        shadow: 'shadow-lg shadow-teal-500/20',
+      };
+    case 'catalog':
+      return {
+        conic: 'conic-gradient(from 0deg, #3b82f6, #6366f1, #818cf8, #3b82f6)',
+        cube: 'bg-gradient-to-br from-blue-400 to-indigo-600 shadow-blue-500/35',
+        activeBg: 'bg-gradient-to-r from-[#0e1a36] via-[#122044] to-[#182752]',
+        hoverBorder: 'hover:border-blue-400/50',
+        shadow: 'shadow-lg shadow-blue-500/20',
+      };
+    case 'profiles':
+      return {
+        conic: 'conic-gradient(from 0deg, #0ea5e9, #38bdf8, #7dd3fc, #0ea5e9)',
+        cube: 'bg-gradient-to-br from-sky-300 to-blue-600 shadow-sky-500/35',
+        activeBg: 'bg-gradient-to-r from-[#0b1f33] via-[#0f2942] to-[#143352]',
+        hoverBorder: 'hover:border-sky-400/50',
+        shadow: 'shadow-lg shadow-sky-500/20',
+      };
+    case 'future':
+      return {
+        conic: 'conic-gradient(from 0deg, #8b5cf6, #d946ef, #c084fc, #8b5cf6)',
+        cube: 'bg-gradient-to-br from-violet-400 to-fuchsia-600 shadow-violet-500/35',
+        activeBg: 'bg-gradient-to-r from-[#1c1033] via-[#261447] to-[#311859]',
+        hoverBorder: 'hover:border-violet-400/50',
+        shadow: 'shadow-lg shadow-violet-500/20',
+      };
+    case 'wizard':
+      return {
+        conic: 'conic-gradient(from 0deg, #f59e0b, #fb923c, #fbbf24, #f59e0b)',
+        cube: 'bg-gradient-to-br from-amber-300 to-orange-600 shadow-amber-500/35',
+        activeBg: 'bg-gradient-to-r from-[#291a0a] via-[#36220c] to-[#422a0e]',
+        hoverBorder: 'hover:border-amber-400/50',
+        shadow: 'shadow-lg shadow-amber-500/20',
+      };
+    case 'results':
+      return {
+        conic: 'conic-gradient(from 0deg, #10b981, #2dd4bf, #34d399, #10b981)',
+        cube: 'bg-gradient-to-br from-emerald-300 to-teal-600 shadow-emerald-500/35',
+        activeBg: 'bg-gradient-to-r from-[#0a231e] via-[#0d2d28] to-[#103832]',
+        hoverBorder: 'hover:border-emerald-400/50',
+        shadow: 'shadow-lg shadow-emerald-500/20',
+      };
+    default:
+      return {
+        conic: 'conic-gradient(from 0deg, #6366f1, #818cf8, #a5b4fc, #6366f1)',
+        cube: 'bg-gradient-to-br from-indigo-400 to-slate-700 shadow-indigo-500/35',
+        activeBg: 'bg-gradient-to-r from-[#131733] via-[#191f45] to-[#202757]',
+        hoverBorder: 'hover:border-indigo-400/50',
+        shadow: 'shadow-lg shadow-indigo-500/20',
+      };
+  }
+}
+
 export const OrgShell: React.FC<OrgShellProps> = ({
   activeRoute,
   onNavigate,
@@ -40,7 +118,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
     (activeRoute === 'profiles'
       ? `Perfiles de puesto (${profileCount})`
       : activeRoute === 'catalog'
-        ? 'Catálogo de evaluaciones (19)'
+        ? 'Catálogo de evaluaciones (21)'
         : activeRoute === 'future'
           ? 'Infinity Future · 2035–2040'
           : activeRoute === 'wizard'
@@ -55,7 +133,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
     iconName: BrandIconName;
   }[] = [
     { label: 'Inicio', route: 'dashboard', iconName: 'home' },
-    { label: 'Catálogo (19)', route: 'catalog', iconName: 'catalog' },
+    { label: 'Catálogo (21)', route: 'catalog', iconName: 'catalog' },
     { label: `Perfiles (${profileCount})`, route: 'profiles', iconName: 'profiles' },
     { label: 'Infinity Future', route: 'future', iconName: 'future' },
     { label: 'Baterías e invitaciones', route: 'wizard', iconName: 'wizard' },
@@ -75,6 +153,22 @@ export const OrgShell: React.FC<OrgShellProps> = ({
     { label: 'Baterías', route: 'wizard', iconName: 'wizard' },
     { label: 'Resultados', route: 'results', iconName: 'analytics' },
   ];
+
+  const [isLightMode, setIsLightMode] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setIsLightMode(document.documentElement.classList.contains('light'));
+    };
+    window.addEventListener('infinity-theme-changed', sync);
+    return () => window.removeEventListener('infinity-theme-changed', sync);
+  }, []);
+
+  const toggleTheme = () => {
+    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
+  };
 
   return (
     <div className="relative min-h-screen w-full flex bg-surface text-on-surface overflow-x-clip">
@@ -101,29 +195,71 @@ export const OrgShell: React.FC<OrgShellProps> = ({
             </span>
           </button>
 
-          <nav aria-label="Menú de organización" className="flex flex-col gap-1.5">
+          <nav aria-label="Menú de organización" className="flex flex-col gap-2">
             {navItems.map((item) => {
               const isActive =
                 item.route === activeRoute && item.label !== 'Talent Shield';
-              return (
+              const theme = getSidebarTheme(item.label, item.route);
+              const [isLightMode, setIsLightMode] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setIsLightMode(document.documentElement.classList.contains('light'));
+    };
+    window.addEventListener('infinity-theme-changed', sync);
+    return () => window.removeEventListener('infinity-theme-changed', sync);
+  }, []);
+
+  const toggleTheme = () => {
+    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
+  };
+
+  return (
                 <button
                   key={item.label}
                   type="button"
                   onClick={() => onNavigate(item.route)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group flex items-center gap-3 min-h-[44px] px-2.5 rounded-lg font-label text-sm font-medium transition-colors text-left cursor-pointer ${
+                  className={`group relative overflow-hidden rounded-xl transition-all duration-300 text-left cursor-pointer ${
                     isActive
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'text-on-night-navy/90 hover:bg-white/10'
+                      ? `p-[1.5px] ${theme.shadow}`
+                      : `border border-white/10 bg-white/[0.03] ${theme.hoverBorder} hover:bg-white/[0.06]`
                   }`}
                 >
-                  <AnimatedBrandIcon
-                    name={item.iconName}
-                    size="xs"
-                    surface="dark"
-                    animated={isActive}
-                  />
-                  <span className="truncate">{item.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-[100%] animate-[spin_4s_linear_infinite]"
+                      style={{ background: theme.conic }}
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 flex items-center gap-3 min-h-[42px] px-2.5 py-1.5 rounded-[10.5px] overflow-hidden font-label text-sm font-medium transition-all duration-300 ${
+                      isActive
+                        ? `${theme.activeBg} text-white font-semibold`
+                        : 'text-slate-200 group-hover:text-white group-hover:translate-x-0.5'
+                    }`}
+                  >
+                    {!isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12"
+                      />
+                    )}
+                    <span
+                      className={`relative z-10 w-7 h-7 rounded-lg ${theme.cube} border-t border-white/40 shadow-md flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}
+                    >
+                      <AnimatedBrandIcon
+                        name={item.iconName}
+                        size="xs"
+                        surface="dark"
+                        animated={isActive}
+                      />
+                    </span>
+                    <span className="relative z-10 truncate">{item.label}</span>
+                  </span>
                 </button>
               );
             })}
@@ -173,14 +309,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
                 </span>
               ) : (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('dashboard')}
-                    className="group inline-flex items-center gap-2 min-h-[38px] px-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors font-label text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <AnimatedBrandIcon name="home" size="xs" animated={false} />
-                    <span>Inicio / Panel</span>
-                  </button>
+                  <HomePanelButton onClick={() => onNavigate('dashboard')} />
                   <ChevronRight className="w-4 h-4 text-outline shrink-0" aria-hidden="true" />
                   <span className="font-headline text-sm sm:text-base font-bold text-on-surface truncate">
                     {resolvedSection}
@@ -212,6 +341,15 @@ export const OrgShell: React.FC<OrgShellProps> = ({
             </span>
             <button
               type="button"
+              onClick={toggleTheme}
+              aria-label={isLightMode ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
+              title={isLightMode ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
+              className="w-10 h-10 rounded-lg border border-outline-subtle bg-surface-card text-on-surface hover:border-teal-400/50 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              {isLightMode ? <Moon className="w-4 h-4 text-indigo-500" /> : <Sun className="w-4 h-4 text-amber-300" />}
+            </button>
+            <button
+              type="button"
               onClick={() =>
                 onPrimaryAction ? onPrimaryAction() : onNavigate('wizard')
               }
@@ -235,7 +373,23 @@ export const OrgShell: React.FC<OrgShellProps> = ({
       >
         {mobileTabs.map((tab) => {
           const isActive = tab.route === activeRoute;
-          return (
+          const [isLightMode, setIsLightMode] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setIsLightMode(document.documentElement.classList.contains('light'));
+    };
+    window.addEventListener('infinity-theme-changed', sync);
+    return () => window.removeEventListener('infinity-theme-changed', sync);
+  }, []);
+
+  const toggleTheme = () => {
+    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
+  };
+
+  return (
             <button
               key={tab.route}
               type="button"

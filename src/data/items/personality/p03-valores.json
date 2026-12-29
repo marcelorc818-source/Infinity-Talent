@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Calidad", "text": "Reviso mi trabajo antes de entregarlo incluso cuando el plazo es ajustado.", "reverse": false },
+  { "id": 2, "dimension": "Transparencia", "text": "Informo de inmediato si detecto un error propio que pueda afectar al equipo.", "reverse": false },
+  { "id": 3, "dimension": "Cumplimiento", "text": "Respeto los procedimientos acordados aunque nadie esté supervisando.", "reverse": false },
+  { "id": 4, "dimension": "Servicio", "text": "Busco entender la necesidad real del cliente interno o externo antes de responder.", "reverse": false },
+  { "id": 5, "dimension": "Calidad", "text": "Prefiero entregar algo incompleto a tiempo que pedir una aclaración para hacerlo bien.", "reverse": true },
+  { "id": 6, "dimension": "Transparencia", "text": "Comparto la información clave con mis compañeros para evitar malentendidos.", "reverse": false },
+  { "id": 7, "dimension": "Cumplimiento", "text": "Cumplo mis compromisos en la fecha pactada o aviso con anticipación si hay un cambio.", "reverse": false },
+  { "id": 8, "dimension": "Servicio", "text": "Mantengo un trato cordial y respetuoso incluso con personas que están molestas.", "reverse": false },
+  { "id": 9, "dimension": "Transparencia", "text": "Evito señalar fallos en un proceso si creo que puede generar incomodidad.", "reverse": true },
+  { "id": 10, "dimension": "Calidad", "text": "Propongo mejoras prácticas cuando noto que una tarea se repite con errores.", "reverse": false }
+]

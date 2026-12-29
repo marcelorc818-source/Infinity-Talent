@@ -1,0 +1,142 @@
+{
+  "E": {
+    "name": "Extraversión",
+    "facets": ["Cordialidad", "Gregarismo", "Asertividad", "Nivel de actividad", "Búsqueda de emociones", "Alegría"],
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo reservado y reflexivo; prefiere interacciones uno a uno y espacios de concentración individual.",
+      "workStyle": "Rinde mejor en tareas de profundidad técnica, análisis autónomo y coordinación escrita clara.",
+      "strength": "Escucha atenta, autonomía en tareas de análisis y comunicación serena.",
+      "development": "Practicar intervenciones breves en reuniones grupales para visibilizar sus aportes.",
+      "interviewTip": "Indagar cómo comunica avances o desacuerdos en equipos multidisciplinarios."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Equilibrio entre trabajo colaborativo e individual; se adapta con naturalidad a distintos entornos sociales.",
+      "workStyle": "Alterna con fluidez entre sesiones de equipo y bloques de ejecución individual.",
+      "strength": "Versatilidad para alternar entre coordinación grupal y ejecución enfocada.",
+      "development": "Identificar cuándo tomar la iniciativa en conversaciones clave.",
+      "interviewTip": "Explorar ejemplos donde haya facilitado acuerdos entre áreas."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo expresivo, sociable y dinámico; obtiene energía al interactuar y movilizar equipos.",
+      "workStyle": "Impulsa la colaboración activa, reuniones ágiles y coordinación constante con clientes o pares.",
+      "strength": "Facilidad para construir redes, dinamizar reuniones y generar entusiasmo.",
+      "development": "Cuidar los espacios de escucha activa antes de proponer soluciones.",
+      "interviewTip": "Observar cómo equilibra su iniciativa con la participación de perfiles más reservados."
+    }
+  },
+  "A": {
+    "name": "Amabilidad",
+    "facets": ["Confianza", "Franqueza", "Altruismo", "Actitud conciliadora", "Modestia", "Sensibilidad social"],
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo directo, objetivo y orientado a criterios técnicos por encima del consenso inmediato.",
+      "workStyle": "Prioriza la eficiencia, el análisis crítico y la claridad directa en negociaciones.",
+      "strength": "Claridad al plantear límites, negociar condiciones o cuestionar supuestos.",
+      "development": "Incorporar mayor empatía y reconocimiento explícito en la retroalimentación diaria.",
+      "interviewTip": "Preguntar por una situación donde debió dar una noticia difícil manteniendo el respeto."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Combina disposición cooperativa con firmeza para defender prioridades del rol.",
+      "workStyle": "Mantiene relaciones cordiales sin perder objetividad al evaluar resultados.",
+      "strength": "Trato cordial sin perder objetividad en la toma de decisiones.",
+      "development": "Fortalecer la mediación temprana cuando surgen diferencias de criterio.",
+      "interviewTip": "Explorar cómo resuelve desacuerdos operativos con compañeros."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo empático, colaborativo y orientado al bienestar del equipo y las personas.",
+      "workStyle": "Facilita la cohesión grupal, el acompañamiento cercano y el servicio atento.",
+      "strength": "Construcción de confianza, apoyo mutuo y clima laboral saludable.",
+      "development": "Practicar conversaciones firmes cuando sea necesario establecer límites claros.",
+      "interviewTip": "Indagar cómo maneja situaciones donde debe priorizar metas exigentes sobre la armonía."
+    }
+  },
+  "C": {
+    "name": "Responsabilidad",
+    "facets": ["Autoeficacia", "Orden", "Sentido del deber", "Orientación al logro", "Autodisciplina", "Deliberación"],
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo flexible y espontáneo; se siente cómodo en entornos cambiantes con poca estructura rígida.",
+      "workStyle": "Se adapta rápido a cambios de prioridad y prefiere marcos ágiles sobre procesos extensos.",
+      "strength": "Agilidad para improvisar y adaptarse cuando cambian las prioridades.",
+      "development": "Apoyarse en listas de verificación y recordatorios para asegurar entregas puntuales.",
+      "interviewTip": "Consultar qué herramientas usa para dar seguimiento a compromisos simultáneos."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Cumple con orden y planificación razonable manteniendo margen para imprevistos.",
+      "workStyle": "Equilibra la organización cotidiana con flexibilidad para atender urgencias.",
+      "strength": "Balance entre método de trabajo y capacidad de ajuste.",
+      "development": "Estandarizar rutinas de cierre en proyectos de mediana duración.",
+      "interviewTip": "Explorar cómo organiza su semana cuando surgen tareas urgentes."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo metódico, disciplinado y orientado a la calidad y cumplimiento de acuerdos.",
+      "workStyle": "Trabaja con planificación anticipada, seguimiento riguroso y altos estándares de entrega.",
+      "strength": "Confiabilidad, atención al detalle y constancia en la ejecución.",
+      "development": "Evitar el perfeccionismo excesivo cuando se requiere velocidad de respuesta.",
+      "interviewTip": "Preguntar cómo prioriza cuando no es posible completar todos los detalles a tiempo."
+    }
+  },
+  "N": {
+    "name": "Estabilidad / Sensibilidad",
+    "facets": ["Ansiedad", "Irritabilidad", "Desánimo", "Autoconciencia", "Impulsividad", "Vulnerabilidad al estrés"],
+    "low": {
+      "level": "Bajo",
+      "summary": "Alta serenidad emocional; mantiene la calma y el foco ante presión o incertidumbre.",
+      "workStyle": "Aporta estabilidad en situaciones de alta demanda y decisiones bajo presión.",
+      "strength": "Estabilidad en momentos críticos y transmisión de tranquilidad al equipo.",
+      "development": "Mantener sensibilidad ante señales tempranas de desgaste en otras personas.",
+      "interviewTip": "Explorar cómo reacciona cuando un proyecto cambia de rumbo inesperadamente."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Respuesta emocional equilibrada; percibe la presión del entorno sin perder operatividad.",
+      "workStyle": "Gestiona cargas variables con recuperación oportuna y criterio práctico.",
+      "strength": "Conciencia de riesgos combinada con recuperación oportuna.",
+      "development": "Consolidar hábitos de pausa breve antes de responder en picos de demanda.",
+      "interviewTip": "Indagar qué estrategias utiliza para recargar energía tras jornadas intensas."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Alta sensibilidad emocional y percepción rápida de tensiones o riesgos del entorno.",
+      "workStyle": "Detecta detalles críticos a tiempo; rinde mejor con expectativas claras y prioridades definidas.",
+      "strength": "Detección temprana de problemas, empatía y compromiso con que las cosas salgan bien.",
+      "development": "Aplicar técnicas de regulación y priorización para reducir la sobrecarga ante imprevistos.",
+      "interviewTip": "Conversar sobre qué condiciones de claridad y apoyo le ayudan a rendir mejor."
+    }
+  },
+  "O": {
+    "name": "Apertura a la experiencia",
+    "facets": ["Imaginación", "Interés estético", "Sensibilidad emocional", "Aventura", "Intelecto", "Apertura a valores"],
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo práctico y concreto; valora métodos probados, claridad operativa y soluciones directas.",
+      "workStyle": "Ejecuta con consistencia procedimientos establecidos y soluciones tangibles.",
+      "strength": "Enfoque realista, consistencia en procesos y ejecución sin distracciones.",
+      "development": "Explorar gradualmente nuevas herramientas que simplifiquen tareas repetitivas.",
+      "interviewTip": "Preguntar cómo ha incorporado una mejora práctica en su trabajo reciente."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Equilibrio entre respeto por lo establecido y curiosidad por nuevas ideas aplicables.",
+      "workStyle": "Combina buenas prácticas conocidas con mejoras incrementales.",
+      "strength": "Criterio para adoptar innovaciones que aportan valor real.",
+      "development": "Dedicar espacios breves a probar enfoques distintos en problemas habituales.",
+      "interviewTip": "Explorar un ejemplo donde haya mejorado un procedimiento existente."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo curioso, creativo y abierto al aprendizaje continuo y a nuevas perspectivas.",
+      "workStyle": "Propone enfoques innovadores, conecta ideas diversas y aprende herramientas nuevas con rapidez.",
+      "strength": "Generación de ideas, pensamiento conceptual y adaptación a escenarios nuevos.",
+      "development": "Aterrizar las propuestas creativas en pasos concretos y medibles.",
+      "interviewTip": "Indagar cómo transforma una idea nueva en un resultado tangible."
+    }
+  }
+}

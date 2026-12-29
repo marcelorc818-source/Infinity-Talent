@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Secuencias", "text": "¿Qué número continúa la secuencia: 4, 9, 16, 25, 36, ___?", "options": ["42", "49", "48", "54"], "correctIndex": 1 },
+  { "id": 2, "dimension": "Secuencias", "text": "¿Qué letra continúa la serie: B, D, G, K, P, ___?", "options": ["U", "V", "W", "T"], "correctIndex": 1 },
+  { "id": 3, "dimension": "Silogismos", "text": "Todos los supervisores de turno usan credencial azul. Laura usa credencial azul. Por lo tanto:", "options": ["Laura es supervisora de turno", "Laura podría o no ser supervisora de turno", "Laura no es supervisora de turno", "Ningún supervisor usa credencial"], "correctIndex": 1 },
+  { "id": 4, "dimension": "Reglas operativas", "text": "Si un pedido es urgente Y supera ₡500.000, requiere doble firma. El pedido #14 es urgente y cuesta ₡320.000. ¿Qué procede?", "options": ["Requiere doble firma", "No requiere doble firma", "Se cancela automáticamente", "Requiere triple firma"], "correctIndex": 1 },
+  { "id": 5, "dimension": "Secuencias", "text": "Completa la secuencia: 120, 60, 20, 5, ___?", "options": ["1", "2", "0", "2.5"], "correctIndex": 0 },
+  { "id": 6, "dimension": "Silogismos", "text": "Ningún paquete frágil se apila en el nivel superior. La caja B está en el nivel superior. Entonces:", "options": ["La caja B es frágil", "La caja B no es frágil", "Todas las cajas son frágiles", "No se puede saber si hay nivel superior"], "correctIndex": 1 },
+  { "id": 7, "dimension": "Reglas operativas", "text": "En bodega, A entra antes que B, y C entra después que B. ¿Cuál es el orden correcto de entrada?", "options": ["C, B, A", "A, B, C", "B, A, C", "A, C, B"], "correctIndex": 1 },
+  { "id": 8, "dimension": "Secuencias", "text": "¿Qué par continúa: (2, 6), (4, 12), (8, 24), ___?", "options": ["(12, 36)", "(16, 48)", "(10, 30)", "(16, 32)"], "correctIndex": 1 },
+  { "id": 9, "dimension": "Reglas operativas", "text": "Solo se aprueba el acceso si el visitante tiene cita O autorización de gerencia. Carlos no tiene cita, pero sí autorización de gerencia. ¿Ingresa?", "options": ["Sí, ingresa", "No, porque le falta cita", "Solo si espera 24 horas", "No se puede determinar"], "correctIndex": 0 },
+  { "id": 10, "dimension": "Silogismos", "text": "Algunos analistas dominan SQL. Todos los que dominan SQL usan tableros. Por lo tanto:", "options": ["Todos los analistas usan tableros", "Algunos analistas usan tableros", "Ningún analista usa tableros", "Quienes usan tableros son analistas"], "correctIndex": 1 }
+]

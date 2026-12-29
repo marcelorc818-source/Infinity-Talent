@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   Clock,
   PauseCircle,
@@ -10,7 +11,18 @@ import {
 } from 'lucide-react';
 import { AppRoute, DemoQuestion, EvaluationSession } from '../types/infinity';
 import { DEMO_QUESTIONS, calcModulesMinutes } from '../data/infinityData';
-import { BIG_FIVE_ITEMS } from '../utils/scoringEngine';
+import {
+  APTITUDE_ITEMS,
+  AptitudeCode,
+  BIG_FIVE_ITEMS,
+  COMPETENCY_SJT_ITEMS,
+  CompetencyCode,
+  P04_SJT_ITEMS,
+  P08_16PF_ITEMS,
+  PERSONALITY_LIKERT_ITEMS,
+  PersonalityCode,
+} from '../utils/scoringEngine';
+import { LIBRE_DISC_ITEMS } from '../utils/discScorer';
 import { BrandMark } from '../components/BrandMark';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 import {
@@ -25,7 +37,13 @@ interface ParticipantPortalProps {
   onCompleteSession: (
     code: string,
     answers: Record<string, number>,
-    incidentNote?: string
+    incidentNote?: string,
+    tabSwitches?: number,
+    timing?: {
+      startedAt: string;
+      completedAt: string;
+      actualDuration: string;
+    }
   ) => void;
   onActiveAssessmentChange?: (active: boolean) => void;
   onNavigate: (route: AppRoute) => void;
@@ -45,7 +63,8 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   const [step, setStep] = useState<PStep>('code');
   const [codeInput, setCodeInput] = useState(() => {
     if (typeof window !== 'undefined') {
-      const urlCode = new URLSearchParams(window.location.search).get('code');
+      const params = new URLSearchParams(window.location.search);
+      const urlCode = params.get('codigo') || params.get('code');
       if (urlCode && urlCode.trim()) return urlCode.trim().toUpperCase();
     }
     return initialCode;
@@ -60,14 +79,8 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   const [incidentDraft, setIncidentDraft] = useState('');
   const [incidentLogged, setIncidentLogged] = useState('');
   const [showHelp, setShowHelp] = useState(false);
-
-  // Automatically hide Trinity floating assistant while participant is actively answering
-  useEffect(() => {
-    onActiveAssessmentChange?.(step === 'test');
-    return () => {
-      onActiveAssessmentChange?.(false);
-    };
-  }, [step, onActiveAssessmentChange]);
+  const [tabSwitches, setTabSwitches] = useState(0);
+  const [tabAlert, setTabAlert] = useState(false);
 
   const activeSession = sessions.find(
     (s) => s.code.toUpperCase() === codeInput.trim().toUpperCase()
@@ -77,20 +90,124 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   const estimatedMinutes = calcModulesMinutes(resolvedModules);
   const aiAllowed = activeSession?.aiMode === 'IA autorizada';
 
-  const activeQuestions: DemoQuestion[] = resolvedModules.includes('P01')
-    ? BIG_FIVE_ITEMS.map((item) => ({
-        id: `p01_${item.id}`,
-        moduleCode: 'P01',
-        prompt: item.text,
-        options: [
-          'Muy en desacuerdo',
-          'En desacuerdo',
-          'Neutral',
-          'De acuerdo',
-          'Muy de acuerdo',
-        ],
-      }))
-    : DEMO_QUESTIONS;
+  useEffect(() => {
+    if (initialCode && initialCode.trim()) {
+      const cleaned = initialCode.trim().toUpperCase();
+      setCodeInput(cleaned);
+      console.log('[Infinity Debug] ParticipantPortal synced code:', cleaned);
+    }
+  }, [initialCode]);
+
+  // Automatically hide Trinity floating assistant while participant is actively answering
+
+  useEffect(() => {
+    onActiveAssessmentChange?.(step === 'test');
+    return () => {
+      onActiveAssessmentChange?.(false);
+    };
+  }, [step, onActiveAssessmentChange]);
+
+  // Integrity detector: tab/window switches on non-AI modules
+
+  useEffect(() => {
+    if (step !== 'test' || aiAllowed) return;
+    const recordSwitch = () => {
+      setTabSwitches((prev) => prev + 1);
+      setTabAlert(true);
+    };
+    const onVisibility = () => {
+      if (document.hidden) recordSwitch();
+    };
+    const onBlur = () => recordSwitch();
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, [step, aiAllowed]);
+
+  const hasP01 = resolvedModules.includes('P01');
+  const hasDisc = resolvedModules.includes('P02') || resolvedModules.includes('DISC');
+  const hasP08 = resolvedModules.includes('P08');
+  const personalityCodes = (['P03', 'P04', 'P05', 'P06', 'P07'] as PersonalityCode[]).filter((c) =>
+    resolvedModules.includes(c)
+  );
+  const aptitudeCodes = (['C01', 'C02', 'C03', 'C04', 'C05'] as AptitudeCode[]).filter((c) =>
+    resolvedModules.includes(c)
+  );
+  const competencyCodes = (['W01', 'W02', 'W03', 'W04', 'W05', 'F01', 'F02', 'F03'] as CompetencyCode[]).filter((c) =>
+    resolvedModules.includes(c)
+  );
+
+  const likertOptions = [
+    'Muy en desacuerdo',
+    'En desacuerdo',
+    'Neutral',
+    'De acuerdo',
+    'Muy de acuerdo',
+  ];
+
+  const activeQuestions: DemoQuestion[] =
+    hasP01 || hasDisc || hasP08 || personalityCodes.length > 0 || aptitudeCodes.length > 0 || competencyCodes.length > 0
+      ? [
+          ...(hasP01
+            ? BIG_FIVE_ITEMS.map((item) => ({
+                id: `p01_${item.id}`,
+                moduleCode: 'P01',
+                prompt: item.text,
+                options: likertOptions,
+              }))
+            : []),
+          ...(hasDisc
+            ? LIBRE_DISC_ITEMS.map((item) => ({
+                id: `disc_${item.id}`,
+                moduleCode: 'P02',
+                prompt: item.text,
+                options: likertOptions,
+              }))
+            : []),
+          ...(hasP08
+            ? P08_16PF_ITEMS.map((item) => ({
+                id: `p08_${item.id}`,
+                moduleCode: 'P08',
+                prompt: item.text,
+                options: likertOptions,
+              }))
+            : []),
+          ...personalityCodes.flatMap((code) =>
+            code === 'P04'
+              ? P04_SJT_ITEMS.map((item) => ({
+                  id: `p04_${item.id}`,
+                  moduleCode: 'P04',
+                  prompt: item.text,
+                  options: item.options.map((o) => o.label),
+                }))
+              : PERSONALITY_LIKERT_ITEMS[code].map((item) => ({
+                  id: `${code.toLowerCase()}_${item.id}`,
+                  moduleCode: code,
+                  prompt: item.text,
+                  options: likertOptions,
+                }))
+          ),
+          ...aptitudeCodes.flatMap((code) =>
+            APTITUDE_ITEMS[code].map((item) => ({
+              id: `${code.toLowerCase()}_${item.id}`,
+              moduleCode: code,
+              prompt: item.text,
+              options: item.options,
+            }))
+          ),
+          ...competencyCodes.flatMap((code) =>
+            COMPETENCY_SJT_ITEMS[code].map((item) => ({
+              id: `${code.toLowerCase()}_${item.id}`,
+              moduleCode: code,
+              prompt: item.text,
+              options: item.options.map((o) => o.label),
+            }))
+          ),
+        ]
+      : DEMO_QUESTIONS;
 
   const currentQuestion = activeQuestions[qIdx] || activeQuestions[0];
   const progressPct = Math.round(((qIdx + 1) / activeQuestions.length) * 100);
@@ -118,7 +235,15 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
   };
 
   const handleSelectOption = (questionId: string, optionIdx: number) => {
-    const storedValue = questionId.startsWith('p01_') ? optionIdx + 1 : optionIdx;
+    const isLikert =
+      questionId.startsWith('p01_') ||
+      questionId.startsWith('disc_') ||
+      questionId.startsWith('p03_') ||
+      questionId.startsWith('p05_') ||
+      questionId.startsWith('p06_') ||
+      questionId.startsWith('p07_') ||
+      questionId.startsWith('p08_');
+    const storedValue = isLikert ? optionIdx + 1 : optionIdx;
     setAnswers((prev) => {
       const next = { ...prev, [questionId]: storedValue };
       saveParticipantProgress(codeInput, next, qIdx);
@@ -137,19 +262,60 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
     onToast('Progreso guardado localmente. Puedes retomar tu código cuando desees.');
   };
 
+  const [startedAtMs, setStartedAtMs] = useState<number | null>(null);
+  const [startedAtIso, setStartedAtIso] = useState<string | null>(null);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+
+  const timeMode = activeSession?.timeMode ?? 'open';
+  const timeLimitMinutes = activeSession?.timeLimitMinutes ?? 30;
+  const timeLimitSeconds = Math.max(60, timeLimitMinutes * 60);
+
+  const formatTimer = (secs: number) => {
+    const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+    const ss = String(secs % 60).padStart(2, '0');
+    return `${mm}:${ss}`;
+  };
+
+  useEffect(() => {
+    if (step !== 'test') return;
+    const id = window.setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [step]);
+
+  useEffect(() => {
+    if (step === 'test' && timeMode === 'strict' && elapsedSeconds >= timeLimitSeconds) {
+      onToast('Tiempo límite alcanzado. Tus respuestas se guardaron automáticamente.');
+      handleFinish();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, timeMode, elapsedSeconds, timeLimitSeconds]);
+
   const handleFinish = () => {
     const cleaned = codeInput.trim().toUpperCase();
+    const endMs = Date.now();
+    const startMs = startedAtMs ?? endMs;
+    const startedAt = startedAtIso ?? new Date(startMs).toISOString();
+    const completedAt = new Date(endMs).toISOString();
+    const totalSeconds = Math.max(1, Math.round((endMs - startMs) / 1000));
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    const actualDuration = mins > 0 ? `${mins} min ${secs} s` : `${secs} s`;
+
     clearParticipantProgress(cleaned);
     onCompleteSession(
       cleaned,
       answers,
-      incidentLogged || undefined
+      incidentLogged || undefined,
+      aiAllowed ? 0 : tabSwitches,
+      { startedAt, completedAt, actualDuration }
     );
     setStep('done');
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+    <div className="min-h-screen flex flex-col bg-[#070b14] text-white relative z-10">
       {/* Minimal distraction-free top bar */}
       <header className="bg-surface-card border-b border-outline-subtle px-4 sm:px-6 h-16 flex items-center justify-between sticky top-0 z-20">
         <button
@@ -158,9 +324,14 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
           className="flex items-center gap-2.5 min-h-[44px] cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <BrandMark variant="light" width={28} height={16} />
-          <span className="font-headline text-sm sm:text-base font-bold text-on-surface">
-            Portal Participante
-          </span>
+          <div className="flex flex-col text-left">
+            <span className="font-serif text-sm sm:text-base font-bold bg-gradient-to-r from-[#2dd4bf] to-[#6366f1] bg-clip-text text-transparent">
+              ∞ Infinity Talent
+            </span>
+            <span className="font-sans text-[10px] text-slate-400 leading-none">
+              Evaluaciones con criterio humano
+            </span>
+          </div>
         </button>
 
         <div className="flex items-center gap-2">
@@ -297,7 +468,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                 Condiciones previas antes de comenzar
               </h1>
               <p className="font-body text-sm text-on-surface/80">
-                Revisa el tiempo estimado, las reglas de uso de IA y el aviso de privacidad. Esta sesión es formativa y no toma decisiones automatizadas.
+                Revisa el tiempo estimado, las reglas de uso de IA y el aviso de privacidad. Esta evaluación orientativa genera información descriptiva de apoyo al criterio humano.
               </p>
             </div>
 
@@ -343,6 +514,22 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
             </div>
 
             {/* Aviso de privacidad y Shield */}
+            <div className="bg-surface border border-outline-subtle rounded-xl p-4 flex items-center justify-between gap-3 text-sm">
+              <div>
+                <span className="font-label text-xs font-semibold text-text-secondary uppercase block">
+                  Modalidad de tiempo
+                </span>
+                <strong className="font-body text-sm text-on-surface">
+                  {timeMode === 'open'
+                    ? `Abierto con duración estimada (~${timeLimitMinutes} min · permite pausar)`
+                    : timeMode === 'stopwatch'
+                      ? `Cronómetro informativo (sugerido ~${timeLimitMinutes} min · sin bloqueo)`
+                      : `Límite estricto (${timeLimitMinutes} min · envío automático al finalizar)`}
+                </strong>
+              </div>
+            </div>
+
+            {/* Aviso de privacidad y Shield */}
             <div className="bg-surface border border-outline-subtle rounded-xl p-4 sm:p-5 flex flex-col gap-3 text-sm text-on-surface/85">
               <div className="flex items-center gap-2 font-title font-semibold text-on-surface">
                 <ShieldCheck className="w-4 h-4 text-shield shrink-0" aria-hidden="true" />
@@ -350,7 +537,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
               </div>
               <ul className="list-disc pl-5 space-y-1.5 text-[13px] sm:text-sm leading-6">
                 <li>
-                  <strong className="text-on-surface">Finalidad formativa:</strong> Tus respuestas orientan entrevistas humanas y planes de desarrollo; no generan rankings ni etiquetas de «apto/no apto».
+                  <strong className="text-on-surface">Alcance y criterio humano:</strong> Tus respuestas ayudan a los profesionales de talento a orientar entrevistas, identificar tendencias de competencias y alinear mejor el puesto con tu perfil. Ningún algoritmo ni puntaje toma decisiones automatizadas.
                 </li>
                 <li>
                   <strong className="text-on-surface">Cero vigilancia invasiva:</strong> No solicitamos cédula, cámara, micrófono ni geolocalización (principios de la Ley N.° 8968 de Costa Rica).
@@ -391,7 +578,13 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
               <button
                 type="button"
                 disabled={!consentChecked}
-                onClick={() => setStep('test')}
+                onClick={() => {
+                  if (!startedAtMs) {
+                    setStartedAtMs(Date.now());
+                    setStartedAtIso(new Date().toISOString());
+                  }
+                  setStep('test');
+                }}
                 className="min-h-[48px] rounded-lg bg-primary text-on-primary hover:bg-on-primary-container font-label text-[15px] font-semibold disabled:opacity-45 cursor-pointer"
               >
                 Comenzar evaluación
@@ -402,57 +595,141 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
 
         {/* PASO 3: Vista móvil-first de una pregunta por pantalla (Trinity oculto automáticamente) */}
         {step === 'test' && (
-          <section className="flex flex-col gap-4 sm:gap-5 anim-enter">
-            {/* Sticky progress & visual auto-save bar */}
-            <div className="bg-surface-card border border-outline-subtle rounded-xl p-3.5 sm:p-4 flex flex-col gap-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <span className="font-code text-xs sm:text-sm font-bold text-primary bg-primary-container/60 px-2 py-0.5 rounded tabular-nums">
-                    {currentQuestion.moduleCode}
-                  </span>
-                  <span className="font-label text-sm font-semibold text-on-surface tabular-nums">
-                    Pregunta {qIdx + 1} de {activeQuestions.length}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-code text-xs font-semibold text-primary tabular-nums">
-                    {progressPct}%
-                  </span>
-                  <span className="hidden sm:inline text-outline" aria-hidden="true">·</span>
-                  <span className="font-label text-xs font-medium text-on-surface/75">
-                    {aiAllowed ? 'IA permitida' : 'Sin IA (Autónoma)'}
-                  </span>
-                </div>
-              </div>
-
-              <div
-                role="progressbar"
-                aria-valuenow={progressPct}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label={`Progreso de la evaluación: pregunta ${qIdx + 1} de ${activeQuestions.length}`}
-                className="w-full h-2.5 bg-outline-subtle/75 rounded-full overflow-hidden"
-              >
-                <div
-                  className="h-full bg-primary rounded-full transition-all duration-300"
-                  style={{ width: `${progressPct}%` }}
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-2 text-xs text-text-secondary">
-                <span className="inline-flex items-center gap-1.5 text-shield font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{lastSavedLabel}</span>
-                </span>
-                <span className="tabular-nums">
-                  {answeredCount}/{activeQuestions.length} respondidas
-                </span>
-              </div>
+          <section className="relative flex flex-col gap-4 anim-enter">
+            {/* Halos de luz suaves detrás de la tarjeta */}
+            <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+              <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-teal-500/15 blur-3xl" />
+              <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl" />
+              <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-indigo-500/15 blur-3xl" />
             </div>
 
-            {/* Single-question focused card with large tactile options */}
-            <article className="bg-surface-card border border-outline-subtle rounded-2xl p-5 sm:p-7 flex flex-col gap-5 shadow-xs">
-              <h2 className="font-title text-base sm:text-lg font-semibold text-on-surface leading-7">
+            {/* Alerta discreta de cambio de pestaña */}
+            {tabAlert && !aiAllowed && (
+              <div
+                role="status"
+                className="max-w-3xl w-full mx-auto rounded-xl bg-amber-500/15 border border-amber-400/35 px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-amber-200"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                  Se detectó un cambio de pestaña. Por favor permanece en la evaluación. (Salidas: {tabSwitches})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTabAlert(false)}
+                  className="text-amber-300 hover:text-white cursor-pointer"
+                  aria-label="Ocultar aviso"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            {/* Tarjeta de pregunta en blanco (modo lectura limpio y de alto contraste) */}
+            <article
+              onCopy={(e) => {
+                if (!aiAllowed) e.preventDefault();
+              }}
+              onPaste={(e) => {
+                if (!aiAllowed) e.preventDefault();
+              }}
+              onContextMenu={(e) => {
+                if (!aiAllowed) e.preventDefault();
+              }}
+              className="bg-[#0c1222] text-slate-100 rounded-2xl shadow-2xl border border-white/10 overflow-hidden max-w-3xl w-full mx-auto flex flex-col"
+            >
+              {/* Franja superior de marca */}
+              <div className="bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-500 h-1.5 w-full" />
+
+              {/* Header compacto */}
+              <div className="px-6 sm:px-8 pt-5 pb-4 border-b border-white/10 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-sans text-xs font-semibold text-slate-400 tracking-tight">
+                      ∞ Infinity Talent
+                    </span>
+                    <span className="text-slate-600" aria-hidden="true">·</span>
+                    <span
+                      className={`font-code text-xs font-bold px-2.5 py-0.5 rounded-full tabular-nums ${
+                        currentQuestion.moduleCode.startsWith('P')
+                          ? 'bg-sky-500/15 text-sky-300 border border-sky-400/25'
+                          : currentQuestion.moduleCode.startsWith('C')
+                            ? 'bg-amber-500/15 text-amber-300 border border-amber-400/25'
+                            : currentQuestion.moduleCode.startsWith('W')
+                              ? 'bg-teal-500/15 text-teal-300 border border-teal-400/25'
+                              : 'bg-violet-500/15 text-violet-300 border border-violet-400/25'
+                      }`}
+                    >
+                      {currentQuestion.moduleCode}
+                    </span>
+                    <span className="font-sans text-xs sm:text-sm font-medium text-slate-300 tabular-nums">
+                      Pregunta {qIdx + 1} de {activeQuestions.length}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {timeMode === 'stopwatch' && (
+                      <span className="font-code text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 tabular-nums">
+                        {formatTimer(elapsedSeconds)} / ~{timeLimitMinutes} min
+                      </span>
+                    )}
+                    {timeMode === 'strict' && (
+                      <span
+                        className={`font-code text-xs font-semibold px-2.5 py-1 rounded-full border tabular-nums ${
+                          timeLimitSeconds - elapsedSeconds <= 60
+                            ? 'bg-rose-500/20 border-rose-400/40 text-rose-200'
+                            : 'bg-amber-500/15 border-amber-400/30 text-amber-200'
+                        }`}
+                      >
+                        Restante: {formatTimer(Math.max(0, timeLimitSeconds - elapsedSeconds))}
+                      </span>
+                    )}
+                    <span className="font-code text-xs font-semibold text-teal-300 tabular-nums">
+                      {progressPct}%
+                    </span>
+                    {aiAllowed ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-200 text-xs font-medium">
+                        <Sparkles className="w-3.5 h-3.5 text-teal-300" />
+                        IA permitida
+                      </span>
+                    ) : (
+                      <span
+                        title="Esta evaluación debe responderse con tu propio criterio, sin consultar herramientas de inteligencia artificial."
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-medium cursor-help"
+                      >
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
+                        Responder sin apoyo de IA
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  role="progressbar"
+                  aria-valuenow={progressPct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`Progreso de la evaluación: pregunta ${qIdx + 1} de ${activeQuestions.length}`}
+                  className="w-full h-2 bg-white/10 rounded-full overflow-hidden"
+                >
+                  <div
+                    className="h-full bg-gradient-to-r from-teal-400 to-cyan-400 rounded-full transition-all duration-300"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="inline-flex items-center gap-1.5 text-teal-300 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{lastSavedLabel}</span>
+                  </span>
+                  <span className="tabular-nums">
+                    {answeredCount}/{activeQuestions.length} respondidas
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col gap-5">
+              <h2 className="font-title text-lg md:text-xl font-semibold text-white leading-7">
                 {currentQuestion.prompt}
               </h2>
 
@@ -462,15 +739,24 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                 className="flex flex-col gap-3"
               >
                 {currentQuestion.options.map((opt, idx) => {
-                  const selected = answers[currentQuestion.id] === idx;
+                  const isLikert =
+                    currentQuestion.id.startsWith('p01_') ||
+                    currentQuestion.id.startsWith('disc_') ||
+                    currentQuestion.id.startsWith('p03_') ||
+                    currentQuestion.id.startsWith('p05_') ||
+                    currentQuestion.id.startsWith('p06_') ||
+                    currentQuestion.id.startsWith('p07_') ||
+                    currentQuestion.id.startsWith('p08_');
+                  const optionValue = isLikert ? idx + 1 : idx;
+                  const selected = answers[currentQuestion.id] === optionValue;
                   const letter = String.fromCharCode(65 + idx);
                   return (
                     <label
                       key={opt}
-                      className={`p-4 rounded-xl border flex items-start sm:items-center gap-3.5 min-h-[56px] cursor-pointer transition-all select-none ${
+                      className={`p-4 rounded-xl flex items-start sm:items-center gap-3.5 min-h-[56px] cursor-pointer transition-all select-none ${
                         selected
-                          ? 'border-2 border-primary bg-primary-container/30 shadow-xs'
-                          : 'border-outline-subtle hover:border-primary/50 bg-surface/50 active:bg-surface'
+                          ? 'bg-teal-500/15 border-2 border-teal-400 text-white shadow-xs'
+                          : 'bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-100'
                       }`}
                     >
                       <input
@@ -482,20 +768,25 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
                       />
                       <span
                         aria-hidden="true"
-                        className={`w-8 h-8 rounded-lg flex items-center justify-center font-code text-sm font-bold shrink-0 transition-colors ${
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center font-code text-sm shrink-0 transition-colors ${
                           selected
-                            ? 'bg-primary text-on-primary'
-                            : 'bg-surface-card border border-outline text-on-surface/80'
+                            ? 'bg-teal-400 text-slate-950 font-bold'
+                            : 'bg-white/10 text-slate-200 font-semibold'
                         }`}
                       >
                         {letter}
                       </span>
-                      <span className="font-body text-[15px] sm:text-base text-on-surface leading-6 pt-0.5 sm:pt-0">
+                      <span
+                        className={`font-body text-[15px] sm:text-base leading-6 pt-0.5 sm:pt-0 ${
+                          selected ? 'text-white font-medium' : 'text-slate-100'
+                        }`}
+                      >
                         {opt}
                       </span>
                     </label>
                   );
                 })}
+              </div>
               </div>
             </article>
 
@@ -628,6 +919,16 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
         )}
       </main>
 
+      <footer className="border-t border-white/10 px-4 sm:px-8 py-4 text-center text-xs text-slate-400">
+        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+          <span>
+            Infinity Talent by Novanty CR ·{' '}
+            <span className="text-[#2dd4bf] font-medium">Por Andrey Rodríguez</span>
+          </span>
+          <span>Diseñado en Costa Rica · © 2026 Novanty CR.</span>
+        </div>
+      </footer>
+
       {/* Modal Incidente Shield */}
       {showIncidentModal && (
         <div
@@ -636,7 +937,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowIncidentModal(false);
           }}
-          className="fixed inset-0 z-50 bg-night-navy/60 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
         >
           <form
             onSubmit={(e) => {
@@ -645,22 +946,22 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
               setShowIncidentModal(false);
               onToast('Incidente registrado para revisión contextual Shield.');
             }}
-            className="bg-surface-card border border-outline-subtle rounded-2xl max-w-md w-full p-6 flex flex-col gap-4"
+            className="bg-[#0c1222] border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-6 flex flex-col gap-4 text-slate-100"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-headline text-lg font-bold text-on-surface">
+              <h3 className="font-headline text-lg font-bold text-white">
                 Reportar interrupción
               </h3>
               <button
                 type="button"
                 onClick={() => setShowIncidentModal(false)}
                 aria-label="Cerrar"
-                className="w-9 h-9 rounded-md border border-outline flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-md border border-white/15 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="font-body text-sm text-on-surface/80">
+            <p className="font-body text-sm text-slate-300">
               Cuéntanos brevemente qué ocurrió (desconexión, llamada o cierre accidental). Esta nota se adjunta al registro Shield para revisión humana.
             </p>
             <textarea
@@ -669,19 +970,19 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
               value={incidentDraft}
               onChange={(e) => setIncidentDraft(e.target.value)}
               placeholder="Ej. Perdí señal móvil durante 30 segundos al cargar la pregunta."
-              className="p-3 rounded-md border border-outline bg-surface text-sm focus:border-primary focus:outline-none"
+              className="p-3 rounded-md bg-[#070b14] border border-white/15 text-white placeholder:text-slate-400 text-sm focus:border-teal-400 focus:outline-none"
             />
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowIncidentModal(false)}
-                className="min-h-[40px] px-4 rounded-md border border-outline text-sm font-medium cursor-pointer"
+                className="min-h-[40px] px-4 rounded-md border border-white/15 text-slate-200 hover:bg-white/5 text-sm font-medium cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="min-h-[40px] px-4 rounded-md bg-primary text-on-primary text-sm font-semibold cursor-pointer"
+                className="min-h-[40px] px-4 rounded-md bg-teal-500 hover:bg-teal-400 text-slate-950 text-sm font-semibold cursor-pointer"
               >
                 Guardar nota
               </button>

@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Preguntas consultivas", "text": "Un prospecto pide el precio en el primer minuto de llamada.", "options": [
+    { "label": "Le doy la tarifa más alta sin explicar qué incluye.", "score": 1 },
+    { "label": "Le doy un rango referencial y hago 2 preguntas breves para entender su necesidad real antes de cotizar.", "score": 4 },
+    { "label": "Me niego a hablar de precios hasta que firme.", "score": 1 },
+    { "label": "Le envío un catálogo de 40 páginas sin preguntar nada.", "score": 2 }
+  ]},
+  { "id": 2, "dimension": "Necesidades", "text": "El cliente dice: 'Su servicio parece caro comparado con la competencia'.", "options": [
+    { "label": "Le ofrezco un 50% de descuento inmediato.", "score": 1 },
+    { "label": "Exploro qué valora más (soporte, garantía, tiempos) y muestro el retorno o ahorro real de nuestra propuesta.", "score": 4 },
+    { "label": "Critico la calidad de la competencia.", "score": 1 },
+    { "label": "Cierro la llamada porque no tiene presupuesto.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Cierre ético", "text": "Notas que el producto que el cliente quiere comprar no resuelve su problema principal.", "options": [
+    { "label": "Se lo vendo igual para cumplir mi meta del mes.", "score": 1 },
+    { "label": "Le explico con transparencia por qué no le conviene y le recomiendo la alternativa adecuada.", "score": 4 },
+    { "label": "Le digo que lo pruebe y si no funciona lo devuelva.", "score": 2 },
+    { "label": "Evito mencionar la limitación.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Preguntas consultivas", "text": "Un cliente indeciso dice: 'Lo voy a pensar y luego le aviso'.", "options": [
+    { "label": "Lo presiono diciendo que la oferta vence en 5 minutos.", "score": 1 },
+    { "label": "Le pregunto amablemente qué duda específica queda por resolver y acordamos una fecha clara de seguimiento.", "score": 4 },
+    { "label": "No vuelvo a contactarlo nunca.", "score": 1 },
+    { "label": "Le envío 5 mensajes diarios hasta que responda.", "score": 1 }
+  ]},
+  { "id": 5, "dimension": "Necesidades", "text": "Preparas una reunión comercial con una pyme de Costa Rica.", "options": [
+    { "label": "Llego sin investigar nada de la empresa.", "score": 1 },
+    { "label": "Reviso su sector, tamaño y retos típicos para llevar preguntas pertinentes.", "score": 4 },
+    { "label": "Uso exactamente el mismo discurso de una multinacional.", "score": 2 },
+    { "label": "Hablo el 90% del tiempo sobre nuestra historia.", "score": 1 }
+  ]},
+  { "id": 6, "dimension": "Cierre ético", "text": "El cliente acepta la propuesta y pregunta por los siguientes pasos.", "options": [
+    { "label": "Le digo que alguien lo llamará algún día.", "score": 1 },
+    { "label": "Confirmo alcance, fechas de inicio, condiciones claras y envío el resumen por escrito.", "score": 4 },
+    { "label": "Agrego servicios extra no solicitados en el contrato.", "score": 1 },
+    { "label": "Pido el pago antes de explicar el servicio.", "score": 2 }
+  ]},
+  { "id": 7, "dimension": "Preguntas consultivas", "text": "Un cliente antiguo redujo sus pedidos en los últimos dos meses.", "options": [
+    { "label": "Asumo que se fue con otro proveedor y no hago nada.", "score": 1 },
+    { "label": "Lo contacto para conocer cómo ha evolucionado su operación y si hay algo que mejorar.", "score": 4 },
+    { "label": "Le envío promociones masivas sin personalizar.", "score": 2 },
+    { "label": "Le reclamo por no comprar.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Necesidades", "text": "En una demostración, el cliente muestra interés especial en un módulo específico.", "options": [
+    { "label": "Sigo mi guion rígido ignorando su interés.", "score": 1 },
+    { "label": "Profundizo en ese módulo mostrando cómo resuelve su caso de uso concreto.", "score": 4 },
+    { "label": "Salto rápidamente a otro tema.", "score": 1 },
+    { "label": "Le digo que lo vea en un video luego.", "score": 2 }
+  ]}
+]

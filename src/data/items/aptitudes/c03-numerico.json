@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Porcentajes", "text": "Un equipo cuesta ₡200.000 y tiene un 15% de descuento. ¿Cuál es el precio final?", "options": ["₡185.000", "₡170.000", "₡175.000", "₡165.000"], "correctIndex": 1 },
+  { "id": 2, "dimension": "Regla de tres", "text": "Si 4 operarios empacan 120 cajas en 2 horas, ¿cuántas cajas empacan 6 operarios al mismo ritmo en 2 horas?", "options": ["160", "180", "150", "200"], "correctIndex": 1 },
+  { "id": 3, "dimension": "Inventarios", "text": "En inventario había 450 unidades. Se despacharon 135 y luego ingresaron 80. ¿Cuántas quedan?", "options": ["395", "385", "405", "375"], "correctIndex": 0 },
+  { "id": 4, "dimension": "Porcentajes", "text": "De 80 solicitudes recibidas, 64 se resolvieron el mismo día. ¿Qué porcentaje se resolvió el mismo día?", "options": ["75%", "80%", "85%", "70%"], "correctIndex": 1 },
+  { "id": 5, "dimension": "Tablas", "text": "Ventas por trimestre: T1 = 12, T2 = 18, T3 = 15, T4 = 25. ¿Cuál es el promedio trimestral?", "options": ["16.5", "17.5", "18.0", "15.5"], "correctIndex": 1 },
+  { "id": 6, "dimension": "Regla de tres", "text": "Un vehículo recorre 240 km con 20 litros de combustible. ¿Cuántos litros necesita para recorrer 360 km?", "options": ["28 litros", "30 litros", "32 litros", "25 litros"], "correctIndex": 1 },
+  { "id": 7, "dimension": "Inventarios", "text": "Cada caja contiene 24 unidades. Si se requieren 312 unidades, ¿cuántas cajas completas se necesitan?", "options": ["12", "13", "14", "11"], "correctIndex": 1 },
+  { "id": 8, "dimension": "Porcentajes", "text": "Un presupuesto mensual de ₡1.500.000 aumentó en un 10%. ¿Cuál es el nuevo presupuesto?", "options": ["₡1.600.000", "₡1.650.000", "₡1.550.000", "₡1.750.000"], "correctIndex": 1 },
+  { "id": 9, "dimension": "Tablas", "text": "Si una línea produce 45 unidades por hora y trabaja 7 horas efectivas al día, ¿cuántas unidades produce en 2 días?", "options": ["630", "610", "580", "650"], "correctIndex": 0 },
+  { "id": 10, "dimension": "Inventarios", "text": "Un proveedor entrega 3 lotes de 85 piezas cada uno, pero 15 piezas vienen defectuosas. ¿Cuántas piezas útiles quedan?", "options": ["240", "255", "235", "245"], "correctIndex": 0 }
+]

@@ -1,0 +1,97 @@
+{
+  "P03": {
+    "name": "Valores laborales y ética práctica (P03)",
+    "tag": "Evaluación formativa",
+    "low": {
+      "summary": "Prioriza la rapidez operativa; requiere reforzar hábitos de transparencia y verificación de calidad.",
+      "strength": "Agilidad para resolver entregas inmediatas.",
+      "development": "Acordar criterios explícitos de calidad, aviso temprano y respeto a procedimientos."
+    },
+    "medium": {
+      "summary": "Cumple con estándares habituales de calidad, transparencia y trato respetuoso.",
+      "strength": "Equilibrio entre cumplimiento normativo y orientación práctica al servicio.",
+      "development": "Fortalecer la comunicación preventiva cuando surjan desviaciones en un proceso."
+    },
+    "high": {
+      "summary": "Sólida orientación a la calidad, transparencia, cumplimiento de acuerdos y servicio.",
+      "strength": "Confiabilidad ética, cuidado del detalle y trato respetuoso incluso en situaciones tensas.",
+      "development": "Modelar buenas prácticas y acompañar a integrantes nuevos en estándares del equipo."
+    }
+  },
+  "P04": {
+    "name": "Colaboración y trabajo en equipo (P04)",
+    "tag": "Evaluación situacional (SJT)",
+    "low": {
+      "summary": "Tiende a trabajar de forma aislada o pasiva frente a desacuerdos y retrasos compartidos.",
+      "strength": "Enfoque individual en sus propias tareas.",
+      "development": "Practicar comunicación directa, escucha activa y coordinación preventiva de entregas."
+    },
+    "medium": {
+      "summary": "Colabora adecuadamente cuando se le solicita y mantiene un trato cordial.",
+      "strength": "Disposición cooperativa y respeto en la interacción cotidiana.",
+      "development": "Tomar mayor iniciativa para mediar desacuerdos y ofrecer apoyo proactivo."
+    },
+    "high": {
+      "summary": "Alta capacidad para coordinar entregas, escuchar activamente y resolver desacuerdos de forma constructiva.",
+      "strength": "Alineación de equipo, comunicación clara y apoyo oportuno ante cuellos de botella.",
+      "development": "Cuidar el equilibrio entre apoyar a otros y proteger sus propias prioridades."
+    }
+  },
+  "P05": {
+    "name": "Inteligencia emocional aplicada (P05)",
+    "tag": "Evaluación formativa",
+    "low": {
+      "summary": "Puede experimentar mayor reactividad ante críticas o picos de tensión interpersonal.",
+      "strength": "Expresión directa de sus percepciones.",
+      "development": "Fortalecer pausas de autorregulación y escucha sin interrumpir en conversaciones difíciles."
+    },
+    "medium": {
+      "summary": "Maneja con equilibrio habitual sus emociones y la empatía en el entorno laboral.",
+      "strength": "Trato respetuoso y adaptación razonable a distintos interlocutores.",
+      "development": "Consolidar herramientas de serenidad en semanas de alta presión."
+    },
+    "high": {
+      "summary": "Sobresaliente autorregulación, empatía y serenidad para manejar presión en equipos.",
+      "strength": "Estabilidad en conversaciones complejas y clima de respeto mutuo.",
+      "development": "Acompañar al equipo en espacios de retroalimentación constructiva."
+    }
+  },
+  "P06": {
+    "name": "Conducta bajo presión (P06)",
+    "tag": "Evaluación de desarrollo en versión piloto",
+    "low": {
+      "summary": "Ante sobrecarga o urgencia simultánea tiende a experimentar dispersión o desgaste rápido.",
+      "strength": "Desempeño estable en ritmos planificados y predecibles.",
+      "development": "Utilizar priorización por impacto, bloques de foco y solicitud temprana de apoyo."
+    },
+    "medium": {
+      "summary": "Mantiene operatividad razonable en picos de demanda, con margen para optimizar su priorización.",
+      "strength": "Cumplimiento sostenido en escenarios de urgencia moderada.",
+      "development": "Reforzar listas de verificación para no omitir controles bajo presión del reloj."
+    },
+    "high": {
+      "summary": "Alta claridad para ordenar prioridades, sostener la calidad y recuperar el foco ante sobrecarga.",
+      "strength": "Serenidad operativa, descomposición de problemas y ritmo sostenible.",
+      "development": "Cuidar señales de cansancio acumulado tras cierres prolongados."
+    }
+  },
+  "P07": {
+    "name": "Motivadores y ajuste cultural (P07)",
+    "tag": "Evaluación formativa",
+    "low": {
+      "summary": "Preferencia por esquemas muy definidos y baja demanda de autonomía o cambio constante.",
+      "strength": "Comodidad con rutinas claras y expectativas estables.",
+      "development": "Explorar gradualmente espacios de iniciativa propia y retroalimentación."
+    },
+    "medium": {
+      "summary": "Equilibrio entre búsqueda de estabilidad, reconocimiento y retos manejables.",
+      "strength": "Adaptabilidad a distintos estilos de liderazgo y cultura organizacional.",
+      "development": "Identificar qué proyectos le generan mayor sentido de propósito."
+    },
+    "high": {
+      "summary": "Fuerte impulso por la autonomía, el reto continuo, el reconocimiento claro y el propósito.",
+      "strength": "Alto compromiso cuando cuenta con objetivos claros y margen de propuesta.",
+      "development": "Alinear expectativas de crecimiento y autonomía desde el inicio del rol."
+    }
+  }
+}

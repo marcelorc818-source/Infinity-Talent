@@ -1,0 +1,51 @@
+{
+  "W01": {
+    "name": "Liderazgo y supervisión (W01)",
+    "tag": "Evaluación situacional (SJT)",
+    "low": { "summary": "Estilo directivo o reactivo; requiere fortalecer el acompañamiento 1:1 y la retroalimentación constructiva.", "recommendation": "Practicar conversaciones de seguimiento con ejemplos concretos y acuerdos claros." },
+    "medium": { "summary": "Maneja adecuadamente incidencias cotidianas con margen para potenciar el desarrollo de su equipo.", "recommendation": "Incorporar espacios breves de reconocimiento y validación de mejoras." },
+    "high": { "summary": "Liderazgo cercano, claro y resolutivo en acompañamiento, retroalimentación y manejo de incidencias.", "recommendation": "Ideal para liderar equipos operativos o mentoría de nuevos supervisores." }
+  },
+  "W02": {
+    "name": "Servicio al cliente y empatía (W02)",
+    "tag": "Evaluación situacional (SJT)",
+    "low": { "summary": "Trato centrado en el trámite; requiere reforzar escucha empática y claridad al explicar políticas.", "recommendation": "Aplicar guías de escucha activa y cierre con resumen de acuerdos." },
+    "medium": { "summary": "Atención respetuosa y ordenada con oportunidad de agilizar alternativas ante reclamos.", "recommendation": "Practicar respuestas claras ante excepciones de política." },
+    "high": { "summary": "Excelente equilibrio entre empatía genuina, claridad comunicativa y resolución proactiva de reclamos.", "recommendation": "Referente para atención de casos sensibles o capacitación de servicio." }
+  },
+  "W03": {
+    "name": "Toma de decisiones y criterio (W03)",
+    "tag": "Evaluación situacional (SJT)",
+    "low": { "summary": "Tiende a priorizar por orden de llegada o rapidez sin evaluar impacto y riesgo.", "recommendation": "Usar matrices simples de impacto/urgencia antes de ejecutar." },
+    "medium": { "summary": "Criterio práctico adecuado en situaciones habituales.", "recommendation": "Documentar supuestos y riesgos en decisiones de mayor alcance." },
+    "high": { "summary": "Sólida priorización por impacto, gestión preventiva de riesgos y justificación transparente.", "recommendation": "Apto para roles con autonomía operativa y manejo de contingencias." }
+  },
+  "W04": {
+    "name": "Criterio comercial y consultivo (W04)",
+    "tag": "Evaluación situacional (SJT)",
+    "low": { "summary": "Enfoque transaccional; requiere profundizar en preguntas de diagnóstico antes de cotizar.", "recommendation": "Preparar 3 preguntas clave de necesidad antes de presentar tarifas." },
+    "medium": { "summary": "Buen trato comercial con espacio para fortalecer el seguimiento ético.", "recommendation": "Reforzar cierres con acuerdos claros y fechas definidas." },
+    "high": { "summary": "Estilo consultivo, ético y orientado a resolver necesidades reales sin presión.", "recommendation": "Ideal para cuentas clave y desarrollo de relaciones a largo plazo." }
+  },
+  "W05": {
+    "name": "Simulación práctica / Muestra de trabajo (W05)",
+    "tag": "IA permitida · Rúbrica de 4 criterios",
+    "low": { "summary": "Requiere reforzar estructura en redacción difícil, priorización por impacto y verificación de datos.", "recommendation": "Aplicar listas de chequeo de 4 criterios antes de enviar entregas." },
+    "medium": { "summary": "Resuelve ejercicios prácticos con criterio funcional y margen de mayor precisión.", "recommendation": "Revisar datos atípicos y tiempos comprometidos en respuestas escritas." },
+    "high": { "summary": "Desempeño sobresaliente en comunicación difícil, priorización crítica y auditoría de datos.", "recommendation": "Listo para funciones con alta autonomía y contacto directo." }
+  },
+  "F01": {
+    "name": "Adaptabilidad y aprendizaje continuo (F01)",
+    "tag": "Infinity Future · Evaluación formativa",
+    "low": { "summary": "Apego a rutinas previas; requiere acompañamiento al adoptar nuevas herramientas.", "recommendation": "Introducir cambios en pasos pequeños con práctica guiada." },
+    "medium": { "summary": "Se adapta a nuevas herramientas con ritmo estable.", "recommendation": "Compartir aprendizajes breves con el equipo durante transiciones." },
+    "high": { "summary": "Alta agilidad para desaprender hábitos antiguos, adoptar herramientas y apoyar a otros.", "recommendation": "Agente de cambio ideal en proyectos de transformación." }
+  },
+  "F02": {
+    "name": "Competencia digital e IA responsable (F02)",
+    "tag": "Infinity Future · IA permitida · Ley N.° 8968",
+    "low": { "summary": "Requiere capacitación urgente en anonimización de datos (Ley N.° 8968) y verificación de resultados de IA.", "recommendation": "Completar guía práctica de uso seguro y verificación de fuentes." },
+    "medium": { "summary": "Uso prudente de herramientas digitales con espacio para reforzar validación técnica.", "recommendation": "Aplicar siempre verificación manual de cifras y tono humano." },
+    "high": { "summary": "Uso transparente, crítico y seguro de IA, protegiendo datos personales según la Ley N.° 8968.", "recommendation": "Referente para buenas prácticas de colaboración humano-IA." }
+  }
+}

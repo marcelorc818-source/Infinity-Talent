@@ -1,0 +1,50 @@
+{
+  "GSE": {
+    "name": "Autoeficacia General (GSE)",
+    "tag": "Evaluación formativa · OpenScales",
+    "low": {
+      "summary": "Percepción moderada o cautelosa sobre la propia capacidad para resolver imprevistos complejos.",
+      "recommendation": "Acompañar con metas graduales y retroalimentación temprana que refuerce la confianza operativa."
+    },
+    "medium": {
+      "summary": "Confianza equilibrada en la propia capacidad de afrontamiento ante retos habituales del puesto.",
+      "recommendation": "Fomentar la autonomía en proyectos de complejidad creciente."
+    },
+    "high": {
+      "summary": "Alta percepción de autoeficacia y recursividad para resolver obstáculos inesperados.",
+      "recommendation": "Aprovechar su iniciativa en retos nuevos o mentoría de pares."
+    }
+  },
+  "RSES": {
+    "name": "Valoración Personal (RSES)",
+    "tag": "Referencia experimental / formativa · OpenScales",
+    "low": {
+      "summary": "Tendencia a la autocrítica exigente frente a errores o resultados.",
+      "recommendation": "Brindar reconocimiento específico sobre logros concretos y espacios seguros de aprendizaje."
+    },
+    "medium": {
+      "summary": "Valoración personal equilibrada y realista ante aciertos y áreas de mejora.",
+      "recommendation": "Mantener conversaciones periódicas de desarrollo y metas claras."
+    },
+    "high": {
+      "summary": "Sólida valoración personal y seguridad serena en las propias capacidades.",
+      "recommendation": "Canalizar esa seguridad hacia la colaboración y el apoyo al equipo."
+    }
+  },
+  "SWLS": {
+    "name": "Bienestar y Satisfacción Vital (SWLS)",
+    "tag": "Referencia experimental / formativa · OpenScales",
+    "low": {
+      "summary": "Percepción de brecha entre las condiciones actuales y sus expectativas personales.",
+      "recommendation": "Explorar factores de equilibrio vida-trabajo y claridad de propósito en el rol."
+    },
+    "medium": {
+      "summary": "Satisfacción general estable con aspectos puntuales por fortalecer.",
+      "recommendation": "Alinear objetivos de desarrollo profesional con intereses personales."
+    },
+    "high": {
+      "summary": "Alto nivel de bienestar percibido y coherencia con sus metas personales.",
+      "recommendation": "Sostener condiciones de autonomía y propósito en el equipo."
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Ley N.° 8968", "text": "Necesitas resumir un documento con nombres, cédulas y salarios de colaboradores en Costa Rica usando una IA pública. ¿Qué haces?", "options": [
+    { "label": "Subo el archivo completo tal cual para ahorrar tiempo.", "score": 1 },
+    { "label": "Anonimizo o elimino todos los datos personales antes de consultar (Ley N.° 8968) o uso solo la herramienta corporativa autorizada.", "score": 4 },
+    { "label": "Subo solo las cédulas sin los nombres.", "score": 1 },
+    { "label": "Lo subo desde mi cuenta personal.", "score": 1 }
+  ]},
+  { "id": 2, "dimension": "Verificación de datos", "text": "Una herramienta de IA genera un informe con cifras y citas legales de Costa Rica.", "options": [
+    { "label": "Lo envío directamente al cliente sin revisar.", "score": 1 },
+    { "label": "Verifico cada cifra y norma contra fuentes oficiales antes de usarlo.", "score": 4 },
+    { "label": "Reviso solo la ortografía.", "score": 2 },
+    { "label": "Asumo que la IA nunca se equivoca.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Uso transparente", "text": "Usaste un asistente de IA autorizado para estructurar el borrador de una propuesta.", "options": [
+    { "label": "Oculto que usé IA aunque me pregunten.", "score": 1 },
+    { "label": "Edito con criterio propio, valido los datos y soy transparente sobre su uso según la política interna.", "score": 4 },
+    { "label": "Copio y pego el texto con las instrucciones del prompt incluidas.", "score": 1 },
+    { "label": "Culpo a la IA si hay un error.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Detección de errores", "text": "La IA te entrega una fórmula de Excel que arroja un resultado sospechosamente alto.", "options": [
+    { "label": "Acepto el resultado porque lo generó la IA.", "score": 1 },
+    { "label": "Pruebo la fórmula con un caso manual pequeño para detectar el error lógico.", "score": 4 },
+    { "label": "Redondeo el número a ojo.", "score": 1 },
+    { "label": "Envío el archivo sin abrirlo.", "score": 1 }
+  ]},
+  { "id": 5, "dimension": "Ley N.° 8968", "text": "Un compañero quiere usar IA para filtrar currículums automáticamente sin supervisión humana.", "options": [
+    { "label": "Lo apoyo para no leer perfiles.", "score": 1 },
+    { "label": "Advierto que las decisiones sobre personas requieren criterio humano y transparencia (Ley N.° 8968).", "score": 4 },
+    { "label": "Le paso mi usuario para que lo haga.", "score": 1 },
+    { "label": "No opino.", "score": 2 }
+  ]},
+  { "id": 6, "dimension": "Uso transparente", "text": "Redacta un prompt para pedir apoyo en un correo de servicio al cliente.", "options": [
+    { "label": "Incluyo el nombre completo, teléfono y dirección del cliente.", "score": 1 },
+    { "label": "Describo el escenario de forma genérica sin datos personales identificables.", "score": 4 },
+    { "label": "Pego la conversación privada completa.", "score": 1 },
+    { "label": "Pido a la IA que invente una disculpa falsa.", "score": 1 }
+  ]},
+  { "id": 7, "dimension": "Detección de errores", "text": "La IA te sugiere una respuesta rápida, pero notas que tiene un tono frío o poco empático para tu cliente.", "options": [
+    { "label": "La envío igual.", "score": 1 },
+    { "label": "Reescribo el mensaje con calidez humana y contexto real del cliente.", "score": 4 },
+    { "label": "Le agrego tres signos de exclamación.", "score": 2 },
+    { "label": "Cambio de tema.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Verificación de datos", "text": "En un módulo donde la IA NO está permitida, ¿qué corresponde hacer?", "options": [
+    { "label": "Usarla en otra pestaña sin que se note.", "score": 1 },
+    { "label": "Respetar la regla de evaluación autónoma y responder con criterio propio.", "score": 4 },
+    { "label": "Pedirle a un amigo que la use por mí.", "score": 1 },
+    { "label": "Dejar el módulo en blanco.", "score": 1 }
+  ]}
+]

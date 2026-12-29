@@ -1,0 +1,87 @@
+{
+  "referenceTag": "Referencia experimental / formativa",
+  "D": {
+    "name": "Dominio",
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo colaborativo y prudente; prefiere analizar opciones antes de imponer una dirección.",
+      "strength": "Búsqueda de consenso y consideración de riesgos antes de actuar.",
+      "development": "Practicar la toma de decisiones rápidas en situaciones de baja complejidad."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Equilibrio entre iniciativa propia y apertura a las propuestas del equipo.",
+      "strength": "Firmeza oportuna sin generar fricción innecesaria.",
+      "development": "Asumir liderazgo directo cuando los objetivos requieran definición inmediata."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo orientado a resultados, decisión rápida y liderazgo directo ante desafíos.",
+      "strength": "Impulso para destrabar obstáculos, asumir retos y avanzar con determinación.",
+      "development": "Dar espacio para escuchar perspectivas distintas antes de cerrar una decisión."
+    }
+  },
+  "I": {
+    "name": "Influencia",
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo reservado y orientado a hechos concretos más que a la persuasión social.",
+      "strength": "Comunicación concisa, objetiva y enfocada en el contenido.",
+      "development": "Fortalecer la conexión interpersonal al presentar propuestas a terceros."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Alterna con naturalidad entre el diálogo cercano y el enfoque en la tarea.",
+      "strength": "Comunicación adaptable según el interlocutor.",
+      "development": "Ampliar el uso de historias o ejemplos para alinear equipos."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo expresivo, entusiasta y orientado a construir relaciones e inspirar colaboración.",
+      "strength": "Facilidad para comunicar ideas, motivar grupos y generar cercanía.",
+      "development": "Acompañar el entusiasmo con seguimiento escrito de acuerdos y fechas."
+    }
+  },
+  "S": {
+    "name": "Estabilidad",
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo ágil y cómodo con cambios frecuentes, ritmo rápido y variedad de tareas.",
+      "strength": "Dinamismo y respuesta veloz ante entornos cambiantes.",
+      "development": "Sostener la paciencia en procesos que requieren seguimiento prolongado."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Combina constancia operativa con disposición para ajustarse cuando es necesario.",
+      "strength": "Ritmo sostenible y cooperación estable con el equipo.",
+      "development": "Anticipar cómo comunicar cambios de rutina a personas más metódicas."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo sereno, leal y constante; valora la armonía, la claridad y los acuerdos duraderos.",
+      "strength": "Acompañamiento confiable, escucha empática y estabilidad en la ejecución.",
+      "development": "Expresar desacuerdos de forma oportuna para evitar acumular tensión."
+    }
+  },
+  "C": {
+    "name": "Cumplimiento",
+    "low": {
+      "level": "Bajo",
+      "summary": "Estilo intuitivo y práctico; prioriza la visión general sobre el detalle procedimental.",
+      "strength": "Agilidad para avanzar sin quedar bloqueado por reglas menores.",
+      "development": "Apoyarse en listas de verificación en tareas de alta precisión."
+    },
+    "medium": {
+      "level": "Medio",
+      "summary": "Respeta estándares de calidad manteniendo flexibilidad operativa.",
+      "strength": "Balance entre rigor técnico y sentido práctico.",
+      "development": "Documentar criterios clave en procesos compartidos."
+    },
+    "high": {
+      "level": "Alto",
+      "summary": "Estilo analítico, preciso y orientado a la calidad, la evidencia y el cumplimiento de normas.",
+      "strength": "Rigor, prevención de errores y análisis profundo antes de decidir.",
+      "development": "Definir un umbral de suficiencia para no retrasar entregas por exceso de detalle."
+    }
+  }
+}

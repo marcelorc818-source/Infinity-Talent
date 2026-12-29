@@ -113,9 +113,14 @@ export interface EvaluationSession {
   shieldSummary: string;
   shieldBadge: 'Contexto documentado' | 'Registro disponible' | 'Por contextualizar';
   dateLabel: string;
+  startedAt?: string;
+  completedAt?: string;
+  actualDuration?: string;
   modules: string[];
   validity: string;
   extendedTime: boolean;
+  timeMode?: 'open' | 'stopwatch' | 'strict';
+  timeLimitMinutes?: number;
   aiMode: 'Autónoma' | 'IA autorizada';
   executiveSummary: string;
   sequenceSummary: string;

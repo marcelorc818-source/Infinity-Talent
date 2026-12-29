@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "GSE", "text": "Siempre logro resolver problemas difíciles si me esfuerzo lo suficiente.", "reverse": false },
+  { "id": 2, "dimension": "GSE", "text": "Si alguien se opone, encuentro la manera de conseguir lo que me propongo.", "reverse": false },
+  { "id": 3, "dimension": "GSE", "text": "Me resulta fácil mantenerme enfocado/a en mis metas y alcanzarlas.", "reverse": false },
+  { "id": 4, "dimension": "GSE", "text": "Confío en que puedo manejar eficazmente eventos inesperados.", "reverse": false },
+  { "id": 5, "dimension": "GSE", "text": "Gracias a mi ingenio, sé cómo afrontar situaciones imprevistas.", "reverse": false },
+  { "id": 6, "dimension": "GSE", "text": "Puedo resolver la mayoría de los problemas si invierto el esfuerzo necesario.", "reverse": false },
+  { "id": 7, "dimension": "GSE", "text": "Puedo mantener la calma al enfrentar dificultades porque confío en mi capacidad de afrontamiento.", "reverse": false },
+  { "id": 8, "dimension": "GSE", "text": "Cuando me enfrento a un problema, suelo encontrar varias soluciones.", "reverse": false },
+  { "id": 9, "dimension": "GSE", "text": "Si estoy en una situación difícil, por lo general se me ocurre qué hacer.", "reverse": false },
+  { "id": 10, "dimension": "GSE", "text": "Por lo general puedo manejar cualquier situación que se me presente.", "reverse": false }
+]

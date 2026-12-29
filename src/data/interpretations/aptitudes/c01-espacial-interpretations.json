@@ -1,0 +1,18 @@
+{
+  "C01": {
+    "name": "Razonamiento espacial y de diagramas (C01)",
+    "tag": "Evaluación formativa · Opción múltiple",
+    "low": {
+      "summary": "Requiere apoyo visual guiado para interpretar rotaciones espaciales y bifurcaciones en diagramas de flujo.",
+      "recommendation": "Utilizar mapas visuales paso a paso y señalización clara en procesos."
+    },
+    "medium": {
+      "summary": "Interpreta correctamente secuencias visuales y diagramas operativos habituales.",
+      "recommendation": "Practicar lectura de flujos con múltiples condicionales."
+    },
+    "high": {
+      "summary": "Alta capacidad para visualizar rotaciones, patrones espaciales y rutas lógicas en diagramas.",
+      "recommendation": "Ideal para logística, diseño de procesos, layout de planta o soporte técnico."
+    }
+  }
+}

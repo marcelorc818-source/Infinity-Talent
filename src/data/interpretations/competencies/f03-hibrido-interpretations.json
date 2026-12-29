@@ -1,0 +1,18 @@
+{
+  "F03": {
+    "name": "Trabajo híbrido y autogestión (F03)",
+    "tag": "Infinity Future · Evaluación situacional (SJT)",
+    "low": {
+      "summary": "Requiere estructura externa frecuente y pautas claras para sostener el ritmo en entornos remotos o híbridos.",
+      "recommendation": "Establecer check-ins breves diarios y plantillas de comunicación asíncrona."
+    },
+    "medium": {
+      "summary": "Gestiona adecuadamente su jornada híbrida con margen para optimizar bloques de foco y resúmenes escritos.",
+      "recommendation": "Acordar ventanas de respuesta asíncrona y cierre semanal de pendientes."
+    },
+    "high": {
+      "summary": "Alta autonomía, comunicación asíncrona clara y gestión efectiva del tiempo entre presencialidad y remoto.",
+      "recommendation": "Apto para roles remotos/híbridos con alta independencia operativa."
+    }
+  }
+}

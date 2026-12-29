@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "Sobrecarga", "text": "Cuando se acumulan varias tareas urgentes, logro ordenar prioridades sin bloquearme.", "reverse": false },
+  { "id": 2, "dimension": "Urgencia", "text": "Bajo plazos muy cortos, mantengo la calidad esencial de mi trabajo.", "reverse": false },
+  { "id": 3, "dimension": "Estrés laboral", "text": "Siento que la presión constante me hace cometer errores que normalmente no cometo.", "reverse": true },
+  { "id": 4, "dimension": "Sobrecarga", "text": "Pido ayuda o redistribución a tiempo cuando la carga supera mi capacidad real.", "reverse": false },
+  { "id": 5, "dimension": "Urgencia", "text": "Los cambios de última hora me paralizan durante varios minutos.", "reverse": true },
+  { "id": 6, "dimension": "Estrés laboral", "text": "Mantengo un ritmo sostenible incluso en semanas de cierre o alta demanda.", "reverse": false },
+  { "id": 7, "dimension": "Sobrecarga", "text": "Divido problemas grandes en pasos pequeños para avanzar con claridad.", "reverse": false },
+  { "id": 8, "dimension": "Urgencia", "text": "Cuando todo parece urgente, verifico qué tiene mayor impacto antes de empezar.", "reverse": false },
+  { "id": 9, "dimension": "Estrés laboral", "text": "La presión del reloj me lleva a omitir pasos importantes de verificación.", "reverse": true },
+  { "id": 10, "dimension": "Sobrecarga", "text": "Logro recuperar el foco rápidamente después de atender una interrupción.", "reverse": false }
+]

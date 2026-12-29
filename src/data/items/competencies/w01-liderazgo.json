@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Acompañamiento", "text": "Un colaborador nuevo comete errores repetidos en el cierre diario de caja. ¿Cómo actúas?", "options": [
+    { "label": "Le envío una amonestación formal sin conversar antes.", "score": 1 },
+    { "label": "Reviso el cierre con él en 15 minutos, identifico dónde se confunde y acordamos una lista de chequeo.", "score": 4 },
+    { "label": "Hago el cierre yo mismo para evitar problemas.", "score": 2 },
+    { "label": "Espero a fin de mes para ver si mejora solo.", "score": 1 }
+  ]},
+  { "id": 2, "dimension": "Retroalimentación", "text": "Debes dar retroalimentación a un integrante con buen desempeño técnico pero trato seco con clientes.", "options": [
+    { "label": "Le digo frente al equipo que debe sonreír más.", "score": 1 },
+    { "label": "Reconozco su rigor técnico en privado y analizamos ejemplos concretos para mejorar la calidez.", "score": 4 },
+    { "label": "Evito tocar el tema para no desmotivarlo.", "score": 1 },
+    { "label": "Le envío un manual de servicio al cliente por correo.", "score": 2 }
+  ]},
+  { "id": 3, "dimension": "Manejo de incidencias", "text": "Dos personas de tu turno tuvieron un roce fuerte antes de abrir atención al público.", "options": [
+    { "label": "Reasigno tareas para que no coincidan de inmediato y converso con ambos por separado tras la apertura.", "score": 4 },
+    { "label": "Les digo que resuelvan sus problemas fuera del trabajo.", "score": 1 },
+    { "label": "Tomo partido por quien lleva más tiempo en la empresa.", "score": 1 },
+    { "label": "Ignoro el incidente si siguen atendiendo.", "score": 2 }
+  ]},
+  { "id": 4, "dimension": "Acompañamiento", "text": "El equipo muestra cansancio tras una semana de inventario extraordinario.", "options": [
+    { "label": "Exijo el mismo ritmo sin reconocer el esfuerzo.", "score": 1 },
+    { "label": "Agradezco el esfuerzo específico, ajusto prioridades de la semana siguiente y doy espacio de recuperación.", "score": 4 },
+    { "label": "Prometo bonos que no están aprobados.", "score": 1 },
+    { "label": "Envío un mensaje genérico de ánimo.", "score": 2 }
+  ]},
+  { "id": 5, "dimension": "Retroalimentación", "text": "Un colaborador propone una mejora operativa que ahorra 20 minutos diarios.", "options": [
+    { "label": "La descarto porque siempre se ha hecho igual.", "score": 1 },
+    { "label": "Validamos la idea en piloto, medimos el resultado y reconocemos su aporte ante el equipo.", "score": 4 },
+    { "label": "La implemento sin mencionar quién la propuso.", "score": 1 },
+    { "label": "Le pido que envíe un informe extenso antes de escucharla.", "score": 2 }
+  ]},
+  { "id": 6, "dimension": "Manejo de incidencias", "text": "Falta un integrante clave por incapacidad imprevista al inicio de la jornada.", "options": [
+    { "label": "Redistribuyo las funciones críticas entre el equipo explicando prioridades y ajusto expectativas del día.", "score": 4 },
+    { "label": "Dejo que cada quien haga lo que pueda.", "score": 1 },
+    { "label": "Cancelo todas las entregas del día.", "score": 1 },
+    { "label": "Asumo todas sus tareas sin delegar nada.", "score": 2 }
+  ]},
+  { "id": 7, "dimension": "Acompañamiento", "text": "Notas que un colaborador con alto potencial está perdiendo motivación.", "options": [
+    { "label": "Agendo una conversación 1:1 para escuchar sus intereses y explorar retos acordes con el negocio.", "score": 4 },
+    { "label": "Aumento su carga operativa para mantenerlo ocupado.", "score": 1 },
+    { "label": "No intervengo mientras cumpla lo mínimo.", "score": 2 },
+    { "label": "Le pregunto por chat si está buscando otro empleo.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Retroalimentación", "text": "Un acuerdo de equipo no se cumplió por falta de claridad en los responsables.", "options": [
+    { "label": "Busco culpables en la reunión semanal.", "score": 1 },
+    { "label": "Asumo mi parte en la claridad de la asignación y definimos responsables y fechas por escrito.", "score": 4 },
+    { "label": "Repito la misma instrucción en voz más alta.", "score": 1 },
+    { "label": "Cambio de tema para evitar incomodidad.", "score": 2 }
+  ]}
+]

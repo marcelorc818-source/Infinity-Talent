@@ -21,14 +21,22 @@ interface RoleMorphShowcaseProps {
 const PAGE_SIZE = 4;
 
 const FALLBACK_AVATARS = [
-  { src: '/images/operario.jpeg', gradient: 'from-[#DBEAFE] to-[#0F766E]/25 text-[#0F766E]' },
-  { src: '/images/logistica.jpeg', gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
-  { src: '/images/miscelanea.jpeg', gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]' },
-  { src: '/images/mesero.jpeg', gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
-  { src: '/images/analista.jpeg', gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
-  { src: '/images/tecnologia.jpeg', gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]' },
-  { src: '/images/gerente.jpeg', gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
-  { src: '/images/ejecutiva.jpeg', gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
+  { src: encodeURI('/images/operario.jpeg'), gradient: 'from-[#DBEAFE] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: encodeURI('/images/logistica.jpeg'), gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
+  { src: encodeURI('/images/miscelanea.jpeg'), gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]' },
+  { src: encodeURI('/images/mesero.jpeg'), gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: encodeURI('/images/analista.jpeg'), gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
+  { src: encodeURI('/images/tecnologia.jpeg'), gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]' },
+  { src: encodeURI('/images/gerente.jpeg'), gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
+  { src: encodeURI('/images/ejecutiva.jpeg'), gradient: 'from-[#FBE1D1] to-[#5D2A1A]/20 text-[#5D2A1A]' },
+  { src: '/images/analista-financiero.jpg', gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: encodeURI('/images/Especialista de Servicio al Cliente.jpeg'), gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: '/images/televentas.jpeg', gradient: 'from-[#DBEAFE] to-[#2563EB]/25 text-[#2563EB]' },
+  { src: encodeURI('/images/mantenimiento.jpeg'), gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]' },
+  { src: encodeURI('/images/mensajero.jpeg'), gradient: 'from-[#FEF3C7] to-[#F59E0B]/25 text-[#B45309]' },
+  { src: encodeURI('/images/disenadora.jpeg'), gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]' },
+  { src: encodeURI('/images/salud.jpeg'), gradient: 'from-[#CCFBF1] to-[#0F766E]/25 text-[#0F766E]' },
+  { src: encodeURI('/images/Ingeniero de Software.jpg'), gradient: 'from-[#EDE9FE] to-[#6D28D9]/25 text-[#6D28D9]' },
 ];
 
 function normalizeText(value: string): string {

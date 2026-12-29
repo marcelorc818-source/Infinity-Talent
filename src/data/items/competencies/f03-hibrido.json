@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Autonomía", "text": "Trabajas desde casa sin supervisión directa durante la mañana y terminas tus tareas principales antes de lo previsto.", "options": [
+    { "label": "Me desconecto sin avisar hasta la tarde.", "score": 1 },
+    { "label": "Actualizo el estado en el tablero del equipo, adelanto pendientes prioritarios y quedo disponible.", "score": 4 },
+    { "label": "Espero a que alguien me escriba para preguntar.", "score": 2 },
+    { "label": "Dejo las tareas sin marcar como completadas.", "score": 1 }
+  ]},
+  { "id": 2, "dimension": "Comunicación asíncrona", "text": "Necesitas una aprobación de un colega en otro horario para avanzar con un entregable.", "options": [
+    { "label": "Le envío un mensaje que dice solo 'Hola' y espero respuesta.", "score": 1 },
+    { "label": "Envío el contexto completo, el enlace al archivo, la pregunta específica y la fecha límite en un solo mensaje.", "score": 4 },
+    { "label": "Lo llamo 5 veces seguidas sin dejar mensaje.", "score": 1 },
+    { "label": "Aplazo el trabajo sin avisar.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Gestión del tiempo", "text": "En modalidad híbrida, las notificaciones constantes del chat interrumpen tu concentración en un análisis complejo.", "options": [
+    { "label": "Respondo cada mensaje al segundo aunque no termine el análisis.", "score": 2 },
+    { "label": "Bloqueo 60 minutos de foco en el calendario, aviso al equipo y reviso mensajes al cerrar el bloque.", "score": 4 },
+    { "label": "Apago la computadora todo el día.", "score": 1 },
+    { "label": "Trabajo de madrugada sin coordinar con nadie.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Autonomía", "text": "Surge una duda operativa mientras trabajas remoto y el manual no la cubre.", "options": [
+    { "label": "Detengo todo el día hasta que alguien me llame.", "score": 1 },
+    { "label": "Investigo casos similares, documento 2 opciones y consulto de forma concreta a quien corresponde.", "score": 4 },
+    { "label": "Improviso sin dejar registro.", "score": 1 },
+    { "label": "Cambio de tarea sin avisar del bloqueo.", "score": 2 }
+  ]},
+  { "id": 5, "dimension": "Comunicación asíncrona", "text": "Al finalizar una reunión virtual híbrida, quedaron 4 acuerdos clave.", "options": [
+    { "label": "Confío en que todos los recordarán.", "score": 1 },
+    { "label": "Publico un resumen breve con responsables y fechas en el canal compartido.", "score": 4 },
+    { "label": "Anoto los acuerdos solo en mi cuaderno personal.", "score": 2 },
+    { "label": "Envío un audio de 8 minutos sin resumen escrito.", "score": 2 }
+  ]},
+  { "id": 6, "dimension": "Gestión del tiempo", "text": "Tienes días presenciales en oficina y días remotos en la misma semana.", "options": [
+    { "label": "Dejo las reuniones de coordinación para los días presenciales y el trabajo profundo para los días remotos.", "score": 4 },
+    { "label": "No planifico qué hacer en cada día.", "score": 1 },
+    { "label": "Hago exactamente lo mismo sin aprovechar la presencialidad.", "score": 2 },
+    { "label": "Evito asistir los días presenciales sin aviso.", "score": 1 }
+  ]},
+  { "id": 7, "dimension": "Autonomía", "text": "Notas que una entrega remota tomará 3 horas más de lo estimado.", "options": [
+    { "label": "Espero a que venza el plazo para avisar.", "score": 1 },
+    { "label": "Aviso con anticipación proponiendo nueva hora realista o ajuste de alcance.", "score": 4 },
+    { "label": "Entrego incompleto sin decir nada.", "score": 1 },
+    { "label": "Culpo a la conexión de internet.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Comunicación asíncrona", "text": "Un compañero remoto envía un mensaje escrito que suena algo seco.", "options": [
+    { "label": "Asumo que está molesto conmigo y respondo igual.", "score": 1 },
+    { "label": "Asumo buena intención, confirmo el punto por escrito o propongo una llamada breve de 3 minutos si hay duda.", "score": 4 },
+    { "label": "Lo ignoro todo el día.", "score": 1 },
+    { "label": "Reenvío el mensaje a otros colegas para comentarlo.", "score": 1 }
+  ]}
+]

@@ -1,0 +1,18 @@
+{
+  "A": { "name": "Afectuosidad", "low": "Reservado y objetivo en el trato.", "medium": "Trato cordial y equilibrado.", "high": "Cálido, cercano y orientado a personas." },
+  "B": { "name": "Razonamiento", "low": "Enfoque práctico y concreto.", "medium": "Análisis funcional equilibrado.", "high": "Alta agilidad conceptual y lógica." },
+  "C": { "name": "Estabilidad", "low": "Sensible ante imprevistos.", "medium": "Equilibrio emocional habitual.", "high": "Alta serenidad bajo presión." },
+  "E": { "name": "Dominancia", "low": "Conciliador y receptivo.", "medium": "Firmeza oportuna.", "high": "Asertivo, directo y persuasivo." },
+  "F": { "name": "Animación", "low": "Serio y reflexivo.", "medium": "Expresividad moderada.", "high": "Entusiasta, dinámico y expresivo." },
+  "G": { "name": "Reglas", "low": "Flexible ante normas.", "medium": "Cumplimiento razonable.", "high": "Metódico y apegado a estándares." },
+  "H": { "name": "Atrevimiento", "low": "Cauteloso en entornos nuevos.", "medium": "Desenvoltura equilibrada.", "high": "Seguro e iniciativa social alta." },
+  "I": { "name": "Sensibilidad", "low": "Pragmático y centrado en hechos.", "medium": "Balance entre datos y empatía.", "high": "Empático y atento al impacto humano." },
+  "L": { "name": "Vigilancia", "low": "Confiado y abierto.", "medium": "Prudencia saludable.", "high": "Cauteloso y verificador de riesgos." },
+  "M": { "name": "Abstracción", "low": "Práctico y realista.", "medium": "Combina visión y ejecución.", "high": "Imaginativo y conceptual." },
+  "N": { "name": "Privacidad", "low": "Espontáneo y directo.", "medium": "Discreción equilibrada.", "high": "Diplomático y reservado." },
+  "O": { "name": "Aprensión", "low": "Seguro y despreocupado.", "medium": "Autocrítica constructiva.", "high": "Autoexigente y preventivo." },
+  "Q1": { "name": "Apertura al cambio", "low": "Valora métodos probados.", "medium": "Adopta mejoras graduales.", "high": "Innovador y abierto al cambio." },
+  "Q2": { "name": "Autosuficiencia", "low": "Orientado al trabajo grupal.", "medium": "Alterna equipo y autonomía.", "high": "Altamente autónomo." },
+  "Q3": { "name": "Perfeccionismo", "low": "Espontáneo y adaptable.", "medium": "Orden funcional.", "high": "Disciplinado y perfeccionista." },
+  "Q4": { "name": "Tensión", "low": "Paciente y sereno.", "medium": "Nivel de energía equilibrado.", "high": "Orientado a la urgencia y ritmo rápido." }
+}

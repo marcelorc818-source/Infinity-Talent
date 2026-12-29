@@ -15,7 +15,17 @@ import {
   formatCostaRicaDate,
   generateUniqueSessionCode,
 } from './utils/sessionStorage';
-import { scoreBigFiveAnswers } from './utils/scoringEngine';
+import {
+  AptitudeCode,
+  CompetencyCode,
+  PersonalityCode,
+  scoreAptitudeModule,
+  scoreBigFiveAnswers,
+  scoreCompetencyModule,
+  scoreP08Module,
+  scorePersonalityModule,
+} from './utils/scoringEngine';
+import { scoreDiscAnswers } from './utils/discScorer';
 import { Onboarding3D } from './views/Onboarding3D';
 import { PrivacyPolicy } from './views/PrivacyPolicy';
 import { BrandIdentity } from './views/BrandIdentity';
@@ -68,6 +78,44 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
+class PortalErrorBoundary extends React.Component<
+  { children: React.ReactNode; onBack: () => void },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode; onBack: () => void }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-[#070b14] text-white flex items-center justify-center p-6">
+          <div className="max-w-lg w-full rounded-2xl bg-[#121826] border border-red-400/30 p-6 space-y-4">
+            <h2 className="font-serif text-xl text-white">Error al cargar el Portal del Participante</h2>
+            <p className="font-code text-xs text-red-300 bg-black/30 p-3 rounded-lg break-words">
+              {this.state.error.message}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                this.setState({ error: null });
+                this.props.onBack();
+              }}
+              className="px-5 py-2.5 rounded-full bg-[#2dd4bf] text-[#0b0e14] font-sans text-sm font-semibold cursor-pointer"
+            >
+              Volver al Dashboard
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const initial = parseInitialRoute();
   const [route, setRoute] = useState<AppRoute>(initial.route);
@@ -97,6 +145,32 @@ export default function App() {
       }));
     return [...customLegacy, ...INITIAL_PROFILES];
   });
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('infinity-theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle('light', theme === 'light');
+    root.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('infinity-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+    window.dispatchEvent(new CustomEvent('infinity-theme-changed'));
+  }, [theme]);
+
+  useEffect(() => {
+    const onToggle = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    window.addEventListener('infinity-toggle-theme', onToggle);
+    return () => window.removeEventListener('infinity-toggle-theme', onToggle);
+  }, []);
+
   const [sessions, setSessions] = useState<EvaluationSession[]>(() => {
     const savedV2 = loadJson<EvaluationSession[] | null>(
       STORAGE_SESSIONS_KEY,
@@ -197,12 +271,16 @@ export default function App() {
     modules,
     validity,
     extendedTime,
+    timeMode,
+    timeLimitMinutes,
   }: {
     profileName: string;
     alias: string;
     modules: string[];
     validity: string;
     extendedTime: boolean;
+    timeMode?: 'open' | 'stopwatch' | 'strict';
+    timeLimitMinutes?: number;
   }): string => {
     const code = generateUniqueSessionCode(sessions.map((s) => s.code));
     const hasAi = modules.some(
@@ -228,6 +306,8 @@ export default function App() {
       modules,
       validity,
       extendedTime,
+      timeMode: timeMode ?? 'open',
+      timeLimitMinutes,
       aiMode: hasAi ? 'IA autorizada' : 'Autónoma',
       executiveSummary: `Invitación generada para ${profileName} con ${modules.length} módulos asignados (${modules.join(', ')}). Aún no registra respuestas completadas; una vez iniciada la sesión se actualizarán automáticamente las bandas descriptivas y la comparación frente al nivel esperado del puesto.`,
       sequenceSummary: 'Invitación emitida en demostración · Pendiente de inicio por participante.',
@@ -345,7 +425,13 @@ export default function App() {
   const handleCompleteParticipant = (
     code: string,
     answers: Record<string, number>,
-    incidentNote?: string
+    incidentNote?: string,
+    tabSwitches = 0,
+    timing?: {
+      startedAt: string;
+      completedAt: string;
+      actualDuration: string;
+    }
   ) => {
     const answerValues = Object.values(answers);
     const answeredCount = answerValues.length;
@@ -356,6 +442,7 @@ export default function App() {
     const baseScore = Math.min(5, Math.max(1, Number((2.6 + avgOption * 0.65).toFixed(1))));
 
     const bigFive = scoreBigFiveAnswers(answers);
+    const disc = scoreDiscAnswers(answers);
     const bigFiveDims = bigFive
       ? [
           bigFive.dimensions.A.scale5,
@@ -374,10 +461,45 @@ export default function App() {
         const updatedMetrics = s.moduleMetrics.map((m, idx) => {
           if (!m.pending) return m;
           const isP01 = m.code === 'P01' && bigFive !== null;
+          const isDisc = (m.code === 'P02' || m.code === 'DISC') && disc !== null;
+          const persRes =
+            m.code === 'P03' ||
+            m.code === 'P04' ||
+            m.code === 'P05' ||
+            m.code === 'P06' ||
+            m.code === 'P07'
+              ? scorePersonalityModule(m.code as PersonalityCode, answers)
+              : null;
+          const aptRes =
+            m.code === 'C01' || m.code === 'C02' || m.code === 'C03' || m.code === 'C04' || m.code === 'C05'
+              ? scoreAptitudeModule(m.code as AptitudeCode, answers)
+              : null;
+          const compRes =
+            m.code === 'W01' ||
+            m.code === 'W02' ||
+            m.code === 'W03' ||
+            m.code === 'W04' ||
+            m.code === 'W05' ||
+            m.code === 'F01' ||
+            m.code === 'F02' ||
+            m.code === 'F03'
+              ? scoreCompetencyModule(m.code as CompetencyCode, answers)
+              : null;
+          const p08Res = m.code === 'P08' ? scoreP08Module(answers) : null;
           const offset = ((idx % 3) - 1) * 0.2;
           const realScore = isP01
             ? bigFive.overallScale5
-            : Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
+            : isDisc
+              ? disc.overallScale5
+              : p08Res
+                ? p08Res.scale5
+                : persRes
+                ? persRes.scale5
+                : aptRes
+                  ? aptRes.scale5
+                  : compRes
+                    ? compRes.scale5
+                    : Math.min(5, Math.max(1, Number((baseScore + offset).toFixed(1))));
           const pct = Math.round((realScore / 5) * 100);
           return {
             ...m,
@@ -392,8 +514,18 @@ export default function App() {
                   ? ('Adecuado / Esperado' as const)
                   : ('Básico / En desarrollo' as const),
             practicalInterpretation: isP01
-              ? `IPIP Big Five (50 ítems): E ${bigFive.dimensions.E.scale5}, A ${bigFive.dimensions.A.scale5}, C ${bigFive.dimensions.C.scale5}, N ${bigFive.dimensions.N.scale5}, O ${bigFive.dimensions.O.scale5}.`
-              : 'Módulo completado; resultado descriptivo calculado a partir de las respuestas registradas.',
+              ? `IPIP Big Five (50 ítems · facetas ${bigFive.dimensions.C.facets.slice(0, 3).join(', ')}): E ${bigFive.dimensions.E.scale5}, A ${bigFive.dimensions.A.scale5}, C ${bigFive.dimensions.C.scale5}, N ${bigFive.dimensions.N.scale5}, O ${bigFive.dimensions.O.scale5}. ${bigFive.dimensions.C.workStyle}`
+              : isDisc
+                ? `Libre-DISC (${disc.referenceTag} · estilo ${disc.dominantStyle}): ${disc.dimensions[disc.dominantStyle].summary} Fortaleza clave: ${disc.dimensions[disc.dominantStyle].strength}`
+                : p08Res
+                  ? p08Res.summary
+                  : persRes
+                  ? `${persRes.name} (${persRes.tag}): ${persRes.summary} Fortaleza: ${persRes.strength} Desarrollo: ${persRes.development}`
+                  : aptRes
+                    ? `${aptRes.name} (${aptRes.correctCount}/${aptRes.totalCount} aciertos · ${aptRes.percentage}%): ${aptRes.summary} Sugerencia: ${aptRes.recommendation}`
+                    : compRes
+                      ? `${compRes.name} (${compRes.tag}): ${compRes.summary} Sugerencia: ${compRes.recommendation}`
+                      : 'Módulo completado; resultado descriptivo calculado a partir de las respuestas registradas.',
           };
         });
         const updatedRadarValues = s.radarValues.map((v, idx) => {
@@ -407,6 +539,9 @@ export default function App() {
         return {
           ...s,
           dateLabel: formatCostaRicaDate(),
+          startedAt: timing?.startedAt ?? s.startedAt,
+          completedAt: timing?.completedAt ?? s.completedAt,
+          actualDuration: timing?.actualDuration ?? s.actualDuration,
           status: incidentNote ? 'Revisión' : 'Completada',
           shieldSummary: incidentNote
             ? 'Incidencias por contextualizar'
@@ -415,7 +550,7 @@ export default function App() {
             ? 'Por contextualizar'
             : 'Contexto documentado',
           participantNote: incidentNote ? `«${incidentNote}»` : s.participantNote,
-          sequenceSummary: `Sesión demo finalizada · ${answeredCount} reactivos respondidos.`,
+          sequenceSummary: `Sesión finalizada · ${answeredCount} reactivos respondidos · Salidas de pestaña: ${tabSwitches}.`,
           executiveSummary: `Batería completada al 100% (${updatedMetrics.length} de ${updatedMetrics.length} módulos aplicados) para ${s.profileName}. Los resultados descriptivos están disponibles para revisión humana y acompañamiento formativo${incidentNote ? ', considerando la nota técnica reportada en Shield' : ''}.`,
           radarValues: updatedRadarValues,
           moduleMetrics: updatedMetrics,
@@ -479,15 +614,17 @@ export default function App() {
         );
       case 'future':
         return (
-          <InfinityFuture
-            profiles={profiles}
-            inOrgMode={inOrgMode}
-            onNavigate={navigate}
-            onConfigureFutureBattery={(profileName, modules) => {
-              setWizardPreset({ profileName, modules });
-              navigate('wizard');
-            }}
-          />
+          <PortalErrorBoundary onBack={() => navigate('dashboard')}>
+            <InfinityFuture
+              profiles={profiles}
+              inOrgMode={inOrgMode}
+              onNavigate={navigate}
+              onConfigureFutureBattery={(profileName, modules) => {
+                setWizardPreset({ profileName, modules });
+                navigate('wizard');
+              }}
+            />
+          </PortalErrorBoundary>
         );
       case 'profiles':
         return (
@@ -536,7 +673,16 @@ export default function App() {
             initialModules={wizardPreset.modules}
             onCreateSession={createDemoSession}
             onLaunchParticipant={(code) => {
+              console.log('[Infinity Debug] Launching participant with code:', code);
               setParticipantCode(code);
+              if (typeof window !== 'undefined') {
+                window.history.pushState(
+                  {},
+                  '',
+                  `/?codigo=${encodeURIComponent(code)}#participant`
+                );
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              }
               navigate('participant');
             }}
             onNavigate={navigate}
@@ -556,14 +702,16 @@ export default function App() {
         );
       case 'participant':
         return (
-          <ParticipantPortal
-            sessions={sessions}
-            initialCode={participantCode}
-            onCompleteSession={handleCompleteParticipant}
-            onActiveAssessmentChange={setIsParticipantTesting}
-            onNavigate={navigate}
-            onToast={showToast}
-          />
+          <PortalErrorBoundary onBack={() => navigate('dashboard')}>
+            <ParticipantPortal
+              sessions={sessions}
+              initialCode={participantCode}
+              onCompleteSession={handleCompleteParticipant}
+              onActiveAssessmentChange={setIsParticipantTesting}
+              onNavigate={navigate}
+              onToast={showToast}
+            />
+          </PortalErrorBoundary>
         );
       default:
         return (
@@ -610,6 +758,55 @@ export default function App() {
           className="absolute bottom-1/4 -left-1/4 w-[150%] h-[1.5px] bg-gradient-to-r from-transparent via-[#a78bfa]/25 to-transparent rotate-[10deg] blur-[1px]"
           style={{ animation: 'marqueeLeft 28s linear infinite' }}
         />
+      </div>
+
+      {/* Líneas diagonales/orbitales de fondo con movimiento ambiental lento */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none motion-reduce:hidden"
+      >
+        <svg
+          viewBox="0 0 1440 900"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full"
+        >
+          <g style={{ transformOrigin: '50% 50%', animation: 'tealLineSwing 22s ease-in-out infinite alternate' }}>
+            <path
+              d="M -120 720 Q 520 340 1560 160"
+              fill="none"
+              stroke="rgba(45, 212, 191, 0.14)"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M -120 720 Q 520 340 1560 160"
+              fill="none"
+              stroke="rgba(45, 212, 191, 0.55)"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="18 82"
+              style={{ animation: 'dashPulse 14s linear infinite' }}
+            />
+          </g>
+          <g style={{ transformOrigin: '50% 50%', animation: 'violetLineFloat 28s ease-in-out infinite alternate' }}>
+            <path
+              d="M -100 220 Q 740 540 1540 760"
+              fill="none"
+              stroke="rgba(139, 92, 246, 0.14)"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M -100 220 Q 740 540 1540 760"
+              fill="none"
+              stroke="rgba(167, 139, 250, 0.5)"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="14 86"
+              style={{ animation: 'dashPulse 18s linear infinite reverse' }}
+            />
+          </g>
+        </svg>
       </div>
 
       {/* Marca de agua gigante en movimiento sutil (estilo Infinity DJ) */}

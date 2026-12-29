@@ -35,14 +35,16 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onNavigate }) => {
           </p>
         </section>
 
-        <section className="group bg-warning-container/60 border border-warning/30 rounded-xl p-5 flex items-start gap-3.5">
-          <AnimatedBrandIcon name="review" size="sm" animated={false} />
+        <section className="group bg-[#0d1926]/80 border border-teal-400/25 rounded-2xl p-5 flex items-start gap-3.5 backdrop-blur-md">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-600 border-t border-white/35 shadow-lg shadow-teal-500/25 flex items-center justify-center shrink-0">
+            <AnimatedBrandIcon name="info" size="xs" animated={false} />
+          </div>
           <div className="flex flex-col gap-1">
-            <h2 className="font-title text-base font-semibold text-on-warning-container">
-              Aviso sobre estado de desarrollo
+            <h2 className="font-title text-base font-semibold text-teal-300">
+              Plataforma en evolución continua · Modo demostración
             </h2>
-            <p className="font-body text-sm leading-6 text-on-warning-container">
-              Infinity Talent by Novanty CR se encuentra en desarrollo activo. No se presentan sellos de certificación legal ni se afirma cumplimiento normativo verificado por terceros en esta etapa. Todo el entorno actual opera con datos ficticios de demostración.
+            <p className="font-body text-sm leading-6 text-slate-300">
+              Infinity Talent by Novanty CR se actualiza constantemente para incorporar nuevas funcionalidades y mejoras de experiencia. Este entorno opera con datos ficticios de demostración para que explores la plataforma con total tranquilidad.
             </p>
           </div>
         </section>

@@ -1,0 +1,50 @@
+[
+  { "id": 1, "dimension": "Desaprender hábitos", "text": "Cuando la empresa cambia una herramienta que usaste por años, ¿cómo reaccionas?", "options": [
+    { "label": "Sigo usando el método anterior a escondidas.", "score": 1 },
+    { "label": "Dedico tiempo a aprender la nueva herramienta, anoto dudas y comparto atajos útiles.", "score": 4 },
+    { "label": "Me quejo en cada reunión de que antes era mejor.", "score": 1 },
+    { "label": "Espero a que alguien más haga esa parte por mí.", "score": 1 }
+  ]},
+  { "id": 2, "dimension": "Adopción", "text": "Se lanza un nuevo flujo digital para reportar incidencias.", "options": [
+    { "label": "Lo pruebo desde el primer día y reporto si algún campo no es claro.", "score": 4 },
+    { "label": "Sigo enviando reportes por papel hasta que me obliguen.", "score": 1 },
+    { "label": "Lo uso solo cuando me supervisan.", "score": 2 },
+    { "label": "Dejo de reportar incidencias.", "score": 1 }
+  ]},
+  { "id": 3, "dimension": "Aprendizaje continuo", "text": "Te asignan una tarea que requiere una función nueva de hoja de cálculo que no dominas.", "options": [
+    { "label": "Digo que no es parte de mi perfil y la devuelvo.", "score": 1 },
+    { "label": "Busco una guía rápida, practico con un ejemplo y valido el resultado.", "score": 4 },
+    { "label": "La hago manualmente aunque tarde 5 horas más.", "score": 2 },
+    { "label": "Copio datos al azar.", "score": 1 }
+  ]},
+  { "id": 4, "dimension": "Desaprender hábitos", "text": "Un cliente sugiere una forma más ágil de recibir sus reportes.", "options": [
+    { "label": "Le digo que nuestro formato es inamovible.", "score": 1 },
+    { "label": "Evalúo si es viable sin afectar controles y adapto la entrega.", "score": 4 },
+    { "label": "Ignoro la sugerencia.", "score": 1 },
+    { "label": "Cambio todo sin avisar a mi equipo.", "score": 2 }
+  ]},
+  { "id": 5, "dimension": "Adopción", "text": "Recibes retroalimentación de que un hábito tuyo ya no funciona en el nuevo esquema remoto/híbrido.", "options": [
+    { "label": "Ajusto mi rutina y pruebo el nuevo acuerdo durante dos semanas.", "score": 4 },
+    { "label": "Insisto en que así funcionaba antes.", "score": 1 },
+    { "label": "Me molesto y dejo de participar.", "score": 1 },
+    { "label": "Acepto en la reunión pero no cambio nada.", "score": 2 }
+  ]},
+  { "id": 6, "dimension": "Aprendizaje continuo", "text": "Surge una actualización importante en normativa o herramienta del sector.", "options": [
+    { "label": "Espero a que alguien me dé un curso obligatorio.", "score": 2 },
+    { "label": "Reviso los puntos clave y los aplico en mi trabajo semanal.", "score": 4 },
+    { "label": "Asumo que no me afecta.", "score": 1 },
+    { "label": "Pido que otra persona lo haga por mí.", "score": 1 }
+  ]},
+  { "id": 7, "dimension": "Desaprender hábitos", "text": "Cambian las metas del trimestre por una nueva prioridad del negocio.", "options": [
+    { "label": "Reordeno mi plan semanal de inmediato según la nueva prioridad.", "score": 4 },
+    { "label": "Sigo trabajando en las metas viejas porque ya había empezado.", "score": 1 },
+    { "label": "Me paralizo esperando instrucciones detalladas.", "score": 2 },
+    { "label": "Critico el cambio frente a clientes.", "score": 1 }
+  ]},
+  { "id": 8, "dimension": "Adopción", "text": "Un compañero tiene dificultad con una herramienta nueva que tú ya dominas.", "options": [
+    { "label": "Le muestro en 5 minutos cómo usarla con un ejemplo práctico.", "score": 4 },
+    { "label": "Le digo que lea el manual completo.", "score": 2 },
+    { "label": "Hago su trabajo sin enseñarle.", "score": 2 },
+    { "label": "Me burlo de su lentitud.", "score": 1 }
+  ]}
+]

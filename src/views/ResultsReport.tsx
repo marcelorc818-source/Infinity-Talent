@@ -24,6 +24,7 @@ import {
 } from '../types/infinity';
 import { ASSESSMENT_MODULES } from '../data/infinityData';
 import { BrandMark } from '../components/BrandMark';
+import { HomePanelButton } from '../components/HomePanelButton';
 import { RadarChart } from '../components/Charts';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 
@@ -530,14 +531,7 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
               aria-label="Ubicación actual"
               className="flex items-center gap-1.5 text-sm min-w-0"
             >
-              <button
-                type="button"
-                onClick={() => onNavigate('dashboard')}
-                className="group inline-flex items-center gap-1.5 min-h-[36px] px-2.5 rounded-md border border-outline-subtle bg-surface text-on-surface hover:border-primary hover:text-primary transition-colors font-label text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <AnimatedBrandIcon name="home" size="xs" animated={false} />
-                <span>Inicio / Panel</span>
-              </button>
+              <HomePanelButton onClick={() => onNavigate('dashboard')} />
               <ChevronRight
                 className="w-4 h-4 text-outline shrink-0"
                 aria-hidden="true"
@@ -577,7 +571,95 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
       </header>
 
       {/* Main Centered Report Container */}
-      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6 anim-enter">
+      <main className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6 anim-enter print:pb-16">
+        {/* Encabezado ejecutivo exclusivo para impresión / PDF */}
+        <section className="hidden print:block border-b-2 border-[#0d9488] pb-4 mb-2">
+          <div className="flex items-center justify-between gap-4 mb-3">
+            <span className="font-serif text-2xl font-bold bg-gradient-to-r from-[#0d9488] via-[#0891b2] to-[#4f46e5] bg-clip-text text-transparent">
+              ∞ Infinity Talent
+            </span>
+            <span className="px-3 py-1 rounded-full border border-[#0d9488]/40 bg-[#f0fdfa] text-[#0d9488] font-sans text-xs font-semibold">
+              Evaluación orientativa y de desarrollo
+            </span>
+          </div>
+          <h1 className="font-serif text-2xl font-bold text-[#0f172a] mb-3">
+            Informe Descriptivo de Evaluación
+          </h1>
+          <div className="grid grid-cols-4 gap-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl p-3 text-xs">
+            <div>
+              <span className="block text-[#64748b] uppercase text-[10px]">Puesto evaluado</span>
+              <strong className="text-[#0f172a] font-semibold">{session.profileName}</strong>
+            </div>
+            <div>
+              <span className="block text-[#64748b] uppercase text-[10px]">Código</span>
+              <strong className="font-code text-[#0f172a] font-semibold">{session.code}</strong>
+            </div>
+            <div>
+              <span className="block text-[#64748b] uppercase text-[10px]">Estado</span>
+              <strong className="text-[#0f172a] font-semibold">{session.status}</strong>
+            </div>
+            <div>
+              <span className="block text-[#64748b] uppercase text-[10px]">Fecha de emisión</span>
+              <strong className="text-[#0f172a] font-semibold">{session.dateLabel}</strong>
+            </div>
+          </div>
+          {(session.startedAt || session.completedAt || session.actualDuration) && (
+            <div className="mt-2 grid grid-cols-3 gap-3 bg-[#f8fafc] border border-[#e2e8f0] rounded-xl px-3 py-2 text-[11px]">
+              <div>
+                <span className="block text-[#64748b] uppercase text-[9px]">Inicio</span>
+                <span className="font-code text-[#0f172a]">
+                  {session.startedAt
+                    ? new Date(session.startedAt).toLocaleString('es-CR', {
+                        dateStyle: 'short',
+                        timeStyle: 'medium',
+                      })
+                    : '—'}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[#64748b] uppercase text-[9px]">Finalización</span>
+                <span className="font-code text-[#0f172a]">
+                  {session.completedAt
+                    ? new Date(session.completedAt).toLocaleString('es-CR', {
+                        dateStyle: 'short',
+                        timeStyle: 'medium',
+                      })
+                    : '—'}
+                </span>
+              </div>
+              <div>
+                <span className="block text-[#64748b] uppercase text-[9px]">Duración real</span>
+                <span className="font-code text-[#0f172a] font-semibold">
+                  {session.actualDuration ?? '—'}
+                </span>
+                {session.timeMode && (
+                  <span className="block text-[9px] text-[#64748b]">
+                    {session.timeMode === 'open'
+                      ? 'Abierto'
+                      : session.timeMode === 'stopwatch'
+                        ? 'Cronómetro'
+                        : `Límite ${session.timeLimitMinutes ?? ''} min`}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Pie de página fijo en todas las hojas del PDF */}
+        <footer className="hidden print:flex fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-2.5 items-center justify-between text-[10px] text-[#64748b]">
+          <div>
+            <span className="font-semibold text-[#0f172a]">Infinity Talent by Novanty CR · </span>
+            <span className="font-semibold text-[#0d9488]">Por Andrey Rodríguez</span>
+            <span className="block text-[9px] text-[#64748b]">
+              Diseñado en Costa Rica · © 2026 Novanty CR.
+            </span>
+          </div>
+          <div className="text-right">
+            <span className="block font-semibold text-[#0f172a]">{session.profileName}</span>
+            <span className="font-code">{session.code}</span>
+          </div>
+        </footer>
         {/* Status Banner — Dynamically aligned with real module completion */}
         <section
           aria-label="Estado del informe"
@@ -606,6 +688,42 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
               >
                 {statusBanner.title}
               </span>
+              {(session.startedAt || session.completedAt || session.actualDuration) && (
+                <div className="w-full flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-on-night-navy/70 font-code mt-0.5 print:hidden">
+                  {session.startedAt && (
+                    <span>
+                      Inicio:{' '}
+                      {new Date(session.startedAt).toLocaleString('es-CR', {
+                        dateStyle: 'short',
+                        timeStyle: 'medium',
+                      })}
+                    </span>
+                  )}
+                  {session.completedAt && (
+                    <span>
+                      Fin:{' '}
+                      {new Date(session.completedAt).toLocaleString('es-CR', {
+                        dateStyle: 'short',
+                        timeStyle: 'medium',
+                      })}
+                    </span>
+                  )}
+                  {session.actualDuration && (
+                    <span>
+                      Duración: {session.actualDuration}
+                      {session.timeMode
+                        ? ` (${
+                            session.timeMode === 'open'
+                              ? 'Abierto'
+                              : session.timeMode === 'stopwatch'
+                                ? 'Cronómetro'
+                                : `Límite ${session.timeLimitMinutes ?? ''} min`
+                          })`
+                        : ''}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
             <p className="font-body text-sm text-on-night-navy/90">
               {statusBanner.subtitle}
@@ -1475,6 +1593,16 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
           </form>
         </section>
         )}
+
+        <section
+          aria-label="Nota metodológica"
+          className="bg-surface-card border border-outline-subtle rounded-xl p-4 sm:p-5 text-xs text-text-secondary leading-5 print:border-slate-300 print:bg-slate-50 print:text-slate-700"
+        >
+          <p>
+            <strong className="text-on-surface print:text-slate-900">Nota metodológica:</strong>{' '}
+            Este informe constituye un insumo técnico de apoyo para profesionales en gestión de talento y entrevistadores. Permite alinear tendencias de competencias, perfiles y oportunidades de desarrollo, sin sustituir el criterio humano en la toma de decisiones. Procesamiento alineado con los principios de la Ley N.° 8968 de Costa Rica.
+          </p>
+        </section>
       </main>
     </div>
   );

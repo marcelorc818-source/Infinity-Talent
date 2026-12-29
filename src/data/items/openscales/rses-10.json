@@ -1,0 +1,12 @@
+[
+  { "id": 1, "dimension": "RSES", "text": "Siento que soy una persona valiosa, al menos en igual medida que los demás.", "reverse": false },
+  { "id": 2, "dimension": "RSES", "text": "Siento que tengo varias cualidades positivas.", "reverse": false },
+  { "id": 3, "dimension": "RSES", "text": "En general, tiendo a sentir que soy un fracaso.", "reverse": true },
+  { "id": 4, "dimension": "RSES", "text": "Soy capaz de hacer las cosas tan bien como la mayoría de las personas.", "reverse": false },
+  { "id": 5, "dimension": "RSES", "text": "Siento que no tengo mucho de lo cual sentirme orgulloso/a.", "reverse": true },
+  { "id": 6, "dimension": "RSES", "text": "Tengo una actitud positiva hacia mí mismo/a.", "reverse": false },
+  { "id": 7, "dimension": "RSES", "text": "En conjunto, estoy satisfecho/a conmigo mismo/a.", "reverse": false },
+  { "id": 8, "dimension": "RSES", "text": "Desearía poder tener más respeto por mí mismo/a.", "reverse": true },
+  { "id": 9, "dimension": "RSES", "text": "A veces me siento verdaderamente inútil.", "reverse": true },
+  { "id": 10, "dimension": "RSES", "text": "A veces pienso que no sirvo para nada.", "reverse": true }
+]

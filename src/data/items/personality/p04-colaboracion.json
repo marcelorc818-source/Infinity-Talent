@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "dimension": "Coordinación de entregas",
+    "text": "Un compañero de otra área se retrasa con un insumo clave para tu entrega de hoy. ¿Qué haces?",
+    "options": [
+      { "label": "Espero a que lo envíe sin decir nada para no presionarlo.", "score": 1 },
+      { "label": "Le envío un correo formal copiando a su jefatura de inmediato.", "score": 2 },
+      { "label": "Le contacto directamente para acordar una hora realista y ver si puedo avanzar en paralelo.", "score": 4 },
+      { "label": "Dejo la tarea para mañana sin avisar al equipo.", "score": 1 }
+    ]
+  },
+  {
+    "id": 2,
+    "dimension": "Escucha activa",
+    "text": "En una reunión, dos colegas discuten sin escucharse sobre cómo organizar un turno. ¿Cómo intervienes?",
+    "options": [
+      { "label": "Impongo mi propia idea para terminar rápido.", "score": 1 },
+      { "label": "Resumo los puntos de ambos y propongo validar qué criterio prioriza el servicio.", "score": 4 },
+      { "label": "Guardo silencio y espero a que se pongan de acuerdo solos.", "score": 2 },
+      { "label": "Apoyo al compañero con el que tengo más afinidad.", "score": 2 }
+    ]
+  },
+  {
+    "id": 3,
+    "dimension": "Resolución de desacuerdos",
+    "text": "Notas que una instrucción reciente contradice lo acordado la semana pasada. ¿Qué haces?",
+    "options": [
+      { "label": "Ejecuto la nueva instrucción sin preguntar aunque genere reprocesos.", "score": 2 },
+      { "label": "Pido una aclaración breve con ejemplos concretos para alinear al equipo.", "score": 4 },
+      { "label": "Sigo haciendo lo de la semana pasada porque ya estaba acordado.", "score": 1 },
+      { "label": "Comento el problema con otros compañeros sin hablar con quien dio la instrucción.", "score": 1 }
+    ]
+  },
+  {
+    "id": 4,
+    "dimension": "Coordinación de entregas",
+    "text": "Terminas tu parte de un proyecto antes de lo previsto y ves que otro integrante está saturado.",
+    "options": [
+      { "label": "Ofrezco apoyo en tareas concretas o revisión para que el equipo cumpla a tiempo.", "score": 4 },
+      { "label": "Me desconecto porque mi parte ya está lista.", "score": 1 },
+      { "label": "Le indico que debería organizarse mejor la próxima vez.", "score": 1 },
+      { "label": "Aviso al coordinador que ya terminé y espero nuevas asignaciones.", "score": 3 }
+    ]
+  },
+  {
+    "id": 5,
+    "dimension": "Escucha activa",
+    "text": "Un compañero nuevo comete un error recurrente en un registro compartido.",
+    "options": [
+      { "label": "Corrijo el registro en silencio cada vez que ocurre.", "score": 2 },
+      { "label": "Le explico con calma cómo funciona el criterio y le comparto una guía breve.", "score": 4 },
+      { "label": "Reporto el error sin hablar primero con él.", "score": 2 },
+      { "label": "Dejo el error para que lo note por su cuenta.", "score": 1 }
+    ]
+  },
+  {
+    "id": 6,
+    "dimension": "Resolución de desacuerdos",
+    "text": "Recibes retroalimentación crítica sobre un informe que preparaste con esfuerzo.",
+    "options": [
+      { "label": "Me pongo a la defensiva y justifico cada decisión.", "score": 1 },
+      { "label": "Escucho los puntos, pido ejemplos específicos y acuerdo ajustes concretos.", "score": 4 },
+      { "label": "Acepto todo sin entender qué debo cambiar.", "score": 2 },
+      { "label": "Ignoro los comentarios si no coinciden con mi criterio.", "score": 1 }
+    ]
+  },
+  {
+    "id": 7,
+    "dimension": "Coordinación de entregas",
+    "text": "Debes ausentarte un día y tienes tareas en curso con fecha límite cercana.",
+    "options": [
+      { "label": "Dejo un resumen claro de estado, archivos y prioridades a quien me cubre.", "score": 4 },
+      { "label": "Aviso solo el mismo día por la mañana.", "score": 1 },
+      { "label": "Intento resolver todo la noche anterior sin documentar nada.", "score": 2 },
+      { "label": "Delego sin explicar el contexto.", "score": 1 }
+    ]
+  },
+  {
+    "id": 8,
+    "dimension": "Escucha activa",
+    "text": "Un cliente interno expresa frustración por un cambio en el proceso que no depende de ti.",
+    "options": [
+      { "label": "Le digo que no es mi responsabilidad y lo derivo sin explicar.", "score": 1 },
+      { "label": "Valido su preocupación, explico el motivo del cambio y le ayudo a canalizar su duda.", "score": 4 },
+      { "label": "Le doy la razón criticando el proceso de la empresa.", "score": 1 },
+      { "label": "Le envío el enlace del manual sin mayor contexto.", "score": 2 }
+    ]
+  }
+]

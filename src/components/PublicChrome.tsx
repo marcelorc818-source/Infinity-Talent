@@ -62,66 +62,105 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
             aria-label="Navegación pública"
             className="hidden md:flex items-center gap-7 text-sm font-normal"
           >
-            <button
-              type="button"
-              onClick={() => onNavigate('catalog')}
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
-                currentRoute === 'catalog'
-                  ? 'text-ink-black font-medium underline underline-offset-4'
-                  : 'text-slate-gray hover:text-ink-black'
-              }`}
-            >
-              Catálogo
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('profiles')}
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
-                currentRoute === 'profiles'
-                  ? 'text-ink-black font-medium underline underline-offset-4'
-                  : 'text-slate-gray hover:text-ink-black'
-              }`}
-            >
-              Perfiles
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('future')}
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
-                currentRoute === 'future'
-                  ? 'text-ink-black font-medium underline underline-offset-4'
-                  : 'text-slate-gray hover:text-ink-black'
-              }`}
-            >
-              Infinity Future
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('privacy')}
-              className={`whitespace-nowrap shrink-0 py-1 transition-colors cursor-pointer ${
-                currentRoute === 'privacy'
-                  ? 'text-ink-black font-medium underline underline-offset-4'
-                  : 'text-slate-gray hover:text-ink-black'
-              }`}
-            >
-              Privacidad
-            </button>
+            {[
+              {
+                label: 'Catálogo',
+                route: 'catalog' as AppRoute,
+                conic: 'conic-gradient(from 0deg, #3b82f6, #6366f1, #818cf8, #3b82f6)',
+                glow: 'group-hover:shadow-[0_0_18px_rgba(59,130,246,0.35)]',
+              },
+              {
+                label: 'Perfiles',
+                route: 'profiles' as AppRoute,
+                conic: 'conic-gradient(from 0deg, #06b6d4, #2dd4bf, #67e8f9, #06b6d4)',
+                glow: 'group-hover:shadow-[0_0_18px_rgba(45,212,191,0.35)]',
+              },
+              {
+                label: 'Infinity Future',
+                route: 'future' as AppRoute,
+                conic: 'conic-gradient(from 0deg, #8b5cf6, #d946ef, #c084fc, #8b5cf6)',
+                glow: 'group-hover:shadow-[0_0_18px_rgba(168,85,247,0.35)]',
+              },
+              {
+                label: 'Privacidad',
+                route: 'privacy' as AppRoute,
+                conic: 'conic-gradient(from 0deg, #10b981, #34d399, #6ee7b7, #10b981)',
+                glow: 'group-hover:shadow-[0_0_18px_rgba(16,185,129,0.3)]',
+              },
+            ].map((item) => {
+              const isActive = currentRoute === item.route;
+              return (
+                <button
+                  key={item.route}
+                  type="button"
+                  onClick={() => onNavigate(item.route)}
+                  className={`relative p-[1.5px] rounded-full overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shrink-0 ${item.glow}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -inset-[100%] animate-[spin_4s_linear_infinite] transition-opacity duration-300 ${
+                      isActive ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'
+                    }`}
+                    style={{ background: item.conic }}
+                  />
+                  <span
+                    className={`relative z-10 inline-flex items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap overflow-hidden transition-all duration-300 ${
+                      isActive
+                        ? 'bg-[#111c33] text-white font-semibold'
+                        : 'bg-[#0b1220]/90 group-hover:bg-[#111c33] text-slate-200 group-hover:text-white'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12"
+                    />
+                    <span className="relative z-10">{item.label}</span>
+                  </span>
+                </button>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('participant')}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full border border-white/25 bg-white/[0.04] text-white hover:bg-white/10 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative p-[1.5px] rounded-full overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_18px_rgba(6,182,212,0.35)] shrink-0"
             >
-              Tengo un código
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-[100%] animate-[spin_4s_linear_infinite]"
+                style={{
+                  background: 'conic-gradient(from 0deg, #06b6d4, #6366f1, #818cf8, #06b6d4)',
+                }}
+              />
+              <span className="relative z-10 inline-flex items-center justify-center bg-[#0b1220]/90 group-hover:bg-[#111c33] rounded-full px-4 py-1.5 text-sm font-semibold text-white whitespace-nowrap overflow-hidden transition-all duration-300">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12"
+                />
+                <span className="relative z-10">Tengo un código</span>
+              </span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('login')}
-              className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 rounded-full bg-[#2dd4bf] text-[#0b0e14] hover:opacity-90 active:scale-[0.98] transition-all duration-200 font-sans text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="relative p-[1.5px] rounded-full overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_20px_rgba(45,212,191,0.35)] hover:shadow-[0_0_26px_rgba(45,212,191,0.55)] shrink-0"
             >
-              Iniciar sesión
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-[100%] animate-[spin_3s_linear_infinite]"
+                style={{
+                  background: 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #ffffff, #2dd4bf)',
+                }}
+              />
+              <span className="relative z-10 inline-flex items-center justify-center bg-gradient-to-r from-teal-400 to-cyan-400 group-hover:from-teal-300 group-hover:to-cyan-300 text-[#071019] font-semibold rounded-full px-5 py-1.5 text-sm whitespace-nowrap overflow-hidden transition-all duration-300">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12"
+                />
+                <span className="relative z-10">Iniciar sesión</span>
+              </span>
             </button>
             <button
               type="button"

@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "dimension": "Correo difícil",
+    "text": "Ejercicio 1 (Muestra de trabajo · IA permitida): Un cliente clave reclama un retraso de 48 h en su entrega. ¿Qué respuesta cumple mejor los 4 criterios de la rúbrica (empatía, causa clara sin culpar, acción inmediata y fecha verificable)?",
+    "options": [
+      { "label": "«Lamentamos el inconveniente. Tuvimos un atraso logístico; su pedido sale mañana antes de las 10:00 a. m. con guía de rastreo.»", "score": 4 },
+      { "label": "«El transporte externo se atrasó, no podemos hacer nada hasta la próxima semana.»", "score": 1 },
+      { "label": "«Recibimos su queja. La estaremos revisando.»", "score": 2 },
+      { "label": "«Su pedido ya debería haber llegado, revise con recepción.»", "score": 1 }
+    ]
+  },
+  {
+    "id": 2,
+    "dimension": "Priorización de tickets",
+    "text": "Ejercicio 2 (Muestra de trabajo · IA permitida): Tienes 3 tickets abiertos: T1 (caída de pagos en línea), T2 (cambio de color en botón) y T3 (consulta de factura). ¿Cuál orden de atención aplica la rúbrica de impacto?",
+    "options": [
+      { "label": "T1 (impacto crítico) → T3 (impacto administrativo) → T2 (mejora visual).", "score": 4 },
+      { "label": "T2 → T3 → T1.", "score": 1 },
+      { "label": "T3 → T2 → T1.", "score": 2 },
+      { "label": "Atender los 3 al mismo tiempo sin cerrar ninguno.", "score": 1 }
+    ]
+  },
+  {
+    "id": 3,
+    "dimension": "Revisión de datos",
+    "text": "Ejercicio 3 (Muestra de trabajo · IA permitida): En una tabla de inventario ves: SKU-10 (Stock: 50, Mínimo: 60), SKU-11 (Stock: 120, Mínimo: 40), SKU-12 (Stock: -4, Mínimo: 10). ¿Qué hallazgo crítico reportas?",
+    "options": [
+      { "label": "SKU-10 bajo mínimo y SKU-12 con stock negativo imposible (-4) que requiere auditoría.", "score": 4 },
+      { "label": "Todo el inventario está correcto.", "score": 1 },
+      { "label": "Solo SKU-11 requiere reposición urgente.", "score": 1 },
+      { "label": "Eliminar SKU-12 sin revisar.", "score": 2 }
+    ]
+  }
+]
