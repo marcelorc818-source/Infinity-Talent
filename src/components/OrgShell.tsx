@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { HomePanelButton } from './HomePanelButton';
-import { Moon, Sun } from 'lucide-react';
 import {
   ChevronRight,
   LogOut,
@@ -9,6 +8,8 @@ import {
 } from 'lucide-react';
 import { AppRoute } from '../types/infinity';
 import { BrandMark } from './BrandMark';
+import { InfinityLogo3D } from './InfinityLogo3D';
+import { SidebarNeuralBg } from './SidebarNeuralBg';
 import { AnimatedBrandIcon, BrandIconName } from './AnimatedBrandIcon';
 import heroTeamImg from '../assets/images/hero_latam_team_1797896594074.jpg';
 
@@ -154,22 +155,6 @@ export const OrgShell: React.FC<OrgShellProps> = ({
     { label: 'Resultados', route: 'results', iconName: 'analytics' },
   ];
 
-  const [isLightMode, setIsLightMode] = useState(() =>
-    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
-  );
-
-  useEffect(() => {
-    const sync = () => {
-      setIsLightMode(document.documentElement.classList.contains('light'));
-    };
-    window.addEventListener('infinity-theme-changed', sync);
-    return () => window.removeEventListener('infinity-theme-changed', sync);
-  }, []);
-
-  const toggleTheme = () => {
-    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
-  };
-
   return (
     <div className="relative min-h-screen w-full flex bg-surface text-on-surface overflow-x-clip">
       <div
@@ -182,17 +167,15 @@ export const OrgShell: React.FC<OrgShellProps> = ({
         className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#0b0e14]/80 via-[#0b0e14]/85 to-[#0b0e14]/95 z-0"
       />
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-64 bg-night-navy text-on-night-navy min-h-screen flex-col justify-between p-4 shrink-0 sticky top-0 h-screen no-print">
-        <div className="flex flex-col gap-6">
+      <aside className="hidden lg:flex relative overflow-hidden w-64 bg-night-navy text-on-night-navy min-h-screen flex-col justify-between p-4 shrink-0 sticky top-0 h-screen no-print">
+        <SidebarNeuralBg />
+        <div className="relative z-10 flex flex-col gap-6">
           <button
             type="button"
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 px-2 py-1 text-left rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-luminous-teal cursor-pointer"
           >
-            <BrandMark variant="dark" width={36} height={21} animated />
-            <span className="font-headline text-base font-bold text-on-night-navy">
-              Infinity Talent
-            </span>
+            <InfinityLogo3D size="sm" showText={true} />
           </button>
 
           <nav aria-label="Menú de organización" className="flex flex-col gap-2">
@@ -200,23 +183,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
               const isActive =
                 item.route === activeRoute && item.label !== 'Talent Shield';
               const theme = getSidebarTheme(item.label, item.route);
-              const [isLightMode, setIsLightMode] = useState(() =>
-    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
-  );
-
-  useEffect(() => {
-    const sync = () => {
-      setIsLightMode(document.documentElement.classList.contains('light'));
-    };
-    window.addEventListener('infinity-theme-changed', sync);
-    return () => window.removeEventListener('infinity-theme-changed', sync);
-  }, []);
-
-  const toggleTheme = () => {
-    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
-  };
-
-  return (
+              return (
                 <button
                   key={item.label}
                   type="button"
@@ -266,7 +233,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
           </nav>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="relative z-10 flex flex-col gap-3">
           <div className="p-3.5 rounded-lg bg-white/10 flex flex-col gap-1">
             <span className="font-label text-xs font-semibold text-luminous-teal">
               Modo demostración
@@ -297,7 +264,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
               className="lg:hidden flex items-center shrink-0 cursor-pointer"
               aria-label="Ir a Inicio / Panel"
             >
-              <BrandMark variant="light" width={30} height={18} animated />
+              <InfinityLogo3D size="sm" showText={false} />
             </button>
 
             {/* Homologous Breadcrumb Navigation */}
@@ -341,15 +308,6 @@ export const OrgShell: React.FC<OrgShellProps> = ({
             </span>
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label={isLightMode ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
-              title={isLightMode ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
-              className="w-10 h-10 rounded-lg border border-outline-subtle bg-surface-card text-on-surface hover:border-teal-400/50 flex items-center justify-center transition-colors cursor-pointer shrink-0"
-            >
-              {isLightMode ? <Moon className="w-4 h-4 text-indigo-500" /> : <Sun className="w-4 h-4 text-amber-300" />}
-            </button>
-            <button
-              type="button"
               onClick={() =>
                 onPrimaryAction ? onPrimaryAction() : onNavigate('wizard')
               }
@@ -373,23 +331,7 @@ export const OrgShell: React.FC<OrgShellProps> = ({
       >
         {mobileTabs.map((tab) => {
           const isActive = tab.route === activeRoute;
-          const [isLightMode, setIsLightMode] = useState(() =>
-    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
-  );
-
-  useEffect(() => {
-    const sync = () => {
-      setIsLightMode(document.documentElement.classList.contains('light'));
-    };
-    window.addEventListener('infinity-theme-changed', sync);
-    return () => window.removeEventListener('infinity-theme-changed', sync);
-  }, []);
-
-  const toggleTheme = () => {
-    window.dispatchEvent(new CustomEvent('infinity-toggle-theme'));
-  };
-
-  return (
+          return (
             <button
               key={tab.route}
               type="button"

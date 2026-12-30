@@ -104,17 +104,33 @@ export const RadarChart: React.FC<RadarChartProps> = ({
 
       <svg
         viewBox="0 0 600 410"
-        className="w-full h-auto overflow-visible"
+        className="w-full h-auto overflow-visible transition-transform duration-500 hover:[transform:perspective(900px)_rotateX(2deg)_rotateY(-2deg)]"
         role="img"
         aria-label={ariaLabel}
       >
         <defs>
-          <linearGradient id="radar-teal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="rgba(45, 212, 191, 0.45)" />
-            <stop offset="100%" stopColor="rgba(14, 165, 233, 0.12)" />
-          </linearGradient>
+          <radialGradient id="radar-teal-radial" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stopColor="rgba(45, 212, 191, 0.25)" />
+            <stop offset="100%" stopColor="rgba(6, 182, 212, 0.08)" />
+          </radialGradient>
+          <radialGradient id="radar-node-teal" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="35%" stopColor="#2dd4bf" />
+            <stop offset="100%" stopColor="#0f766e" />
+          </radialGradient>
+          <radialGradient id="radar-node-amber" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="35%" stopColor="#fbbf24" />
+            <stop offset="100%" stopColor="#b45309" />
+          </radialGradient>
           <filter id="radar-depth" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="rgba(0,0,0,0.45)" />
+          </filter>
+          <filter id="radar-glow-teal" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="5" floodColor="rgba(45,212,191,0.55)" />
+          </filter>
+          <filter id="radar-glow-amber" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="rgba(251,191,36,0.4)" />
           </filter>
         </defs>
 
@@ -160,15 +176,18 @@ export const RadarChart: React.FC<RadarChartProps> = ({
           />
         ))}
 
-        {/* Referencia esperada del puesto */}
+        {/* Referencia esperada del puesto (Ámbar / Dorado vibrante) */}
         {secondaryValues && (
           <>
             <polygon
               points={polygonPoints(secondaryValues)}
-              fill="rgba(96, 165, 250, 0.06)"
-              stroke="#60a5fa"
-              strokeWidth="2"
+              fill="rgba(251, 191, 36, 0.08)"
+              stroke="#fbbf24"
+              strokeWidth="2.5"
               strokeDasharray="6 4"
+              filter="url(#radar-glow-amber)"
+              className="motion-reduce:animate-none"
+              style={{ animation: 'dashPulse 16s linear infinite' }}
             />
             {angles.map((a, i) => {
               const raw = secondaryValues[i] ?? 0;
@@ -178,23 +197,23 @@ export const RadarChart: React.FC<RadarChartProps> = ({
                   key={`pt2-${i}`}
                   cx={cx + vr * Math.cos(a)}
                   cy={cy + vr * Math.sin(a)}
-                  r="3.2"
-                  fill="#0f172a"
-                  stroke="#60a5fa"
-                  strokeWidth="1.8"
+                  r="4"
+                  fill="url(#radar-node-amber)"
+                  stroke="#fbbf24"
+                  strokeWidth="1.5"
                 />
               );
             })}
           </>
         )}
 
-        {/* Resultado actual con gradiente luminoso y glow */}
+        {/* Resultado actual con gradiente radial luminoso y glow 3D */}
         <polygon
           points={polygonPoints(primaryValues, progress)}
-          fill="url(#radar-teal-grad)"
+          fill="url(#radar-teal-radial)"
           stroke="#2dd4bf"
-          strokeWidth="2.5"
-          style={{ filter: 'drop-shadow(0 0 8px rgba(45, 212, 191, 0.55))' }}
+          strokeWidth="3"
+          filter="url(#radar-glow-teal)"
         />
         {angles.map((a, i) => {
           const raw = (primaryValues[i] ?? 0) * progress;

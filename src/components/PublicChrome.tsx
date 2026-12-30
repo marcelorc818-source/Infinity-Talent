@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AppRoute } from '../types/infinity';
 import { BrandMark } from './BrandMark';
+import { InfinityLogo3D } from './InfinityLogo3D';
 import { AnimatedBrandIcon } from './AnimatedBrandIcon';
 
 interface PublicHeaderProps {
@@ -35,8 +36,22 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
   return (
     <>
       {showBanner && (
-        <div className="bg-night-navy text-on-night-navy py-2 px-4 text-center no-print">
-          <p className="font-body text-xs sm:text-sm text-on-night-navy/90">{bannerText}</p>
+        <div className="relative h-8 bg-[#070b14]/95 border-b border-white/10 overflow-hidden flex items-center no-print">
+          <div
+            className="flex whitespace-nowrap text-xs tracking-[0.18em] text-teal-300/80 uppercase font-sans motion-reduce:animate-none"
+            style={{ animation: 'marqueeLeft 40s linear infinite' }}
+          >
+            <span className="pr-12">
+              INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE · EVALUACIÓN CON CRITERIO HUMANO · 21 EVALUACIONES · 30 PERFILES · COSTA RICA &amp; LATAM ·
+            </span>
+            <span className="pr-12">
+              INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE · EVALUACIÓN CON CRITERIO HUMANO · 21 EVALUACIONES · 30 PERFILES · COSTA RICA &amp; LATAM ·
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 inset-x-0 h-[1px] bg-gradient-to-r from-teal-400/50 via-cyan-400/50 to-violet-500/50"
+          />
         </div>
       )}
       <header
@@ -52,10 +67,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
             onClick={() => onNavigate('home')}
             className="flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-black cursor-pointer"
           >
-            <BrandMark variant="light" width={36} height={20} animated />
-            <span className="font-sans text-base sm:text-[17px] font-medium tracking-tight text-ink-black">
-              Infinity Talent
-            </span>
+            <InfinityLogo3D size="sm" showText={true} />
           </button>
 
           <nav

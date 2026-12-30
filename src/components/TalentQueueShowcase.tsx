@@ -234,9 +234,9 @@ export const TalentQueueShowcase: React.FC<TalentQueueShowcaseProps> = ({
             />
           </svg>
 
-          {/* Badge flotante naranja DRAG TO EXPLORE */}
-          <div className="absolute bottom-6 right-6 sm:right-12 z-30 px-3.5 py-1.5 rounded-full bg-[#ff6b35] text-white font-code text-[11px] font-semibold tracking-wider shadow-[0_8px_20px_rgba(255,107,53,0.4)] pointer-events-none">
-            ‹› DRAG TO EXPLORE
+          {/* Pista sutil en español */}
+          <div className="absolute bottom-6 right-6 sm:right-12 z-30 text-xs text-slate-400/70 tracking-wide pointer-events-none">
+            Arrastra para explorar
           </div>
 
           {QUEUE_ROLES.map((role, idx) => {

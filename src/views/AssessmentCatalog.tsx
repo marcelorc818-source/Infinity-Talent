@@ -6,6 +6,7 @@ import {
   BookOpen,
   Bot,
   Brain,
+  ChevronDown,
   ChevronRight,
   Compass,
   Leaf,
@@ -25,6 +26,8 @@ import {
 import { ASSESSMENT_MODULES, FUTURE_SKILLS_2035, INITIAL_PROFILES } from '../data/infinityData';
 import { ModuleIcon3D } from '../components/BrandMark';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
+import { SectionHeroCard } from '../components/SectionHeroCard';
+import { PsychometricEquivalencyMatrix } from '../components/PsychometricEquivalencyMatrix';
 import { PublicFooter, PublicHeader } from '../components/PublicChrome';
 import { SpotlightCard } from '../components/MotionPrimitives';
 import { RoleMorphShowcase } from '../components/RoleMorphShowcase';
@@ -61,6 +64,17 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
   const [mode, setMode] = useState('todas');
   const [selectedModule, setSelectedModule] = useState<AssessmentModule | null>(null);
   const [flippedIds, setFlippedIds] = useState<Record<string, boolean>>({});
+  const [showEquivalencies, setShowEquivalencies] = useState(false);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [introPaused, setIntroPaused] = useState(false);
+
+  useEffect(() => {
+    if (introPaused) return;
+    const id = window.setInterval(() => {
+      setActiveCardIndex((prev) => (prev + 1) % 6);
+    }, 3800);
+    return () => window.clearInterval(id);
+  }, [introPaused]);
 
   useEffect(() => {
     if (!selectedModule) return;
@@ -141,24 +155,265 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
       )}
 
       {/* Encabezado */}
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="flex flex-col gap-2 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-sm font-medium">
-              <span className="text-primary">Infinity Assess · Descubrimiento de evaluaciones</span>
-              <span className="text-outline" aria-hidden="true">·</span>
-              <span className="text-warning">Evaluación orientativa y de desarrollo</span>
-            </div>
-            <h1 className="font-headline text-2xl sm:text-[34px] sm:leading-[42px] font-bold tracking-[-0.5px] text-on-surface">
-              <em className="text-gradient-flow text-gradient-flow-blue">
-                {ASSESSMENT_MODULES.length} evaluaciones
-              </em>{' '}
-              para conocer y desarrollar talento
-            </h1>
-            <p className="font-body text-base text-text-secondary">
-              Explora cada instrumento desde su utilidad práctica para equipos, supervisión y liderazgo. En esta versión piloto no se exponen reactivos ni se afirman validaciones psicométricas comerciales.
+        <SectionHeroCard
+          iconName="catalog"
+          iconBgClass="bg-gradient-to-br from-blue-400 to-indigo-600 shadow-blue-500/35"
+          kicker={`Biblioteca de evaluación · ${ASSESSMENT_MODULES.length} instrumentos disponibles`}
+          kickerClass="text-blue-300"
+          titlePrefix="Catálogo de"
+          titleAccent="evaluaciones y pruebas"
+          titleGradientClass="text-gradient-flow-blue"
+          description="Consulta las 21 evaluaciones disponibles, filtra por categoría o enfoque y revisa qué mide cada instrumento antes de agregarlo a tu batería."
+          actionButton={
+            <button
+              type="button"
+              onClick={() => onNavigate('wizard')}
+              className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-blue-400/35 bg-white/[0.06] text-white hover:bg-blue-500/15 hover:border-blue-300/60 font-label text-sm font-semibold shrink-0 cursor-pointer whitespace-nowrap transition-all"
+            >
+              <AnimatedBrandIcon name="wizard" size="xs" animated={false} />
+              Armar batería
+            </button>
+          }
+        />
+
+        {/* Tarjeta ejecutiva de introducción */}
+        <section className="rounded-3xl bg-[#0b1323]/85 backdrop-blur-xl border border-white/10 p-6 sm:p-8 shadow-[0_0_32px_rgba(6,182,212,0.08)] flex flex-col gap-5">
+          <div className="flex flex-col gap-2.5">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white leading-tight">
+              Más allá de la intuición:{' '}
+              <em className="text-gradient-flow text-gradient-flow-blue motion-reduce:animate-none">
+                decisiones con criterio humano
+              </em>
+            </h2>
+            <p className="font-body text-sm text-slate-300 leading-6 max-w-4xl">
+              La evaluación psicométrica nació a inicios del siglo XX —impulsada en 1905 por los primeros estudios de aptitud y consolidada en 1917 al evaluar a más de 1.7 millones de personas para asignar roles con mayor precisión— y hoy es un estándar en la gestión moderna del talento. Las organizaciones más grandes del mundo las utilizan no para reemplazar la entrevista, sino para aportar evidencia comparable que reduce sesgos, identifica fortalezas ocultas y potencia el criterio humano.
             </p>
           </div>
+
+          <div
+            onMouseLeave={() => setIntroPaused(false)}
+            className="grid grid-cols-1 md:grid-cols-3 gap-3"
+          >
+            {[
+              {
+                idx: 0,
+                stat: '1905–1917',
+                label: 'Origen científico',
+                desc: 'Más de un siglo de evolución en medición de aptitudes y conducta humana.',
+                color: 'text-cyan-300',
+                activeCls:
+                  'border-cyan-400/70 shadow-[0_0_26px_rgba(34,211,238,0.28)] -translate-y-1 scale-[1.015]',
+              },
+              {
+                idx: 1,
+                stat: '~75–80 %',
+                label: 'Fortune 500',
+                desc: 'Estimación de grandes corporaciones que integran evaluaciones en selección y desarrollo.',
+                color: 'text-teal-300',
+                activeCls:
+                  'border-teal-400/70 shadow-[0_0_26px_rgba(45,212,191,0.28)] -translate-y-1 scale-[1.015]',
+              },
+              {
+                idx: 2,
+                stat: 'Más precisión',
+                label: 'Evidencia + Entrevista',
+                desc: 'Combinar pruebas estructuradas con entrevista guiada supera ampliamente a la entrevista intuitiva.',
+                color: 'text-violet-300',
+                activeCls:
+                  'border-violet-400/70 shadow-[0_0_26px_rgba(139,92,246,0.28)] -translate-y-1 scale-[1.015]',
+              },
+            ].map((item) => {
+              const isActive = activeCardIndex === item.idx;
+              return (
+                <div
+                  key={item.label}
+                  onMouseEnter={() => {
+                    setIntroPaused(true);
+                    setActiveCardIndex(item.idx);
+                  }}
+                  className={`relative overflow-hidden bg-white/[0.03] border rounded-2xl p-4 flex flex-col gap-1.5 transition-all duration-700 ease-out ${
+                    isActive ? item.activeCls : 'border-white/10'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 translate-x-full animate-[shimmerSweep_1.2s_ease-out] motion-reduce:animate-none bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    {item.idx === 2 ? (
+                      <span className="font-code text-xl sm:text-2xl font-bold bg-gradient-to-r from-violet-300 via-white to-cyan-300 bg-clip-text text-transparent">
+                        {item.stat}
+                      </span>
+                    ) : (
+                      <span className={`font-code text-xl sm:text-2xl font-bold ${item.color}`}>
+                        {item.stat}
+                      </span>
+                    )}
+                    {item.idx === 2 && (
+                      <Brain
+                        className={`w-4 h-4 text-violet-300 shrink-0 ${
+                          isActive ? 'animate-pulse motion-reduce:animate-none' : 'opacity-70'
+                        }`}
+                      />
+                    )}
+                  </div>
+
+                  {item.idx === 0 && (
+                    <svg viewBox="0 0 180 18" className="w-full h-4 overflow-visible" aria-hidden="true">
+                      <line x1="8" y1="9" x2="172" y2="9" stroke="rgba(34,211,238,0.2)" strokeWidth="2" />
+                      <line
+                        x1="8"
+                        y1="9"
+                        x2="172"
+                        y2="9"
+                        stroke="#22d3ee"
+                        strokeWidth="2"
+                        strokeDasharray="164"
+                        strokeDashoffset={isActive ? '0' : '40'}
+                        className="transition-all duration-1000"
+                      />
+                      <circle cx="8" cy="9" r="3.5" fill="#22d3ee" />
+                      <circle cx="172" cy="9" r="3.5" fill="#2dd4bf" />
+                    </svg>
+                  )}
+
+                  {item.idx === 1 && (
+                    <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden my-1">
+                      <div
+                        className="relative h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-300 transition-all duration-1000"
+                        style={{ width: isActive ? '80%' : '72%' }}
+                      >
+                        <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#2dd4bf]" />
+                      </div>
+                    </div>
+                  )}
+
+                  <span className="relative z-10 font-label text-xs font-semibold text-white">
+                    {item.label}
+                  </span>
+                  <p className="relative z-10 font-body text-xs text-slate-400 leading-5">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div
+            onMouseLeave={() => setIntroPaused(false)}
+            className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-1"
+          >
+            {[
+              {
+                idx: 3,
+                title: 'Evidencia objetiva',
+                desc: 'Mide competencias clave con un marco común para todos los candidatos.',
+                cube: 'bg-[radial-gradient(circle_at_30%_30%,#67e8f9,#0891b2_70%,#083344)]',
+                activeCls:
+                  'border-cyan-400/70 shadow-[0_0_26px_rgba(34,211,238,0.28)] -translate-y-1 scale-[1.015]',
+                Icon: BarChart3,
+              },
+              {
+                idx: 4,
+                title: 'Entrevistas enfocadas',
+                desc: 'Convierte cada resultado en preguntas concretas para validar en conversación.',
+                cube: 'bg-[radial-gradient(circle_at_30%_30%,#5eead4,#0d9488_70%,#042f2e)]',
+                activeCls:
+                  'border-teal-400/70 shadow-[0_0_26px_rgba(45,212,191,0.28)] -translate-y-1 scale-[1.015]',
+                Icon: BookOpen,
+              },
+              {
+                idx: 5,
+                title: 'Criterio humano primero',
+                desc: 'La herramienta orienta y acompaña; la decisión final siempre es de las personas.',
+                cube: 'bg-[radial-gradient(circle_at_30%_30%,#e879f9,#7c3aed_70%,#2e1065)]',
+                activeCls:
+                  'border-violet-400/70 shadow-[0_0_26px_rgba(139,92,246,0.28)] -translate-y-1 scale-[1.015]',
+                Icon: Brain,
+              },
+            ].map((pillar) => {
+              const isActive = activeCardIndex === pillar.idx;
+              return (
+                <div
+                  key={pillar.title}
+                  onMouseEnter={() => {
+                    setIntroPaused(true);
+                    setActiveCardIndex(pillar.idx);
+                  }}
+                  className={`relative overflow-hidden bg-white/[0.03] border rounded-2xl p-4 flex items-start gap-3 transition-all duration-700 ease-out ${
+                    isActive ? pillar.activeCls : 'border-white/10'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 translate-x-full animate-[shimmerSweep_1.2s_ease-out] motion-reduce:animate-none bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12"
+                    />
+                  )}
+                  <span
+                    className={`relative z-10 w-9 h-9 rounded-xl ${pillar.cube} text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_14px_rgba(0,0,0,0.45)] flex items-center justify-center shrink-0 animate-[floatSlow_3.5s_ease-in-out_infinite] motion-reduce:animate-none transition-transform duration-500 ${
+                      isActive ? 'scale-110' : ''
+                    }`}
+                  >
+                    <pillar.Icon className="w-4 h-4" />
+                  </span>
+                  <div className="relative z-10 min-w-0">
+                    <h3 className="font-title text-sm font-bold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-body text-xs text-slate-300 leading-5 mt-0.5">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Guía rápida: Equivalencias con pruebas clásicas (colapsable, cerrada por defecto) */}
+        <div className="w-full mb-2 flex flex-col gap-3">
+          <button
+            type="button"
+            aria-expanded={showEquivalencies}
+            onClick={() => setShowEquivalencies((prev) => !prev)}
+            className="w-full rounded-2xl bg-[#0b1323]/90 border border-cyan-400/35 px-5 py-4 flex items-center justify-between gap-4 text-left hover:border-cyan-300/70 hover:shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all duration-300 cursor-pointer"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <span className="w-10 h-10 rounded-xl bg-[radial-gradient(circle_at_30%_30%,#67e8f9,#0891b2_70%,#083344)] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_14px_rgba(0,0,0,0.45)] flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </span>
+              <div className="min-w-0">
+                <h2 className="font-title text-sm sm:text-base font-bold text-white truncate">
+                  Guía rápida: Equivalencias con pruebas clásicas
+                </h2>
+                <p className="font-body text-xs text-slate-300 truncate">
+                  Compara los 12 instrumentos clásicos (Raven, DISC, Moss, Big Five, etc.) con nuestros códigos propios.
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs font-label font-semibold text-cyan-200">
+              <span>{showEquivalencies ? 'Ocultar guía' : 'Ver guía'}</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-300 ${
+                  showEquivalencies ? 'rotate-180' : ''
+                }`}
+              />
+            </span>
+          </button>
+
+          {showEquivalencies && (
+            <PsychometricEquivalencyMatrix
+              onSelectModuleCode={(code) => {
+                const mod = ASSESSMENT_MODULES.find((m) => m.id === code);
+                if (mod) setSelectedModule(mod);
+              }}
+            />
+          )}
+        </div>
+
           {!inOrgMode && (
             <div className="relative w-full md:w-72 shrink-0">
               <Search
@@ -175,7 +430,6 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
               />
             </div>
           )}
-        </div>
 
         <div className="bg-surface-card border border-outline-subtle rounded-xl p-4 flex items-start sm:items-center gap-3.5">
           <AnimatedBrandIcon name="flask" size="sm" />
@@ -184,9 +438,31 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
             Las evaluaciones de este catálogo son herramientas formativas y situacionales en desarrollo o basadas en marcos de referencia abierta. Al abrir cada ficha podrás consultar su estado metodológico y sus limitaciones.
           </p>
         </div>
-      </section>
 
       {/* Filtros */}
+      <div className="mb-4 mt-6 flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif text-2xl sm:text-3xl font-normal text-white flex items-center gap-3">
+            <span className="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-cyan-300/70 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-400 shadow-[0_0_10px_#22d3ee]" />
+            </span>
+            <span>
+              Explora y filtra el{' '}
+              <em className="text-gradient-flow text-gradient-flow-blue">
+                catálogo
+              </em>
+            </span>
+          </h2>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-code font-semibold tracking-wider text-cyan-200 uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse motion-reduce:animate-none" />
+            CATÁLOGO ACTIVO
+          </span>
+        </div>
+        <p className="text-sm text-slate-400">
+          Filtra las {ASSESSMENT_MODULES.length} evaluaciones por categoría, nivel o modalidad, o selecciona un puesto en Human Role Morph para ver una batería sugerida.
+        </p>
+      </div>
       <section aria-label="Filtros de catálogo" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {FAMILIES.map((fam) => {
@@ -281,6 +557,21 @@ export const AssessmentCatalog: React.FC<AssessmentCatalogProps> = ({
             }
           }}
         />
+
+        <div className="mt-10 mb-5 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+              <span className="w-1 h-5 rounded-full bg-gradient-to-b from-cyan-400 to-blue-500" aria-hidden="true" />
+              Catálogo completo de evaluaciones
+            </h2>
+            <p className="text-sm text-slate-400 mt-1">
+              Haz clic en «Conocer evaluación» para revisar la ficha completa o en «Girar ficha» para una vista rápida.
+            </p>
+          </div>
+          <span className="self-start sm:self-auto bg-cyan-500/10 border border-cyan-400/30 text-cyan-200 text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap">
+            Mostrando {filtered.length} de {ASSESSMENT_MODULES.length} pruebas
+          </span>
+        </div>
 
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {filtered.map((m) => {

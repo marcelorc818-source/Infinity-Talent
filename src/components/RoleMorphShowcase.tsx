@@ -167,18 +167,18 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
                 type="button"
                 onClick={handlePrevPage}
                 aria-label="Grupo anterior de perfiles"
-                className="w-7 h-7 rounded-full border border-black/10 bg-white flex items-center justify-center text-ink-black hover:bg-mist-gray transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#0b1323]/80 border border-teal-400/35 text-teal-200 hover:bg-teal-500/20 hover:border-teal-300/70 hover:text-white hover:shadow-[0_0_14px_rgba(45,212,191,0.35)] transition-all duration-200 flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-              <span className="font-code text-[11px] text-slate-gray px-1">
+              <span className="font-code text-[11px] text-slate-300 px-1">
                 {currentPage + 1}/{totalPages}
               </span>
               <button
                 type="button"
                 onClick={handleNextPage}
                 aria-label="Siguiente grupo de perfiles"
-                className="w-7 h-7 rounded-full border border-black/10 bg-white flex items-center justify-center text-ink-black hover:bg-mist-gray transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#0b1323]/80 border border-teal-400/35 text-teal-200 hover:bg-teal-500/20 hover:border-teal-300/70 hover:text-white hover:shadow-[0_0_14px_rgba(45,212,191,0.35)] transition-all duration-200 flex items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -194,7 +194,7 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
                 key={profile.id}
                 type="button"
                 onClick={() => setActiveIdx(globalIdx)}
-                className={`w-full text-left px-5 py-3.5 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border ${
+                className={`group w-full text-left px-5 py-3.5 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer border ${
                   isActive
                     ? 'bg-white/[0.10] backdrop-blur-md text-[#f8fafc] border-[#2dd4bf]/50 shadow-[0_8px_24px_-6px_rgba(45,212,191,0.2)]'
                     : 'bg-white/[0.04] backdrop-blur-md text-[#f8fafc] border-white/10 hover:bg-white/[0.07] hover:border-white/20'
@@ -202,20 +202,22 @@ export const RoleMorphShowcase: React.FC<RoleMorphShowcaseProps> = ({
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="font-serif font-normal text-lg leading-snug truncate">
+                    <div className="font-serif font-normal text-lg leading-snug truncate text-white">
                       {profile.name}
                     </div>
                     <div
-                      className={`font-sans text-xs mt-0.5 truncate ${
-                        isActive ? 'text-paper-white/75' : 'text-slate-gray'
+                      className={`font-sans text-xs mt-0.5 truncate transition-colors ${
+                        isActive ? 'text-teal-100' : 'text-slate-300/90 group-hover:text-teal-100'
                       }`}
                     >
                       {profile.category} · {profile.modules.length} módulos
                     </div>
                   </div>
                   <span
-                    className={`font-code text-xs shrink-0 ${
-                      isActive ? 'text-blush-peach' : 'text-ash-gray'
+                    className={`font-code text-xs font-semibold shrink-0 px-2.5 py-1 rounded-full border transition-all ${
+                      isActive
+                        ? 'text-teal-200 bg-teal-500/20 border-teal-300/50 shadow-[0_0_12px_rgba(45,212,191,0.3)]'
+                        : 'text-teal-300/90 bg-teal-500/10 border-teal-400/25 group-hover:text-teal-200 group-hover:bg-teal-500/20 group-hover:border-teal-300/50'
                     }`}
                   >
                     ~{mins}m

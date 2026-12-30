@@ -145,32 +145,6 @@ export default function App() {
       }));
     return [...customLegacy, ...INITIAL_PROFILES];
   });
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try {
-      return localStorage.getItem('infinity-theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('light', theme === 'light');
-    root.classList.toggle('dark', theme === 'dark');
-    try {
-      localStorage.setItem('infinity-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-    window.dispatchEvent(new CustomEvent('infinity-theme-changed'));
-  }, [theme]);
-
-  useEffect(() => {
-    const onToggle = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-    window.addEventListener('infinity-toggle-theme', onToggle);
-    return () => window.removeEventListener('infinity-toggle-theme', onToggle);
-  }, []);
-
   const [sessions, setSessions] = useState<EvaluationSession[]>(() => {
     const savedV2 = loadJson<EvaluationSession[] | null>(
       STORAGE_SESSIONS_KEY,
@@ -809,17 +783,24 @@ export default function App() {
         </svg>
       </div>
 
-      {/* Marca de agua gigante en movimiento sutil (estilo Infinity DJ) */}
+      {/* Marcas de agua gigantes en movimiento opuesto (estilo Infinity DJ) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-1/2 -translate-y-1/2 overflow-hidden z-0 select-none motion-reduce:hidden"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none motion-reduce:hidden"
       >
         <div
-          className="flex whitespace-nowrap font-serif text-[96px] sm:text-[140px] tracking-[0.08em] text-white/[0.025] uppercase"
-          style={{ animation: 'marqueeLeft 60s linear infinite' }}
+          className="absolute top-[28%] inset-x-0 flex whitespace-nowrap font-serif text-[84px] sm:text-[130px] tracking-[0.22em] font-light text-white/[0.035] uppercase"
+          style={{ animation: 'marqueeLeft 55s linear infinite' }}
         >
           <span className="pr-16">INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE ·</span>
           <span className="pr-16">INFINITY TALENT · HUMAN POTENTIAL INTELLIGENCE ·</span>
+        </div>
+        <div
+          className="absolute top-[68%] inset-x-0 flex whitespace-nowrap font-serif text-[72px] sm:text-[112px] tracking-[0.22em] font-light text-white/[0.03] uppercase"
+          style={{ animation: 'marqueeLeft 48s linear infinite reverse' }}
+        >
+          <span className="pr-16">EVALUACIÓN DE TALENTO CON CRITERIO ·</span>
+          <span className="pr-16">EVALUACIÓN DE TALENTO CON CRITERIO ·</span>
         </div>
       </div>
 

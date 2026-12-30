@@ -24,6 +24,7 @@ import {
 } from '../utils/scoringEngine';
 import { LIBRE_DISC_ITEMS } from '../utils/discScorer';
 import { BrandMark } from '../components/BrandMark';
+import { InfinityLogo3D } from '../components/InfinityLogo3D';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 import {
   clearParticipantProgress,
@@ -323,7 +324,7 @@ export const ParticipantPortal: React.FC<ParticipantPortalProps> = ({
           onClick={() => onNavigate('home')}
           className="flex items-center gap-2.5 min-h-[44px] cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          <BrandMark variant="light" width={28} height={16} />
+          <InfinityLogo3D size="sm" showText={false} />
           <div className="flex flex-col text-left">
             <span className="font-serif text-sm sm:text-base font-bold bg-gradient-to-r from-[#2dd4bf] to-[#6366f1] bg-clip-text text-transparent">
               ∞ Infinity Talent

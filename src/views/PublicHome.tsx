@@ -7,6 +7,7 @@ import { TalentOrbitHero } from '../components/TalentOrbitHero';
 import { TalentQueueShowcase } from '../components/TalentQueueShowcase';
 import { ScrollReveal } from '../components/MotionPrimitives';
 import { IconMedallion } from '../components/AvatarSlot';
+import { HeroNeuralBg } from '../components/HeroNeuralBg';
 import heroTeamImg from '../assets/images/hero_latam_team_1797896594074.jpg';
 import analyticsImg from '../assets/images/hr_analytics_latam_1797952690314.jpg';
 import operationsImg from '../assets/images/hr_operations_latam_1797952689948.jpg';
@@ -102,6 +103,30 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
       {/* 1. Navbar */}
       <PublicHeader currentRoute="home" onNavigate={onNavigate} />
 
+      {/* Fondo fotográfico global continuo + textura sutil + halos ambientales */}
+      <img
+        src={heroTeamImg}
+        alt=""
+        aria-hidden="true"
+        style={{
+          maskImage: 'linear-gradient(to bottom, black 45%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 45%, transparent 100%)',
+        }}
+        className="fixed inset-0 -z-20 w-full h-full object-cover opacity-[0.09] grayscale pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-15 bg-gradient-to-b from-[#070b14]/55 via-[#070b14]/75 to-[#070b14] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
+      >
+        <div className="absolute top-[22%] -left-24 w-[28rem] h-[28rem] rounded-full bg-teal-500/12 blur-[130px]" />
+        <div className="absolute top-[55%] -right-24 w-[30rem] h-[30rem] rounded-full bg-violet-600/12 blur-[130px]" />
+        <div className="absolute bottom-[-8%] left-1/3 w-[26rem] h-[26rem] rounded-full bg-cyan-500/10 blur-[130px]" />
+      </div>
+
       <main className="flex-1 relative overflow-x-clip">
         {/* Orbes de luz ambiental difuminados */}
         <div
@@ -119,6 +144,7 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
 
         {/* 2. Hero en 2 columnas con fotografía real de fondo */}
         <section className="relative overflow-hidden">
+          <HeroNeuralBg />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-25 bg-cover bg-center"
@@ -190,8 +216,8 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
             {/* Fila 1: 30 perfiles de Costa Rica */}
             <div className="marquee-track flex overflow-hidden">
               <div
-                className="marquee-animate flex gap-3 shrink-0 pr-3"
-                style={{ animation: 'marqueeLeft 40s linear infinite' }}
+                className="marquee-animate flex gap-3 shrink-0 pr-3 hover:[animation-play-state:paused]"
+                style={{ animation: 'marqueeLeft 82s linear infinite' }}
               >
                 {[...INITIAL_PROFILES, ...INITIAL_PROFILES].map((profile, idx) => {
                   const accent = profileChipAccent(profile.category);
@@ -214,8 +240,8 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
             {/* Fila 2: 19 evaluaciones */}
             <div className="marquee-track flex overflow-hidden">
               <div
-                className="marquee-animate flex gap-3 shrink-0 pr-3"
-                style={{ animation: 'marqueeRight 34s linear infinite' }}
+                className="marquee-animate flex gap-3 shrink-0 pr-3 hover:[animation-play-state:paused]"
+                style={{ animation: 'marqueeRight 72s linear infinite' }}
               >
                 {[...ASSESSMENT_MODULES, ...ASSESSMENT_MODULES].map((mod, idx) => (
                   <button
@@ -236,7 +262,7 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
         </section>
 
         {/* 4. Flujo en 4 pasos */}
-        <section className="bg-fog-white border-y border-black/[0.06] py-20">
+        <section className="bg-transparent py-20">
           <ScrollReveal className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mb-12">
               <p className="font-sans text-xs uppercase tracking-[0.14em] text-[#2dd4bf] mb-3">
@@ -311,7 +337,7 @@ export const PublicHome: React.FC<PublicHomeProps> = ({
                     <div
                       key={step.num}
                       onMouseEnter={() => setActiveStepIdx(idx)}
-                      className={`group relative overflow-hidden bg-[#090e1a] rounded-2xl border p-6 transition-all duration-500 ${
+                      className={`group relative overflow-hidden bg-[#0b1220]/75 backdrop-blur-md rounded-2xl border p-6 transition-all duration-500 ${
                         isActive
                           ? 'border-teal-400/50 -translate-y-1 shadow-[0_18px_40px_rgba(20,184,166,0.18)]'
                           : 'border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.35)] hover:-translate-y-1 hover:border-white/25'

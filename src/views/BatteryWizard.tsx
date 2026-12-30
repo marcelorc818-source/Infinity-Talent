@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  ArrowRight,
   Check,
   ChevronRight,
   Copy,
@@ -15,7 +16,9 @@ import {
   calcModulesMinutes,
 } from '../data/infinityData';
 import { BrandMark } from '../components/BrandMark';
+import { InfinityLogo3D } from '../components/InfinityLogo3D';
 import { HomePanelButton } from '../components/HomePanelButton';
+import { PsychometricEquivalencyMatrix } from '../components/PsychometricEquivalencyMatrix';
 import { QrCodeSvg } from '../components/Charts';
 import { AnimatedBrandIcon, BrandIconName } from '../components/AnimatedBrandIcon';
 
@@ -65,7 +68,12 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
     return found ? [...found.modules] : ['W01', 'W03', 'F02'];
   });
   const [alias, setAlias] = useState('PART-DEMO-042');
-  const [validity, setValidity] = useState('7 días calendario');
+  const [validity, setValidity] = useState('72 horas');
+  const [customSearch, setCustomSearch] = useState('');
+  const [customFamily, setCustomFamily] = useState<
+    'Todas' | 'Personalidad' | 'Cognición' | 'Competencias' | 'Future Skills'
+  >('Todas');
+  const [showEquivalencyModal, setShowEquivalencyModal] = useState(false);
   const [extendedTime, setExtendedTime] = useState(true);
   const [timeMode, setTimeMode] = useState<'open' | 'stopwatch' | 'strict'>('open');
   const [generatedCode, setGeneratedCode] = useState('INF-9042-DEMO');
@@ -181,7 +189,7 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
             className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
             aria-label="Ir a Inicio / Panel"
           >
-            <BrandMark variant="light" width={30} height={18} animated />
+            <InfinityLogo3D size="sm" showText={false} />
           </button>
 
           <nav aria-label="Ubicación actual" className="flex items-center gap-1.5 text-sm min-w-0">
@@ -205,27 +213,64 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
           <div className="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-[#6366f1]/15 blur-3xl animate-[floatSlow_11s_ease-in-out_infinite_1s]" />
           <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-[#ff6b35]/12 blur-3xl animate-[floatSlow_13s_ease-in-out_infinite_2s]" />
         </div>
-        {/* Stepper con línea conectora animada */}
-        <nav aria-label="Pasos de configuración" className="relative">
+        {/* Stepper con línea conectora animada y aros conic-gradient */}
+        <nav aria-label="Pasos de configuración" className="relative py-2">
+          {/* Textura/halo sutil detrás del stepper */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute top-5 left-[12.5%] right-[12.5%] h-[2px] bg-black/[0.08] rounded-full overflow-hidden"
+            className="pointer-events-none absolute -inset-x-6 -inset-y-3 -z-10 opacity-[0.12] blur-2xl bg-gradient-to-r from-amber-500 via-teal-400 to-violet-500 rounded-full"
+          />
+
+          <div
+            aria-hidden="true"
+            className="hidden sm:block absolute top-7 left-[12.5%] right-[12.5%] h-[2px] bg-gradient-to-r from-amber-500/25 via-teal-400/25 via-violet-500/25 to-emerald-400/25 rounded-full overflow-hidden"
           >
             <div
-              className="h-full bg-gradient-to-r from-[#0F766E] via-[#2563EB] to-[#6D28D9] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="h-full bg-gradient-to-r from-amber-400 via-teal-400 via-violet-400 to-emerald-400 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{ width: `${((step - 1) / 3) * 100}%` }}
+            />
+            <span
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent -skew-x-12 animate-[shimmerSweep_3.5s_linear_infinite] motion-reduce:animate-none"
             />
           </div>
 
           <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(
               [
-                [1, 'Perfil', 'Puesto o libre'],
-                [2, 'Evaluaciones', 'Módulos y tiempos'],
-                [3, 'Condiciones', 'IA y accesibilidad'],
-                [4, 'Compartir', 'Código y QR'],
-              ] as [1 | 2 | 3 | 4, string, string][]
-            ).map(([n, title, sub]) => {
+                {
+                  n: 1 as const,
+                  title: 'Perfil',
+                  sub: 'Puesto o libre',
+                  conic: 'conic-gradient(from 0deg, #fbbf24, #f97316, #fde047, #fbbf24)',
+                  activeBg: 'bg-[radial-gradient(circle_at_30%_30%,#fde047,#f97316_60%,#b45309)] shadow-[0_0_24px_rgba(249,115,22,0.6),inset_0_1px_2px_rgba(255,255,255,0.6)]',
+                  halo: 'shadow-[0_0_22px_rgba(251,191,36,0.45)]',
+                },
+                {
+                  n: 2 as const,
+                  title: 'Evaluaciones',
+                  sub: 'Módulos y tiempos',
+                  conic: 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #0ea5e9, #2dd4bf)',
+                  activeBg: 'bg-[radial-gradient(circle_at_30%_30%,#67e8f9,#06b6d4_60%,#0f766e)] shadow-[0_0_24px_rgba(45,212,191,0.6),inset_0_1px_2px_rgba(255,255,255,0.6)]',
+                  halo: 'shadow-[0_0_22px_rgba(45,212,191,0.45)]',
+                },
+                {
+                  n: 3 as const,
+                  title: 'Condiciones',
+                  sub: 'IA y accesibilidad',
+                  conic: 'conic-gradient(from 0deg, #8b5cf6, #d946ef, #818cf8, #8b5cf6)',
+                  activeBg: 'bg-[radial-gradient(circle_at_30%_30%,#e879f9,#8b5cf6_60%,#4c1d95)] shadow-[0_0_24px_rgba(139,92,246,0.6),inset_0_1px_2px_rgba(255,255,255,0.6)]',
+                  halo: 'shadow-[0_0_22px_rgba(139,92,246,0.45)]',
+                },
+                {
+                  n: 4 as const,
+                  title: 'Compartir',
+                  sub: 'Código y QR',
+                  conic: 'conic-gradient(from 0deg, #34d399, #2dd4bf, #06b6d4, #34d399)',
+                  activeBg: 'bg-[radial-gradient(circle_at_30%_30%,#6ee7b7,#10b981_60%,#065f46)] shadow-[0_0_24px_rgba(16,185,129,0.6),inset_0_1px_2px_rgba(255,255,255,0.6)]',
+                  halo: 'shadow-[0_0_22px_rgba(16,185,129,0.45)]',
+                },
+              ]
+            ).map(({ n, title, sub, conic, activeBg, halo }) => {
               const active = step === n;
               const completed = step > n;
               return (
@@ -236,25 +281,38 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                   className="group flex flex-col items-center text-center gap-2 cursor-pointer focus:outline-none"
                 >
                   <span
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-code text-xs font-semibold transition-all duration-300 ${
-                      completed
-                        ? 'bg-[#2dd4bf] text-[#0b0e14] shadow-[0_6px_16px_-4px_rgba(45,212,191,0.45)]'
-                        : active
-                          ? 'bg-gradient-to-r from-[#ff6b35] to-[#f59e0b] text-white ring-4 ring-[#ff6b35]/25 shadow-lg shadow-[#ff6b35]/25'
-                          : 'bg-white/[0.06] border border-white/15 text-[#cbd5e1] group-hover:border-white/30'
+                    className={`relative p-[2px] rounded-full overflow-hidden transition-transform duration-300 group-hover:scale-110 ${
+                      active ? `scale-110 ${halo}` : 'opacity-85 group-hover:opacity-100'
                     }`}
                   >
-                    {completed ? <Check className="w-4 h-4" /> : n}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -inset-[100%] motion-reduce:animate-none ${
+                        active ? 'animate-[spin_3s_linear_infinite]' : 'animate-[spin_6s_linear_infinite] opacity-70'
+                      }`}
+                      style={{ background: conic }}
+                    />
+                    <span
+                      className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center font-code text-xs font-bold transition-all duration-300 ${
+                        completed
+                          ? 'bg-[#2dd4bf] text-[#0b0e14]'
+                          : active
+                            ? `${activeBg} text-white`
+                            : 'bg-[#0b1220] text-slate-200'
+                      }`}
+                    >
+                      {completed ? <Check className="w-4 h-4" /> : n}
+                    </span>
                   </span>
                   <div>
                     <span
                       className={`block font-sans text-sm font-medium ${
-                        active || completed ? 'text-ink-black' : 'text-slate-gray'
+                        active || completed ? 'text-white' : 'text-slate-300'
                       }`}
                     >
                       {title}
                     </span>
-                    <span className="block font-sans text-xs text-ash-gray">
+                    <span className="block font-sans text-xs text-slate-400">
                       {sub}
                     </span>
                   </div>
@@ -279,10 +337,21 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('profiles')}
-                className="group min-h-[40px] px-3.5 rounded-md border border-outline text-on-surface hover:border-primary font-label text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                className="relative p-[1.5px] rounded-xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_16px_rgba(6,182,212,0.28)] shrink-0"
               >
-                <AnimatedBrandIcon name="profiles" size="xs" animated={false} />
-                Ver los {profiles.length} perfiles
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[100%] animate-[spin_6s_linear_infinite] motion-reduce:animate-none opacity-65 group-hover:opacity-100"
+                  style={{
+                    background: 'conic-gradient(from 0deg, #64748b, #06b6d4, #8b5cf6, #64748b)',
+                  }}
+                />
+                <span className="relative z-10 min-h-[38px] px-3.5 rounded-[10.5px] bg-[#0b1220]/90 group-hover:bg-[#111c33] text-slate-200 group-hover:text-white font-label text-sm font-medium inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="w-6 h-6 rounded-lg bg-[radial-gradient(circle_at_30%_30%,#67e8f9,#0284c7_70%,#0f172a)] border-t border-white/40 shadow-md flex items-center justify-center animate-[floatSlow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
+                    <AnimatedBrandIcon name="profiles" size="xs" animated={false} />
+                  </span>
+                  Ver los {profiles.length} perfiles
+                </span>
               </button>
             </div>
 
@@ -290,45 +359,86 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
             <div
               role="tablist"
               aria-label="Modo de armado de batería"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 rounded-xl bg-surface border border-outline-subtle"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-1.5 rounded-2xl bg-[#070b14]/60 border border-white/10"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={batteryMode === 'profile'}
                 onClick={() => handleModeSwitch('profile')}
-                className={`group min-h-[46px] px-4 py-2.5 rounded-lg font-label text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                className={`relative p-[2px] rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02] ${
                   batteryMode === 'profile'
-                    ? 'bg-primary text-on-primary shadow-sm'
-                    : 'text-on-surface hover:bg-surface-card'
+                    ? 'shadow-[0_0_24px_rgba(45,212,191,0.35)]'
+                    : 'opacity-80 hover:opacity-100'
                 }`}
               >
-                <AnimatedBrandIcon
-                  name="profiles"
-                  size="xs"
-                  surface={batteryMode === 'profile' ? 'dark' : 'light'}
-                  animated={false}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-[100%] motion-reduce:animate-none ${
+                    batteryMode === 'profile'
+                      ? 'animate-[spin_3.5s_linear_infinite]'
+                      : 'animate-[spin_6s_linear_infinite] opacity-60'
+                  }`}
+                  style={{
+                    background: 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #10b981, #2dd4bf)',
+                  }}
                 />
-                <span>Usar perfil sugerido</span>
+                <span
+                  className={`relative z-10 w-full min-h-[46px] px-4 py-2.5 rounded-[14px] font-label text-sm font-semibold inline-flex items-center justify-center gap-2.5 overflow-hidden transition-colors ${
+                    batteryMode === 'profile'
+                      ? 'bg-gradient-to-r from-[#0a2422] via-[#0d2e2e] to-[#0f3632] text-white'
+                      : 'bg-[#0c1322]/90 text-slate-300 group-hover:text-white'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                  />
+                  <span className="relative z-10 w-7 h-7 rounded-lg bg-[radial-gradient(circle_at_30%_30%,#5eead4,#0d9488_70%,#042f2e)] border-t border-white/40 shadow-md flex items-center justify-center animate-[floatSlow_3.5s_ease-in-out_infinite] motion-reduce:animate-none">
+                    <AnimatedBrandIcon name="profiles" size="xs" surface="dark" animated={false} />
+                  </span>
+                  <span className="relative z-10">Usar perfil sugerido</span>
+                </span>
               </button>
+
               <button
                 type="button"
                 role="tab"
                 aria-selected={batteryMode === 'custom'}
                 onClick={() => handleModeSwitch('custom')}
-                className={`group min-h-[46px] px-4 py-2.5 rounded-lg font-label text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                className={`relative p-[2px] rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:scale-[1.02] ${
                   batteryMode === 'custom'
-                    ? 'bg-primary text-on-primary shadow-sm'
-                    : 'text-on-surface hover:bg-surface-card'
+                    ? 'shadow-[0_0_24px_rgba(139,92,246,0.4)]'
+                    : 'opacity-85 hover:opacity-100'
                 }`}
               >
-                <AnimatedBrandIcon
-                  name="wizard"
-                  size="xs"
-                  surface={batteryMode === 'custom' ? 'dark' : 'light'}
-                  animated={false}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -inset-[100%] motion-reduce:animate-none ${
+                    batteryMode === 'custom'
+                      ? 'animate-[spin_3.5s_linear_infinite]'
+                      : 'animate-[spin_6s_linear_infinite] opacity-65'
+                  }`}
+                  style={{
+                    background: 'conic-gradient(from 0deg, #8b5cf6, #6366f1, #06b6d4, #8b5cf6)',
+                  }}
                 />
-                <span>Armar batería desde cero (libre)</span>
+                <span
+                  className={`relative z-10 w-full min-h-[46px] px-4 py-2.5 rounded-[14px] font-label text-sm font-semibold inline-flex items-center justify-center gap-2.5 overflow-hidden transition-colors ${
+                    batteryMode === 'custom'
+                      ? 'bg-gradient-to-r from-[#1a1033] via-[#1f1645] to-[#132440] text-white'
+                      : 'bg-[#0c1322]/90 text-slate-300 group-hover:text-white'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                  />
+                  <span className="relative z-10 w-7 h-7 rounded-lg bg-[radial-gradient(circle_at_30%_30%,#a5b4fc,#4f46e5_70%,#1e1b4b)] border-t border-white/40 shadow-md flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                    <AnimatedBrandIcon name="wizard" size="xs" surface="dark" animated={false} />
+                  </span>
+                  <span className="relative z-10">Armar batería desde cero (libre)</span>
+                </span>
               </button>
             </div>
 
@@ -458,62 +568,192 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                   />
                 </label>
 
-                <div className="bg-surface border border-outline-subtle rounded-xl p-4 sm:p-5 flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-label text-sm font-semibold text-on-surface">
-                      Selección libre ({selectedModuleDetails.length} módulos activos)
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-sm font-label font-semibold text-primary tabular-nums">
-                      <AnimatedBrandIcon name="clock" size="xs" animated={false} />
-                      <span>Tiempo total estimado: ~{baseMinutes} min</span>
-                    </span>
+                <div className="bg-[#0c1222]/85 border border-white/10 rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-label text-sm font-semibold text-white">
+                        Selección libre ({selectedModuleDetails.length} módulos activos)
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-label font-semibold text-teal-300 tabular-nums px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-400/30">
+                        <AnimatedBrandIcon name="clock" size="xs" animated={false} />
+                        <span>Tiempo total estimado: ~{baseMinutes} min</span>
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {selectedModuleDetails.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedModules([])}
+                          className="px-2.5 py-1.5 rounded-lg border border-white/15 text-xs font-label text-slate-300 hover:text-white hover:border-rose-400/50 cursor-pointer transition-colors"
+                        >
+                          Limpiar selección
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setShowEquivalencyModal(true)}
+                        className="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-400/35 text-xs font-label font-semibold text-cyan-200 hover:bg-cyan-500/20 cursor-pointer transition-colors"
+                      >
+                        ¿No sabes qué elegir? Ver equivalencias
+                      </button>
+                    </div>
                   </div>
 
-                  {selectedModuleDetails.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                      {selectedModuleDetails.map((m) => (
-                        <span
-                          key={m.id}
-                          className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-body ${
-                            m.family === 'Future Skills'
-                              ? 'bg-future-container/60 border-future/30 text-on-future-container'
-                              : 'bg-primary-container/45 border-primary/25 text-on-primary-container'
+                  {/* Buscador + pestañas por bloque formativo */}
+                  <div className="flex flex-col gap-2.5">
+                    <input
+                      type="search"
+                      value={customSearch}
+                      onChange={(e) => setCustomSearch(e.target.value)}
+                      placeholder="Buscar por nombre, habilidad o prueba clásica (ej. lógica, DISC, Raven)..."
+                      aria-label="Buscar evaluación"
+                      className="w-full min-h-[40px] px-3.5 rounded-xl border border-white/15 bg-[#070b14] text-sm text-white placeholder:text-slate-400 focus:border-cyan-400 focus:outline-none"
+                    />
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {(
+                        [
+                          { id: 'Todas', label: `Todas (${ASSESSMENT_MODULES.length})` },
+                          { id: 'Personalidad', label: 'Personalidad (8)' },
+                          { id: 'Cognición', label: 'Aptitudes (5)' },
+                          { id: 'Competencias', label: 'Competencias (5)' },
+                          { id: 'Future Skills', label: 'Future Skills (3)' },
+                        ] as const
+                      ).map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setCustomFamily(tab.id)}
+                          className={`px-3 py-1.5 rounded-full text-xs font-label font-semibold border transition-colors cursor-pointer ${
+                            customFamily === tab.id
+                              ? 'bg-cyan-500/20 border-cyan-300/60 text-cyan-200'
+                              : 'bg-white/[0.03] border-white/10 text-slate-300 hover:text-white'
                           }`}
                         >
-                          <span className="font-code font-semibold">{m.id}</span>
-                          <span className="font-medium">{m.name}</span>
-                          <span className="font-code text-xs opacity-75 tabular-nums">
-                            {m.durationMin}m
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => toggleMod(m.id)}
-                            aria-label={`Quitar módulo ${m.id} ${m.name}`}
-                            className="ml-0.5 p-0.5 rounded hover:bg-black/10 cursor-pointer"
-                          >
-                            <X className="w-3.5 h-3.5" />
-                          </button>
-                        </span>
+                          {tab.label}
+                        </button>
                       ))}
                     </div>
-                  ) : (
-                    <p className="font-body text-sm text-text-secondary">
-                      Inicias con una batería en blanco. Pulsa <strong>Elegir evaluaciones manualmente</strong> para marcar los módulos que necesites de los 4 bloques formativos (Personalidad, Cognición, Laborales y Future Skills).
-                    </p>
-                  )}
+                  </div>
+
+                  {/* Cuadrícula compacta de los 21 módulos */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1 scrollbar-dark">
+                    {ASSESSMENT_MODULES.filter((m) => {
+                      const matchFam =
+                        customFamily === 'Todas' ||
+                        (customFamily === 'Personalidad' && m.id.startsWith('P')) ||
+                        (customFamily === 'Cognición' && m.id.startsWith('C')) ||
+                        (customFamily === 'Competencias' && m.id.startsWith('W')) ||
+                        (customFamily === 'Future Skills' && m.id.startsWith('F'));
+                      const q = customSearch.toLowerCase().trim();
+                      if (!q) return matchFam;
+                      return (
+                        matchFam &&
+                        (m.id.toLowerCase().includes(q) ||
+                          m.name.toLowerCase().includes(q) ||
+                          m.summary.toLowerCase().includes(q) ||
+                          m.family.toLowerCase().includes(q))
+                      );
+                    }).map((m) => {
+                      const checked = selectedModules.includes(m.id);
+                      const classicRef: Record<string, string> = {
+                        P01: 'Ref. Big Five',
+                        P02: 'Ref. Cleaver/DISC',
+                        P03: 'Ref. Integridad/Zavic',
+                        P07: 'Ref. Kostick',
+                        P08: 'Ref. 16PF',
+                        C01: 'Ref. Raven',
+                        C03: 'Ref. Barsit',
+                        C04: 'Ref. Barsit',
+                        C05: 'Ref. Toulouse-Piéron',
+                        W01: 'Ref. Moss',
+                      };
+                      const codeColor = m.id.startsWith('P')
+                        ? 'bg-violet-500/20 text-violet-200 border-violet-400/40'
+                        : m.id.startsWith('C')
+                          ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/40'
+                          : 'bg-teal-500/20 text-teal-200 border-teal-400/40';
+                      return (
+                        <button
+                          key={m.id}
+                          type="button"
+                          onClick={() => toggleMod(m.id)}
+                          className={`text-left p-3 rounded-xl border transition-all cursor-pointer flex flex-col gap-1.5 ${
+                            checked
+                              ? 'border-cyan-400/70 bg-cyan-500/10 shadow-[0_0_16px_rgba(34,211,238,0.15)]'
+                              : 'border-white/10 bg-white/[0.03] hover:border-white/25'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span
+                                className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                                  checked
+                                    ? 'bg-cyan-400 border-cyan-300 text-slate-950'
+                                    : 'border-white/25 bg-transparent'
+                                }`}
+                              >
+                                {checked && <Check className="w-3 h-3 stroke-[3]" />}
+                              </span>
+                              <span
+                                className={`font-code text-[11px] font-bold px-2 py-0.5 rounded-md border ${codeColor}`}
+                              >
+                                {m.id}
+                              </span>
+                            </div>
+                            <span className="font-code text-[11px] text-slate-300 tabular-nums">
+                              ~{m.durationMin} min
+                            </span>
+                          </div>
+                          <span className="font-title text-xs sm:text-sm font-semibold text-white leading-snug">
+                            {m.name}
+                          </span>
+                          <p className="font-body text-[11px] text-slate-400 line-clamp-1">
+                            {m.summary}
+                          </p>
+                          {classicRef[m.id] && (
+                            <span className="self-start text-[10px] font-code px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-cyan-200/80">
+                              {classicRef[m.id]}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
 
-            <div className="flex justify-end">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3">
+              {batteryMode === 'custom' && selectedModuleDetails.length === 0 && (
+                <span className="text-xs text-amber-300 font-body">
+                  Selecciona al menos 1 evaluación para continuar
+                </span>
+              )}
               <button
                 type="button"
+                disabled={batteryMode === 'custom' && selectedModuleDetails.length === 0}
                 onClick={() => setStep(2)}
-                className="min-h-[44px] px-6 rounded-md bg-primary text-on-primary hover:bg-on-primary-container font-label text-sm font-semibold cursor-pointer"
+                className="relative p-[2px] rounded-2xl overflow-hidden group cursor-pointer transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_28px_rgba(45,212,191,0.4)] hover:shadow-[0_0_38px_rgba(99,102,241,0.55)] disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:translate-y-0"
               >
-                {batteryMode === 'profile'
-                  ? 'Personalizar evaluaciones recomendadas'
-                  : 'Elegir evaluaciones manualmente'}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-[100%] animate-[spin_3s_linear_infinite] motion-reduce:animate-none"
+                  style={{
+                    background: 'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #6366f1, #8b5cf6, #2dd4bf)',
+                  }}
+                />
+                <span className="relative z-10 min-h-[46px] px-6 py-2.5 rounded-[14px] bg-gradient-to-r from-[#0d2a2e] via-[#102042] to-[#1d143d] group-hover:from-[#12383d] group-hover:via-[#162b59] group-hover:to-[#291b54] text-white font-label text-sm font-semibold inline-flex items-center gap-2.5 overflow-hidden transition-colors">
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12"
+                  />
+                  <span className="relative z-10">
+                    {batteryMode === 'profile'
+                      ? 'Personalizar evaluaciones recomendadas'
+                      : `Continuar con ${selectedModuleDetails.length} módulos`}
+                  </span>
+                  <ArrowRight className="relative z-10 w-4 h-4 text-teal-300 group-hover:translate-x-1 transition-transform duration-300" />
+                </span>
               </button>
             </div>
           </section>
@@ -634,20 +874,48 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
+              <div className="flex flex-col gap-2 sm:col-span-2">
                 <span className="font-label text-sm font-medium text-on-surface">
                   Vigencia del enlace
                 </span>
-                <select
-                  value={validity}
-                  onChange={(e) => setValidity(e.target.value)}
-                  className="min-h-[44px] px-3.5 rounded-md border border-outline bg-surface font-body text-sm focus:border-primary focus:outline-none"
-                >
-                  <option>7 días calendario</option>
-                  <option>72 horas</option>
-                  <option>14 días calendario</option>
-                </select>
-              </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { value: '8 horas', hours: 8, sub: 'Mismo día' },
+                    { value: '24 horas', hours: 24, sub: '1 día calendario' },
+                    { value: '72 horas', hours: 72, sub: '3 días · Recomendado' },
+                    { value: '168 horas', hours: 168, sub: '1 semana · máximo' },
+                  ].map((opt) => {
+                    const active = validity === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setValidity(opt.value)}
+                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${
+                          active
+                            ? 'bg-teal-500/15 border-teal-300/60 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.28)]'
+                            : 'bg-white/[0.03] border-white/10 text-slate-300 hover:border-teal-400/40'
+                        }`}
+                      >
+                        <span className="font-code text-xs font-bold">{opt.value}</span>
+                        <span className="font-body text-[11px] opacity-80">{opt.sub}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="font-body text-xs text-slate-400">
+                  Vence aprox. el{' '}
+                  {new Date(
+                    Date.now() + (parseInt(validity, 10) || 72) * 3600 * 1000
+                  ).toLocaleString('es-CR', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'short',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                  })}
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col gap-2">
@@ -909,6 +1177,36 @@ export const BatteryWizard: React.FC<BatteryWizardProps> = ({
           </section>
         )}
       </main>
+
+      {showEquivalencyModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowEquivalencyModal(false);
+          }}
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div className="relative w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-3xl scrollbar-dark">
+            <button
+              type="button"
+              onClick={() => setShowEquivalencyModal(false)}
+              aria-label="Cerrar matriz de equivalencias"
+              className="sticky top-4 float-right mr-4 z-20 w-9 h-9 rounded-full bg-[#0b1323] border border-white/20 text-white hover:border-teal-400 flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <PsychometricEquivalencyMatrix
+              onSelectModuleCode={(code) => {
+                if (!selectedModules.includes(code)) {
+                  toggleMod(code);
+                }
+                setShowEquivalencyModal(false);
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

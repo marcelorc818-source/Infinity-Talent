@@ -26,6 +26,7 @@ import {
   BrandIconTone,
 } from '../components/AnimatedBrandIcon';
 import mentoringImg from '../assets/images/hr_mentoring_latam_1797952690337.jpg';
+import { SectionHeroCard } from '../components/SectionHeroCard';
 
 const categoryGlassIcon = (
   category: JobCategory
@@ -318,36 +319,26 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
     >
       <div className="w-full flex flex-col gap-5">
         {/* Encabezado */}
-        <section className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="flex flex-col gap-1.5 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-text-secondary">
-              <span className="text-primary">Infinity Assess · Catálogo de perfiles Costa Rica</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">
-                {profiles.length} perfiles (
-                {profiles.length > 30 ? '30 base CR + personalizados' : '30 base CR'}) · 19
-                evaluaciones
-              </span>
-            </div>
-            <h1 className="font-headline text-2xl sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.5px] text-on-surface">
-              Perfiles profesionales y{' '}
-              <em className="text-gradient-flow text-gradient-flow-teal">
-                baterías recomendadas
-              </em>
-            </h1>
-            <p className="font-body text-sm sm:text-base text-text-secondary">
-              Despliega cualquier puesto para revisar sus 6 funciones clave, perfil académico referencial en Costa Rica, competencias en dos capas (OIT 2030 / O*NET e Infinity Future 2035–2040), gráficas y batería personalizable.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('wizard')}
-            className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-md border border-outline bg-surface-card text-on-surface hover:border-primary font-label text-sm font-medium shrink-0 cursor-pointer whitespace-nowrap"
-          >
-            <AnimatedBrandIcon name="wizard" size="xs" animated={false} />
-            Ir al wizard de baterías
-          </button>
-        </section>
+        <SectionHeroCard
+          iconName="profiles"
+          iconBgClass="bg-gradient-to-br from-sky-400 to-blue-600 shadow-sky-500/35"
+          kicker={`Infinity Assess · Catálogo de perfiles Costa Rica · ${profiles.length} perfiles`}
+          kickerClass="text-sky-300"
+          titlePrefix="Perfiles profesionales y"
+          titleAccent="baterías recomendadas"
+          titleGradientClass="text-gradient-flow-teal"
+          description="Explora cada puesto para revisar sus 6 funciones clave, perfil académico referencial en Costa Rica, competencias en dos capas (OIT 2030 / O*NET e Infinity Future 2035–2040), gráficas y batería personalizable."
+          actionButton={
+            <button
+              type="button"
+              onClick={() => onNavigate('wizard')}
+              className="group inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-sky-400/35 bg-white/[0.06] text-white hover:bg-sky-500/15 hover:border-sky-300/60 font-label text-sm font-semibold shrink-0 cursor-pointer whitespace-nowrap transition-all"
+            >
+              <AnimatedBrandIcon name="wizard" size="xs" animated={false} />
+              Ir al wizard de baterías
+            </button>
+          }
+        />
 
         {/* Aviso orientativo */}
         <section className="relative overflow-hidden group w-full bg-[#0c1222]/85 border border-white/10 rounded-xl p-4 flex items-start gap-3">
@@ -596,7 +587,7 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                         <div
                           role="tablist"
                           aria-label={`Secciones de ${p.name}`}
-                          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-surface border border-outline-subtle"
+                          className="bg-[#0b1323]/90 backdrop-blur-md p-1.5 rounded-2xl border border-white/10 inline-flex flex-wrap items-center gap-1.5"
                         >
                           <button
                             type="button"
@@ -608,13 +599,18 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                                 [p.id]: 'ficha',
                               }))
                             }
-                            className={`min-h-[38px] px-3.5 rounded-md font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                            className={`group min-h-[40px] px-3.5 py-1.5 rounded-xl font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 transition-all duration-300 cursor-pointer whitespace-nowrap ${
                               activeTab === 'ficha'
-                                ? 'bg-surface-card text-primary shadow-sm'
-                                : 'text-text-secondary hover:text-on-surface'
+                                ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 border border-teal-200/80 shadow-[0_0_20px_rgba(45,212,191,0.45)]'
+                                : 'bg-white/[0.03] border border-cyan-400/40 shadow-[0_0_12px_rgba(34,211,238,0.2)] text-slate-200 hover:text-white hover:border-cyan-300/75 hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]'
                             }`}
                           >
-                            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span
+                              className="w-7 h-7 rounded-lg flex items-center justify-center bg-[radial-gradient(circle_at_30%_30%,#67e8f9,#0284c7_70%,#0f172a)] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_4px_10px_rgba(0,0,0,0.3)] animate-[floatSlow_3s_ease-in-out_infinite] motion-reduce:animate-none group-hover:-rotate-6 group-hover:scale-110 transition-transform duration-300 shrink-0"
+                              aria-hidden="true"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                            </span>
                             <span>Ficha técnica y batería</span>
                           </button>
 
@@ -628,19 +624,24 @@ export const ProfilesCatalog: React.FC<ProfilesCatalogProps> = ({
                                 [p.id]: 'entrevista',
                               }))
                             }
-                            className={`min-h-[38px] px-3.5 rounded-md font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                            className={`group min-h-[40px] px-3.5 py-1.5 rounded-xl font-label text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 transition-all duration-300 cursor-pointer whitespace-nowrap ${
                               activeTab === 'entrevista'
-                                ? 'bg-primary text-on-primary shadow-sm'
-                                : 'text-on-surface hover:text-primary'
+                                ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 border border-teal-200/80 shadow-[0_0_20px_rgba(45,212,191,0.45)]'
+                                : 'bg-white/[0.03] border border-cyan-400/40 shadow-[0_0_12px_rgba(34,211,238,0.2)] text-slate-200 hover:text-white hover:border-cyan-300/75 hover:shadow-[0_0_18px_rgba(34,211,238,0.35)]'
                             }`}
                           >
-                            <ClipboardCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            <span
+                              className="w-7 h-7 rounded-lg flex items-center justify-center bg-[radial-gradient(circle_at_30%_30%,#5eead4,#0f766e_70%,#042f2e)] text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_4px_10px_rgba(0,0,0,0.3)] animate-[pulse_2.8s_ease-in-out_infinite] motion-reduce:animate-none group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300 shrink-0"
+                              aria-hidden="true"
+                            >
+                              <ClipboardCheck className="w-3.5 h-3.5" />
+                            </span>
                             <span>Guía de entrevista (Checklist PDF)</span>
                             <span
-                              className={`font-code text-[11px] tabular-nums ${
+                              className={`font-code text-xs font-bold tabular-nums px-2 py-0.5 rounded-full ${
                                 activeTab === 'entrevista'
-                                  ? 'text-on-primary/90'
-                                  : 'text-text-secondary'
+                                  ? 'bg-black/15 text-slate-950'
+                                  : 'bg-white/10 text-slate-200'
                               }`}
                             >
                               · {totalQuestions}

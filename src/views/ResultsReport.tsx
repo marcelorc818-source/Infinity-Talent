@@ -9,6 +9,7 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
+  Sparkles,
   HelpCircle,
   Users,
   FileText,
@@ -24,7 +25,9 @@ import {
 } from '../types/infinity';
 import { ASSESSMENT_MODULES } from '../data/infinityData';
 import { BrandMark } from '../components/BrandMark';
+import { InfinityLogo3D } from '../components/InfinityLogo3D';
 import { HomePanelButton } from '../components/HomePanelButton';
+import { SectionHeroCard } from '../components/SectionHeroCard';
 import { RadarChart } from '../components/Charts';
 import { AnimatedBrandIcon } from '../components/AnimatedBrandIcon';
 
@@ -524,7 +527,7 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
               className="flex items-center shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               aria-label="Ir a Inicio / Panel"
             >
-              <BrandMark variant="light" width={30} height={18} animated />
+              <InfinityLogo3D size="sm" showText={false} />
             </button>
 
             <nav
@@ -660,6 +663,30 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
             <span className="font-code">{session.code}</span>
           </div>
         </footer>
+        {/* Status Banner — Dynamically aligned with real module completion */}
+        <div className="print:hidden">
+          <SectionHeroCard
+            iconName="analytics"
+            iconBgClass="bg-gradient-to-br from-emerald-400 to-teal-600 shadow-emerald-500/35"
+            kicker="Analítica y lectura ejecutiva · Informes descriptivos"
+            kickerClass="text-teal-300"
+            titlePrefix="Resultados e"
+            titleAccent="informes comparativos"
+            titleGradientClass="text-gradient-flow-teal"
+            description="Encuentra y revisa el informe completo de cada evaluación: radar comparativo vs. referencia del puesto, bandas descriptivas tipo semáforo e interpretación práctica para orientar entrevistas."
+            actionButton={
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-teal-400/35 bg-white/[0.06] text-white hover:bg-teal-500/15 hover:border-teal-300/60 font-label text-sm font-semibold shrink-0 cursor-pointer whitespace-nowrap transition-all"
+              >
+                <Printer className="w-4 h-4 text-teal-300" />
+                Descargar PDF
+              </button>
+            }
+          />
+        </div>
+
         {/* Status Banner — Dynamically aligned with real module completion */}
         <section
           aria-label="Estado del informe"
@@ -986,29 +1013,68 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
             </div>
           </div>
 
-          {/* Reference Band Legend */}
-          <div className="pt-3 border-t border-outline-subtle flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-            <span className="font-label font-semibold text-on-surface">
-              Escala de bandas descriptivas:
-            </span>
+          {/* Reference Band Legend — Semáforo luminoso */}
+          <div className="bg-[#0b1323]/80 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 flex flex-wrap items-center gap-2.5 shadow-[0_0_24px_rgba(6,182,212,0.08)]">
+            <div className="flex items-center gap-1.5 mr-1">
+              <span className="font-label text-xs font-semibold tracking-wide text-slate-200">
+                Escala de bandas descriptivas:
+              </span>
+              <span className="text-[11px] text-slate-400">(Aplicable a cada prueba)</span>
+            </div>
             {(
               [
-                'Inicial / Requiere fortalecimiento',
-                'Básico / En desarrollo',
-                'Adecuado / Esperado',
-                'Destacado / Fortaleza',
-              ] as DescriptiveBand[]
-            ).map((band) => {
-              const st = bandVisualStyle(band);
-              return (
+                {
+                  band: 'Inicial / Requiere fortalecimiento' as DescriptiveBand,
+                  cls: 'bg-rose-500/12 border-rose-400/50 text-rose-300 shadow-[0_0_14px_rgba(244,63,94,0.28)] hover:shadow-[0_0_22px_rgba(244,63,94,0.45)]',
+                  dot: 'bg-rose-400',
+                  delay: '0s',
+                  Icon: AlertCircle,
+                },
+                {
+                  band: 'Básico / En desarrollo' as DescriptiveBand,
+                  cls: 'bg-amber-500/12 border-amber-400/50 text-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.28)] hover:shadow-[0_0_22px_rgba(245,158,11,0.45)]',
+                  dot: 'bg-amber-400',
+                  delay: '0.35s',
+                  Icon: ArrowUpRight,
+                },
+                {
+                  band: 'Adecuado / Esperado' as DescriptiveBand,
+                  cls: 'bg-emerald-500/12 border-emerald-400/50 text-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.3)] hover:shadow-[0_0_22px_rgba(16,185,129,0.5)]',
+                  dot: 'bg-emerald-400',
+                  delay: '0.7s',
+                  Icon: CheckCircle2,
+                },
+                {
+                  band: 'Destacado / Fortaleza' as DescriptiveBand,
+                  cls: 'bg-teal-500/15 border-teal-300/60 text-teal-200 shadow-[0_0_16px_rgba(45,212,191,0.38)] hover:shadow-[0_0_26px_rgba(45,212,191,0.6)]',
+                  dot: 'bg-teal-300',
+                  delay: '1.05s',
+                  Icon: Sparkles,
+                },
+              ]
+            ).map((item, idx) => (
+              <React.Fragment key={item.band}>
+                {idx > 0 && (
+                  <span aria-hidden="true" className="text-slate-500 text-xs select-none">
+                    →
+                  </span>
+                )}
                 <span
-                  key={band}
-                  className={`inline-flex items-center px-2 py-0.5 rounded font-label font-medium ${st.badgeClass}`}
+                  className={`group relative overflow-hidden rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-2 border transition-all duration-300 hover:scale-[1.04] cursor-default ${item.cls}`}
                 >
-                  {band}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
+                  />
+                  <item.Icon
+                    className="w-3.5 h-3.5 shrink-0 animate-pulse motion-reduce:animate-none"
+                    style={{ animationDelay: item.delay }}
+                    aria-hidden="true"
+                  />
+                  <span className="relative z-10">{item.band}</span>
                 </span>
-              );
-            })}
+              </React.Fragment>
+            ))}
           </div>
         </section>
 
@@ -1083,59 +1149,95 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
                       </td>
 
                       <td className="py-4 px-3">
-                        <div className="flex flex-col gap-1.5">
+                        <div className="flex flex-col gap-2">
                           <div className="flex items-baseline justify-between gap-2">
-                            <span className="font-code text-[13px] font-semibold text-on-surface tabular-nums">
-                              {metric.scoreLabel}
-                            </span>
-                            {!metric.pending && metric.scoreScale5 !== null && (
-                              <span className="font-code text-[13px] font-medium text-on-surface/75 tabular-nums">
-                                {metric.scoreScale5.toFixed(1)}/5.0
+                            {!metric.pending && metric.scoreScale5 !== null ? (
+                              <div>
+                                <span className="font-code text-lg font-bold text-[#2dd4bf] tabular-nums">
+                                  {metric.scoreScale5.toFixed(1)} / 5.0
+                                </span>
+                                <span className="block font-body text-[11px] text-slate-400">
+                                  Resultado actual
+                                </span>
+                              </div>
+                            ) : (
+                              <span className="font-code text-[13px] font-semibold text-slate-300 tabular-nums">
+                                {metric.scoreLabel}
                               </span>
                             )}
                           </div>
-                          {/* Progress bar with vertical marker for expected target level */}
-                          <div
-                            className="relative w-full h-2.5 bg-surface rounded-full border border-outline-subtle"
-                            title={`Referencia esperada del puesto: ${metric.expectedScale5.toFixed(1)} / 5.0`}
-                          >
-                            {!metric.pending && (
-                              <div
-                                className={`h-full rounded-full ${st.barClass}`}
-                                style={{ width: `${Math.min(100, Math.max(0, metric.percentage))}%` }}
-                              />
-                            )}
-                            <span
-                              aria-hidden="true"
-                              className="absolute -top-1 bottom-[-4px] w-[2px] bg-night-navy rounded-full"
-                              style={{ left: `${expectedPct}%` }}
-                            />
+
+                          {/* Barra de escala de alto contraste con marcador dorado */}
+                          <div className="pt-5">
+                            <div
+                              className="relative w-full h-2 bg-slate-800/80 rounded-full"
+                              title={`Referencia esperada del puesto: ${metric.expectedScale5.toFixed(1)} / 5.0`}
+                            >
+                              {!metric.pending && (
+                                <div
+                                  className="relative h-full rounded-full bg-gradient-to-r from-teal-500 to-[#2dd4bf] shadow-[0_0_10px_rgba(45,212,191,0.5)] transition-all duration-700"
+                                  style={{ width: `${Math.min(100, Math.max(0, metric.percentage))}%` }}
+                                >
+                                  <span className="absolute right-0 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2dd4bf] shadow-[0_0_8px_#2dd4bf]" />
+                                </div>
+                              )}
+                              <span
+                                aria-hidden="true"
+                                className="absolute -top-1 -bottom-1 w-[2px] bg-[#fbbf24] rounded-full shadow-[0_0_8px_rgba(251,191,36,0.7)]"
+                                style={{ left: `${expectedPct}%` }}
+                              >
+                                <span className="absolute -top-5 -translate-x-1/2 whitespace-nowrap bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow-[0_0_8px_rgba(245,158,11,0.3)]">
+                                  Ref: {metric.expectedScale5.toFixed(1)}
+                                </span>
+                              </span>
+                            </div>
+                            <div className="flex justify-between text-[9px] font-code text-slate-500 mt-1">
+                              <span>1</span>
+                              <span>2</span>
+                              <span>3</span>
+                              <span>4</span>
+                              <span>5</span>
+                            </div>
                           </div>
-                          <span className="font-body text-xs text-on-surface/75">
-                            Marca oscura = referencia esperada ({metric.expectedScale5.toFixed(1)})
-                          </span>
+
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300">
+                            <span className="inline-flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#2dd4bf]" />
+                              Resultado actual ({metric.scoreScale5 !== null ? metric.scoreScale5.toFixed(1) : '—'})
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <span className="w-2 h-2 rounded-full bg-[#fbbf24]" />
+                              Referencia ({metric.expectedScale5.toFixed(1)})
+                            </span>
+                          </div>
                         </div>
                       </td>
 
                       <td className="py-4 px-3">
-                        <div className="flex flex-col gap-1">
-                          <span className="font-code text-[13px] font-semibold text-on-surface tabular-nums">
+                        <div className="flex flex-col items-start gap-1.5">
+                          <span className="font-code text-[13px] font-semibold text-white tabular-nums">
                             {metric.expectedLabel}
                           </span>
                           <span
-                            className={`inline-flex items-center gap-1 font-label text-[13px] font-semibold tabular-nums ${cmp.toneClass}`}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums border ${
+                              cmp.icon === 'up' || cmp.icon === 'aligned'
+                                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25'
+                                : cmp.icon === 'down'
+                                  ? 'bg-amber-500/15 text-amber-300 border-amber-500/25'
+                                  : 'bg-white/5 text-slate-300 border-white/15'
+                            }`}
                           >
                             {cmp.icon === 'up' && (
-                              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             )}
                             {cmp.icon === 'down' && (
-                              <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <ArrowDownRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             )}
                             {cmp.icon === 'aligned' && (
-                              <Minus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <Minus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             )}
                             {cmp.icon === 'pending' && (
-                              <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                              <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             )}
                             <span>
                               {cmp.label}
@@ -1146,19 +1248,30 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
                       </td>
 
                       <td className="py-4 px-3">
-                        <span
-                          className={`inline-block px-2.5 py-1 rounded text-[13px] font-label font-semibold leading-5 ${st.badgeClass}`}
-                        >
-                          {metric.band}
-                        </span>
+                        <div className="flex flex-col items-start gap-2">
+                          <span className="inline-block bg-teal-500/10 border border-teal-400/40 text-teal-300 font-semibold text-xs px-3 py-1.5 rounded-xl shadow-[0_0_12px_rgba(45,212,191,0.2)]">
+                            {metric.band}
+                          </span>
+                          {!metric.pending && (
+                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                              {metric.band.includes('desarrollo')
+                                ? 'Ajuste Medio'
+                                : 'Ajuste Satisfactorio'}
+                            </span>
+                          )}
+                        </div>
                       </td>
 
                       <td className="py-4 pl-3">
-                        <p className="font-body text-sm leading-6 text-on-surface/85">
-                          {metric.practicalInterpretation}
+                        <p className="font-body text-sm leading-6 text-slate-200">
+                          {metric.practicalInterpretation.replace(
+                            /\s*\(Evaluación de desarrollo en versión piloto\)/gi,
+                            ''
+                          )}
                         </p>
-                        <p className="mt-2 pt-2 border-t border-outline-subtle/70 font-body text-[13px] leading-5 text-on-surface/90">
-                          <strong className="font-label font-semibold text-primary">
+                        <p className="mt-2 pt-2 border-t border-white/10 font-body text-[13px] leading-5 text-teal-200/90">
+                          <strong className="font-label font-semibold text-teal-300">
                             Impacto en el puesto:
                           </strong>{' '}
                           {buildJobImpactLine(metric, session.profileName)}
@@ -1277,18 +1390,18 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
           </div>
 
           {/* Dual-area legend */}
-          <div className="flex flex-wrap items-center gap-4 text-xs font-label font-medium text-on-surface">
-              <span className="inline-flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-label font-medium text-on-surface">
+              <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-400/30 text-teal-200">
                 <span
                   aria-hidden="true"
-                  className="w-4 h-2.5 rounded-sm bg-primary/25 border-2 border-primary inline-block"
+                  className="w-3.5 h-2 rounded-sm bg-teal-400/35 border-2 border-[#2dd4bf] inline-block"
                 />
                 Resultado actual
               </span>
-              <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-200">
                 <span
                   aria-hidden="true"
-                  className="w-4 h-2.5 rounded-sm bg-link/15 border-2 border-dashed border-link inline-block"
+                  className="w-3.5 h-2 rounded-sm bg-amber-400/20 border-2 border-dashed border-[#fbbf24] inline-block"
                 />
                 Referencia esperada del puesto
               </span>
@@ -1326,7 +1439,7 @@ export const ResultsReport: React.FC<ResultsReportProps> = ({
                           <strong className={row.isDimPending ? 'text-text-secondary' : 'text-primary'}>
                             {row.isDimPending ? 'Pend.' : row.actual.toFixed(1)}
                           </strong>
-                          <span className="text-on-surface/75">
+                          <span className="text-amber-300 font-semibold">
                             {' '}
                             / esp. {row.expected.toFixed(1)}
                           </span>

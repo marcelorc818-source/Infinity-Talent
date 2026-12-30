@@ -242,8 +242,8 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
   };
 
   const bottomOffsetClass = hasBottomMobileNav
-    ? 'bottom-20 lg:bottom-5'
-    : 'bottom-5';
+    ? 'bottom-20 lg:bottom-6'
+    : 'bottom-6';
 
   const toggleVideoPlay = () => {
     const next = !videoPlaying;
@@ -259,26 +259,26 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
 
   return (
     <div
-      className={`fixed right-5 ${bottomOffsetClass} z-50 flex flex-col items-end gap-3 no-print`}
+      className={`fixed right-6 ${bottomOffsetClass} z-50 flex flex-col items-end gap-3 no-print`}
     >
       {/* Compact Guided AI Chat Panel */}
       {open && (
         <section
           role="dialog"
           aria-label="Asistente Trinity de Infinity Talent"
-          className="w-[380px] max-w-[92vw] max-h-[82vh] bg-[#0c1222]/95 backdrop-blur-xl border border-white/15 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden anim-enter"
+          className="w-[385px] max-w-[92vw] max-h-[82vh] rounded-[24px] bg-[#09101d]/92 backdrop-blur-xl border border-teal-500/25 border-t border-l border-white/15 shadow-[0_20px_50px_rgba(6,182,212,0.25)] flex flex-col overflow-hidden transition-all duration-300 anim-enter"
         >
           {/* Header */}
           <div className="bg-gradient-to-r from-[#0d1f2d] via-[#101936] to-[#1a1333] text-white px-4 py-3 flex items-center justify-between gap-2 border-b border-white/10 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-teal-500/15 border border-teal-400/40 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(45,212,191,0.3)]">
-                <TrinityLogoSvg size={22} />
+              <div className="bg-teal-950/60 border border-teal-400/40 text-teal-400 p-2 rounded-full flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(45,212,191,0.3)]">
+                <TrinityLogoSvg size={20} />
               </div>
               <div className="min-w-0">
-                <h2 className="font-headline text-sm font-bold text-white leading-tight">
+                <h2 className="font-headline text-lg font-bold text-white leading-tight">
                   Trinity
                 </h2>
-                <p className="font-body text-[11px] text-[#2dd4bf] truncate">
+                <p className="font-body text-xs text-cyan-400 truncate">
                   Asistente guía · Modo demostración
                 </p>
               </div>
@@ -291,7 +291,7 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
                 title={videoMuted ? 'Activar audio' : 'Silenciar audio'}
                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
               >
-                {videoMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                <Video className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
@@ -300,13 +300,13 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
                 title={videoMinimized ? 'Expandir video' : 'Minimizar video'}
                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
               >
-                {videoMinimized ? <Maximize2 className="w-3.5 h-3.5" /> : <Minimize2 className="w-3.5 h-3.5" />}
+                {videoMinimized ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
               </button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar asistente Trinity"
-                className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -316,14 +316,15 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
           {/* Módulo compacto: Guía interactiva Trinity Video */}
           {!videoMinimized && (
             <div className="px-3.5 pt-3 pb-2 shrink-0">
-              <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/15 bg-[#070b14]">
+              <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#050811] border border-white/15">
                 {videoAvailable ? (
                   <video
                     ref={videoRef}
-                    src="/trinity-guide.mp4"
+                    src="/images/trinity-video.mp4"
                     poster="/images/ejecutiva.jpeg"
                     muted={videoMuted}
                     playsInline
+                    loop
                     controls={false}
                     onError={() => setVideoAvailable(false)}
                     onTimeUpdate={(e) => {
@@ -333,16 +334,16 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
                       }
                     }}
                     onEnded={() => setVideoPlaying(false)}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover object-top"
                   />
                 ) : (
                   <img
                     src="/images/ejecutiva.jpeg"
                     alt="Trinity · Asistente guía"
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover object-top"
                   />
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b14]/85 via-transparent to-[#070b14]/55" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
                 {/* Top overlay */}
                 <div className="absolute top-2 inset-x-2.5 flex items-center justify-between gap-2">
@@ -355,25 +356,40 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
                   </span>
                 </div>
 
-                {/* Bottom controls + real progress bar */}
-                {videoAvailable && (
-                  <div className="absolute bottom-2 inset-x-2.5 flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={toggleVideoPlay}
-                      aria-label={videoPlaying ? 'Pausar video' : 'Reproducir video'}
-                      className="w-7 h-7 rounded-full bg-teal-400 text-slate-950 flex items-center justify-center shrink-0 hover:bg-teal-300 transition-colors cursor-pointer shadow"
-                    >
-                      {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-                    </button>
-                    <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-[#2dd4bf] to-[#06b6d4] rounded-full transition-all duration-300"
-                        style={{ width: `${videoProgress}%` }}
-                      />
-                    </div>
+                {/* Bottom overlay controls */}
+                <div className="absolute bottom-2 inset-x-2.5 flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={toggleVideoPlay}
+                    aria-label={videoPlaying ? 'Pausar video' : 'Reproducir video'}
+                    className="w-7 h-7 rounded-full bg-[#2dd4bf] text-slate-950 flex items-center justify-center shrink-0 hover:bg-teal-300 transition-colors cursor-pointer shadow"
+                  >
+                    {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                  </button>
+                  <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#2dd4bf] rounded-full transition-all duration-300"
+                      style={{ width: `${videoProgress}%` }}
+                    />
                   </div>
-                )}
+                  <div aria-hidden="true" className="flex items-end gap-0.5 h-3.5">
+                    {[40, 85, 55, 100, 65].map((h, i) => (
+                      <span
+                        key={i}
+                        className={`w-0.5 rounded-full bg-[#2dd4bf]/85 ${videoPlaying ? 'animate-pulse' : 'opacity-50'}`}
+                        style={{ height: `${h}%` }}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setVideoMinimized(true)}
+                    aria-label="Minimizar video"
+                    className="w-6 h-6 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                  >
+                    <Maximize2 className="w-3 h-3" />
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -467,38 +483,53 @@ export const TrinityAssistant: React.FC<TrinityAssistantProps> = ({
         </section>
       )}
 
-      {/* Floating Trigger Button con borde conic-gradient y etiqueta */}
-      <div className="flex items-center gap-2.5">
+      {/* Floating Trigger Button con borde conic-gradient, halo pulsante y etiqueta */}
+      <div className="group/fab flex items-center gap-3">
         {!open && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0c1222]/90 backdrop-blur-md border border-white/15 text-xs font-label font-semibold text-slate-100 shadow-lg">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2dd4bf] animate-pulse" />
+          <span className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0b1220]/90 backdrop-blur-md border border-teal-400/30 group-hover/fab:border-teal-300/60 text-xs font-label font-semibold text-slate-100 shadow-[0_0_16px_rgba(6,182,212,0.2)] transition-colors">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2dd4bf]" />
+            </span>
             Trinity AI · En vivo
           </span>
         )}
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? 'Cerrar asistente Trinity' : 'Abrir asistente Trinity'}
-          title="Trinity AI · En vivo"
-          className="relative p-[2px] rounded-full overflow-hidden group cursor-pointer shadow-[0_0_24px_rgba(45,212,191,0.35)] hover:scale-105 active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
-        >
+        <div className="relative animate-[floatSlow_3.5s_ease-in-out_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-[100%] animate-[spin_3s_linear_infinite]"
-            style={{
-              background:
-                'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #8b5cf6, #2dd4bf)',
-            }}
+            className="pointer-events-none absolute -inset-2 rounded-full bg-gradient-to-r from-teal-400/40 via-cyan-400/35 to-violet-500/40 blur-xl opacity-55 group-hover/fab:opacity-85 transition-opacity duration-300"
           />
-          <span className="relative z-10 w-12 h-12 rounded-full bg-[#0c1222] text-white flex items-center justify-center">
-            {open ? (
-              <X className="w-5 h-5 text-[#2dd4bf]" aria-hidden="true" />
-            ) : (
-              <TrinityLogoSvg size={26} />
-            )}
-          </span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? 'Cerrar asistente Trinity' : 'Abrir asistente Trinity'}
+            title="Trinity AI · En vivo"
+            className="relative p-[2.5px] rounded-full overflow-hidden group cursor-pointer shadow-[0_0_28px_rgba(45,212,191,0.45)] group-hover/fab:shadow-[0_0_40px_rgba(99,102,241,0.7)] group-hover/fab:scale-110 active:scale-95 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-[100%] animate-[spin_3.5s_linear_infinite] motion-reduce:animate-none"
+              style={{
+                background:
+                  'conic-gradient(from 0deg, #2dd4bf, #06b6d4, #6366f1, #8b5cf6, #2dd4bf)',
+              }}
+            />
+            <span className="relative z-10 w-[64px] h-[64px] sm:w-[68px] sm:h-[68px] rounded-full bg-[#0c1222] text-white flex items-center justify-center overflow-hidden">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/25 to-transparent -skew-x-12"
+              />
+              {open ? (
+                <X className="w-6 h-6 text-[#2dd4bf]" aria-hidden="true" />
+              ) : (
+                <span className="animate-[spin_14s_linear_infinite] motion-reduce:animate-none flex items-center justify-center">
+                  <TrinityLogoSvg size={34} />
+                </span>
+              )}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );
